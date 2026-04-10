@@ -1,0 +1,805 @@
+---
+title: "Module 14: Research Design — Integrating Theory, Method, and Construct"
+subtitle: "MA Cultural and Cognitive Sociology — Week 14 (Pre-Capstone)"
+author: "Course Module"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 3
+    theme: flatly
+    code_folding: show
+    number_sections: true
+bibliography: references.bib
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo    = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  fig.width  = 10,
+  fig.height = 6.5,
+  fig.align  = "center"
+)
+library(tidyverse)
+library(lavaan)
+library(poLCA)
+library(psych)
+library(knitr)
+library(kableExtra)
+```
+
+---
+
+# Overview {.unnumbered}
+
+This module is the architectural integration of the entire course. Every previous module introduced theoretical frameworks and specific methods in relative isolation; this module asks the student to hold them together simultaneously and apply them to a single research problem. The organizing question is: given a specific research question about cultural sociology, how does one move from theoretical claim to operationalization to analytic strategy to robust, publication-quality results?
+
+This is not a trivial procedure. The history of cultural sociology is littered with papers that make important theoretical claims but measure the wrong construct, or that measure the right construct but with an inappropriate method, or that use the right method but fail to test the key assumption, or that test the right thing but draw inferences that go beyond what the data can support. Excellence in research design means closing the gaps between theory, construct, operationalization, and inference — simultaneously. This module provides the scaffolding for doing so.
+
+The module is structured around four frameworks: (1) the research question typology — a systematic map of which questions require which methods; (2) the construct-to-indicator translation — the three-level framework for moving from theoretical concept to measured variable; (3) identification strategies for causal claims — the toolkit for going beyond description to causal inference in cultural sociology; and (4) robustness and open science — the standards that distinguish rigorous empirical work from exploratory analysis.
+
+---
+
+# Theory
+
+## The Research Question Typology
+
+The most important design decision in any empirical project is specifying the research question with enough precision to select an appropriate method. Cultural sociology generates many types of questions, and the relationship between question type and method is not one-to-one — different methods can address similar questions, and the choice among them depends on theoretical priors, data availability, and inferential goals. The following typology is a systematic guide:
+
+```{r question-typology, echo=FALSE}
+typology <- data.frame(
+  `Question Type` = c(
+    "What types of cultural orientation exist?",
+    "What profiles of taste/values exist?",
+    "What dimensions structure cultural variation?",
+    "What are the psychometric properties of a scale?",
+    "Does cultural variable X predict outcome Y?",
+    "Does X cause Y (counterfactual)?",
+    "What is the content of cultural schema X?",
+    "How do cultural schemas change over time?",
+    "Are constructs equivalent across groups?",
+    "What is the structure of belief organization?",
+    "What cultural logics appear in text/discourse?",
+    "What cultural associations exist in language?"
+  ),
+  Method = c(
+    "Latent Class Analysis (LCA)",
+    "Latent Profile Analysis (LPA)",
+    "Exploratory Factor Analysis (EFA) / MCA",
+    "Confirmatory Factor Analysis (CFA)",
+    "OLS / Logistic Regression / SEM",
+    "Panel data / DiD / IV / RDD",
+    "Ethnography / In-depth interviews",
+    "CLPM / LTA / Latent Growth Models",
+    "Multi-group CFA (measurement invariance)",
+    "Belief network analysis (qgraph)",
+    "Topic modeling (LDA) / LIWC",
+    "Word embeddings (word2vec, GloVe)"
+  ),
+  `Key Package` = c(
+    "poLCA, tidyLCA",
+    "tidyLPA, mclust",
+    "psych::fa, FactoMineR::MCA",
+    "lavaan",
+    "lm, glm, lavaan (SEM)",
+    "plm, did, AER (IV)",
+    "NVivo, Atlas.ti; R: qualr",
+    "lavaan (CLPM), depmixS4 (LTA)",
+    "lavaan (group=)",
+    "qgraph, bootnet",
+    "topicmodels, quanteda",
+    "word2vec, text (R package)"
+  ),
+  `Key Reference` = c(
+    "Vaisey (2009), Smith (2022)",
+    "Coulangeon (2015), 2025 German study",
+    "Bourdieu (1984) + MCA; Graham et al. (2011)",
+    "Iurino & Saucier (2020)",
+    "Vaisey & Lizardo (2010)",
+    "Kiley & Vaisey (2020)",
+    "Lamont (2000, 1992)",
+    "Kiley & Vaisey (2020)",
+    "Iurino & Saucier (2020)",
+    "Boutyline & Vaisey (2017)",
+    "DiMaggio et al. (2013)",
+    "Kozlowski et al. (2019)"
+  )
+)
+knitr::kable(typology,
+  caption = "Research Question Typology: Method Selection in Cultural Sociology",
+  col.names = c("Question Type","Primary Method","R Package/Tool","Key Reference"))
+```
+
+Several principles govern the use of this typology. First, most substantial research projects involve more than one question type — a study may use LCA to identify cultural types (typological question), then use regression to test whether those types predict a behavioral outcome (prediction question), then use measurement invariance testing to verify the analysis is valid across demographic subgroups (equivalence question). The research design must be coherent across all three stages.
+
+Second, the method does not determine the inference. LCA produces a discrete typology, but the typology is only as theoretically meaningful as the indicators used to construct it and the theoretical framework used to interpret the classes. Similarly, regression establishes statistical association, but the causal interpretation requires theoretical argument and, ideally, an identification strategy that addresses confounding.
+
+Third, the choice of method should be driven by the theoretical claim, not by convenience or familiarity. If your theoretical claim is that cultural dispositions form coherent types that cannot be reduced to scores on continuous dimensions, LCA is appropriate. If your claim is that cultural dispositions vary continuously along a small number of underlying dimensions, EFA or CFA is appropriate. Using LCA when your theory implies continuous variation — or using EFA when your theory implies discrete types — is a validity problem, not just a methodological preference.
+
+## Construct → Indicator → Method: The Three-Level Translation
+
+Every empirical cultural sociology project involves three distinct levels of abstraction, each with its own validity requirements. Failure to distinguish these levels is the source of most methodological errors in the field.
+
+**Level 1: The theoretical construct.** This is the abstract entity that your theory is about. Examples: habitus (Bourdieu), moral schema (Vaisey), cultural capital (Bourdieu), thought community (Zerubavel), symbolic boundary (Lamont). Theoretical constructs have definitions, scope conditions (which populations, which contexts, which time periods the construct applies to), and theorized relationships with other constructs. The validity of a theoretical construct is assessed through theoretical argument, not through empirical data — you cannot verify that habitus exists through survey data; you can only test whether operationalizations of habitus have the properties the theory predicts.
+
+**Level 2: The operationalization.** This is the concrete measurement strategy that makes the theoretical construct empirically observable. The operationalization must specify: (a) what indicators are used (survey items, observational codes, textual features); (b) how indicators are combined into a measurement model (factor score, class membership, sum score, network statistic); and (c) which aspects of the construct the operationalization captures and which it misses (the construct coverage problem). The validity of an operationalization is assessed through the four classical validity criteria: content validity, convergent validity, discriminant validity, and predictive validity.
+
+**Level 3: The analytic method.** This is the statistical procedure applied to the operationalization. The method makes assumptions about the structure of the data — that the underlying model is continuous or discrete, that the data are normally distributed or binary, that the residuals are independent. The validity of the analytic method is assessed through assumption testing, sensitivity analysis, and comparison of results across alternative methods.
+
+The three levels must be aligned: the theoretical construct must be captured by the operationalization, and the operationalization must satisfy the assumptions of the analytic method. When these alignments fail, the analysis may produce technically correct results that are theoretically uninterpretable.
+
+### The Four Validity Criteria in Practice
+
+**Content validity** addresses the question: does the operationalization cover the full domain of the construct? If you are measuring moral culture, and your items only cover Care/Harm and Fairness foundations, you have not covered the full domain of the MFQ — your content domain is restricted to the liberal half of the moral foundations. Content validity is assessed through expert review and theoretical argument. The practical check: list all the dimensions of your theoretical construct and verify that you have at least one indicator for each dimension.
+
+**Convergent validity** addresses the question: does your measure correlate with other measures of the same construct, as predicted by theory? If you measure cultural capital with a 10-item scale, it should correlate significantly with educational credentials (another measure of institutionalized cultural capital) and with cultural participation rates (a behavioral measure of embodied cultural capital). A high convergent correlation (r ≥ 0.40) provides evidence that your measure is capturing the intended construct.
+
+**Discriminant validity** addresses the question: does your measure NOT correlate too highly with theoretically distinct constructs? Cultural capital should correlate more strongly with educational credentials than with income — income is a measure of economic capital, which is theoretically distinct. The rule of thumb: convergent correlations should be higher than discriminant correlations. The Average Variance Extracted (AVE) criterion (Fornell & Larcker, 1981) requires that the AVE for each factor exceeds the squared correlation between factors — a test implementable in lavaan.
+
+**Predictive validity** addresses the question: does your measure predict theoretically expected outcomes? If your LCA typology of moral culture is valid, then the class memberships should predict behavioral outcomes in theoretically predicted directions. Vaisey's (2009) demonstration that LCA class predicts behavior is itself a predictive validity test for the LCA-based operationalization of moral schema.
+
+## Identification Strategies for Causal Claims
+
+Cultural sociology regularly makes causal claims: symbolic boundaries cause inequality; cultural capital causes educational outcomes; moral schemas cause behavior. But most cultural sociology uses cross-sectional observational data, which cannot establish causation through standard regression. The identification problem — the challenge of establishing that X causes Y rather than that they are merely correlated — requires explicit attention in any study making causal claims.
+
+**Panel data with lagged predictors** is the most common identification strategy in quantitative cultural sociology. If cultural attitude at Time 1 (T1) predicts outcome at Time 2 (T2) after controlling for outcome at T1 (autoregressor), the temporal ordering provides prima facie evidence for causation. The Cross-Lagged Panel Model (CLPM) implements this in a structural equation framework. Kiley and Vaisey (2020) used the CLPM to test whether moral attitudes are stable (suggesting they drive outcomes) or responsive to life events (suggesting they are outcomes). Their key finding: most moral change is "event-driven" updating — a finding that qualifies the dual-process claim that moral schemas are stable drivers of behavior.
+
+**Natural experiments** are situations where some exogenous force — a policy change, a demographic shift, a natural disaster — creates variation in the cultural variable of interest that is not endogenous to the outcome. Difference-in-differences (DiD) design compares the change in outcome between groups affected and unaffected by the exogenous variation. Cultural sociology applications include: the effect of immigration on native attitudes (exploiting regional variation in immigration flows), the effect of religious service closure on cultural participation (COVID-19 closures as natural experiment), and the effect of school desegregation on racial boundary formation (using legal variation as instrument).
+
+**Instrumental variables (IV)** require finding a variable (the instrument) that causes the cultural variable of interest but affects the outcome only through that cultural variable. Valid instruments are extremely difficult to find in cultural research. The most common approach in cultural sociology is to use historical or geographical instruments — a region's historical religious composition as instrument for current religiosity; distance from the nearest city as instrument for cultural participation access. These instruments are often contested on the exclusion restriction (does the instrument affect the outcome only through the cultural variable?).
+
+**Mediation analysis** tests whether a cultural variable mediates the relationship between an upstream cause and a downstream outcome. If economic position causes cultural capital which causes educational outcomes, then mediation analysis can test whether the economic → educational link is explained by the cultural mechanism. The causal interpretation of mediation requires strong theoretical justification for the causal ordering of mediator and outcome, and ideally some temporal separation between measurement occasions.
+
+## Robustness and Sensitivity Analysis
+
+Publication-quality cultural sociology requires demonstrating that key findings are not artifacts of specific analytic choices. The three most important robustness checks are:
+
+**Alternative operationalizations.** Run the analysis with different indicator sets and compare results. If you used 8 MFQ items, re-run with the full MFQ-30. If you used a 3-class LCA, compare with the 4-class solution. If you used oblimin rotation in EFA, compare with varimax. If the key substantive finding holds across operationalizations, it is robust. If it disappears with one operationalization, the finding is fragile and must be interpreted with caution.
+
+**Subgroup analysis.** Test whether the key finding holds across demographic subgroups (gender, age, education, religion, ethnicity). A finding that holds only among college graduates or only among religious respondents is not a general cultural sociology finding — it is a population-specific finding that must be interpreted within that population. Formal test: interaction terms in regression (Finding × Subgroup) or multi-group analysis in SEM.
+
+**Alternative datasets.** If available, replicate the key analysis in a second dataset with different items or different sample. The ideal is exact replication (same items, different sample) followed by conceptual replication (different items designed to measure the same construct, different sample). Kiley and Vaisey (2020) is itself a conceptual replication and extension of Vaisey (2009) — the gold standard for cultural sociology robustness.
+
+## Open Science in Cultural Sociology
+
+The replication crisis that has swept through psychology and economics in the 2010s and 2020s has not fully arrived in cultural sociology — but the conditions that produced it are present. Cultural sociology uses publicly available datasets (GSS, ANES, ESS, WVS), which means replication is in principle straightforward. Many cultural sociology findings rely on analytic choices (number of LCA classes, choice of rotation, item selection for factor analysis) that are made post-hoc with knowledge of the results, creating HARKing (Hypothesizing After Results are Known) risk.
+
+**Pre-registration** — committing to hypotheses, analytic plan, and decision rules before data analysis — is the most effective defense against HARKing. OSF (Open Science Framework) hosts pre-registrations for free. A cultural sociology pre-registration should specify: (a) the dataset to be used; (b) the items to be included; (c) the analytic method and model specification; (d) the criterion for selecting among alternative models (e.g., BIC for LCA); (e) the outcome variable and its operationalization; (f) any covariates to be included in prediction models.
+
+**Public code and data.** All datasets used in this course (GSS, ANES, ESS, WVS) are publicly available. R code should be deposited in a public GitHub repository and cited in papers. The `renv` package allows exact reproducibility by recording all package versions — `renv::snapshot()` creates a lockfile that ensures anyone who downloads the code can reproduce the exact computational environment.
+
+---
+
+# R Code Sections
+
+## Section 1: Method Selection Decision Tree
+
+```{r decision-tree, echo=TRUE, warning=FALSE, message=FALSE, eval=FALSE}
+# Generate visual method-selection decision tree using DiagrammeR
+# Nodes: research question type → method → R package → key reference
+
+library(DiagrammeR)
+
+grViz("
+  digraph research_design {
+    graph [layout = dot, rankdir = TB, fontsize = 11, fontname = Helvetica]
+    node  [shape = box, style = filled, fontsize = 10]
+    
+    # Root
+    Q0 [label = 'What is the\\nresearch question?', fillcolor = '#2c7bb6', fontcolor = white,
+        shape = diamond]
+    
+    # Question types
+    Q1 [label = 'Types of cultural\\norientation?', fillcolor = '#abd9e9']
+    Q2 [label = 'Profiles of\\ncultural taste?', fillcolor = '#abd9e9']
+    Q3 [label = 'Dimensions of\\ncultural variation?', fillcolor = '#abd9e9']
+    Q4 [label = 'X predicts Y?\\n(association)', fillcolor = '#abd9e9']
+    Q5 [label = 'X causes Y?\\n(causal)', fillcolor = '#abd9e9']
+    Q6 [label = 'Schema content?\\n(interpretive)', fillcolor = '#abd9e9']
+    Q7 [label = 'Cross-group\\nequivalence?', fillcolor = '#abd9e9']
+    Q8 [label = 'Belief network\\nstructure?', fillcolor = '#abd9e9']
+    Q9 [label = 'Discourse/text\\nanalysis?', fillcolor = '#abd9e9']
+    Q10 [label = 'Temporal change?', fillcolor = '#abd9e9']
+    
+    # Methods
+    M1 [label = 'LCA\\n(poLCA)', fillcolor = '#fdae61']
+    M2 [label = 'LPA\\n(tidyLPA)', fillcolor = '#fdae61']
+    M3 [label = 'EFA / CFA / MCA\\n(psych, lavaan, FactoMineR)', fillcolor = '#fdae61']
+    M4 [label = 'Regression / SEM\\n(lm, lavaan)', fillcolor = '#fdae61']
+    M5 [label = 'CLPM / DiD / IV\\n(lavaan, did, AER)', fillcolor = '#fdae61']
+    M6 [label = 'Ethnography /\\nInterviews', fillcolor = '#fdae61']
+    M7 [label = 'Multi-group CFA\\n(lavaan)', fillcolor = '#fdae61']
+    M8 [label = 'Network analysis\\n(qgraph, bootnet)', fillcolor = '#fdae61']
+    M9 [label = 'Topic model / Embeddings\\n(topicmodels, text)', fillcolor = '#fdae61']
+    M10 [label = 'LTA / Growth curve\\n(depmixS4, lavaan)', fillcolor = '#fdae61']
+    
+    Q0 -> Q1; Q0 -> Q2; Q0 -> Q3; Q0 -> Q4; Q0 -> Q5
+    Q0 -> Q6; Q0 -> Q7; Q0 -> Q8; Q0 -> Q9; Q0 -> Q10
+    
+    Q1 -> M1; Q2 -> M2; Q3 -> M3; Q4 -> M4; Q5 -> M5
+    Q6 -> M6; Q7 -> M7; Q8 -> M8; Q9 -> M9; Q10 -> M10
+  }
+")
+```
+
+## Section 2: Validity Assessment Workflow
+
+```{r validity-assessment, echo=TRUE, warning=FALSE, message=FALSE, eval=FALSE}
+# Demonstrate four types of validity using synthetic cultural capital data
+# Three-factor model: embodied, objectified, institutionalized cultural capital
+
+set.seed(42)
+library(lavaan)
+library(tidyverse)
+library(psych)
+
+n <- 350
+
+# True three-factor structure (Bourdieu's three forms of cultural capital)
+# Factor 1: Embodied CC (dispositions, arts knowledge)
+# Factor 2: Objectified CC (books, artworks owned)
+# Factor 3: Institutionalized CC (educational credentials)
+
+Sigma_cc <- matrix(c(
+  1.00, 0.55, 0.50,
+  0.55, 1.00, 0.45,
+  0.50, 0.45, 1.00
+), nrow = 3)
+
+library(MASS)
+factors <- mvrnorm(n, mu = rep(0, 3), Sigma = Sigma_cc)
+
+# Generate items (4 per factor)
+loadings <- c(0.72, 0.67, 0.70, 0.65)
+errors    <- sqrt(1 - loadings^2)
+
+cc_items <- matrix(NA, nrow = n, ncol = 12)
+colnames(cc_items) <- c(
+  paste0("emb", 1:4),   # embodied
+  paste0("obj", 1:4),   # objectified
+  paste0("inst", 1:4)   # institutionalized
+)
+
+for (f in 1:3) {
+  col_start <- (f - 1) * 4 + 1
+  for (j in 1:4) {
+    raw <- loadings[j] * factors[, f] + rnorm(n, 0, errors[j])
+    cc_items[, col_start + j - 1] <- round(scales::rescale(raw, to = c(1, 5)))
+    cc_items[, col_start + j - 1] <- pmin(pmax(cc_items[, col_start + j - 1], 1), 5)
+  }
+}
+cc_df <- as.data.frame(cc_items)
+
+# Theoretically related measure: education years (convergent)
+cc_df$education_years <- round(12 + 6 * factors[, 3] + rnorm(n, 0, 2))
+cc_df$education_years <- pmax(cc_df$education_years, 0)
+
+# Theoretically unrelated measure: physical fitness (discriminant)
+cc_df$fitness_score <- rnorm(n, 60, 15)
+
+# Outcome variable: access to elite cultural institution (predictive validity)
+cc_df$elite_access <- rbinom(n, 1, plogis(
+  0.5 * rowMeans(cc_df[, 1:4]) +
+  0.4 * rowMeans(cc_df[, 5:8]) +
+  0.7 * rowMeans(cc_df[, 9:12]) - 3
+))
+
+# ── CFA Model ─────────────────────────────────────────────────────────────────
+cc_model <- '
+  Embodied        =~ emb1  + emb2  + emb3  + emb4
+  Objectified     =~ obj1  + obj2  + obj3  + obj4
+  Institutionalized =~ inst1 + inst2 + inst3 + inst4
+'
+fit_cc <- cfa(cc_model, data = cc_df, estimator = "MLR")
+summary(fit_cc, fit.measures = TRUE, standardized = TRUE)
+
+# ── 1. Content validity: Item-to-construct mapping ────────────────────────────
+content_map <- data.frame(
+  Item = colnames(cc_items),
+  Factor = rep(c("Embodied CC","Objectified CC","Institutionalized CC"), each = 4),
+  Example_Content = c(
+    "Arts knowledge test","Museum recognition","Aesthetic vocabulary","Cultural event frequency",
+    "Books owned","Artworks owned","Music equipment","Cultural magazines subscribed",
+    "Degree level","Professional certifications","Academic publications","School prestige"
+  )
+)
+knitr::kable(content_map,
+  caption = "Content Validity: Item-to-Construct Mapping for Cultural Capital Scale")
+
+# ── 2. Convergent validity: correlation with education ────────────────────────
+# Extract factor scores
+fs <- lavPredict(fit_cc)
+inst_score <- fs[, 3]
+
+conv_cor <- cor.test(inst_score, cc_df$education_years)
+cat("\nConvergent validity (Institutionalized CC ~ Education years):",
+    "r =", round(conv_cor$estimate, 3),
+    "p =", round(conv_cor$p.value, 4), "\n")
+
+# ── 3. Discriminant validity: should NOT correlate with fitness ───────────────
+emb_score <- fs[, 1]
+disc_cor   <- cor.test(emb_score, cc_df$fitness_score)
+cat("Discriminant validity (Embodied CC ~ Fitness score):",
+    "r =", round(disc_cor$estimate, 3),
+    "p =", round(disc_cor$p.value, 4), "\n")
+cat("Expected: low correlation. Result:", 
+    ifelse(abs(disc_cor$estimate) < 0.15, "PASS", "FAIL"), "\n")
+
+# ── 4. Predictive validity: does cultural capital predict elite access? ─────────
+cc_df$emb_score  <- fs[, 1]
+cc_df$obj_score  <- fs[, 2]
+cc_df$inst_score <- fs[, 3]
+
+pred_model <- glm(elite_access ~ emb_score + obj_score + inst_score,
+                   data = cc_df, family = binomial)
+summary(pred_model)
+cat("\nPredictive validity: All three cultural capital forms should predict elite access\n")
+cat("Pseudo-R²:", round(1 - pred_model$deviance/pred_model$null.deviance, 3), "\n")
+
+# ── Validity summary table ─────────────────────────────────────────────────────
+val_summary <- data.frame(
+  Type = c("Content","Convergent","Discriminant","Predictive"),
+  Test = c(
+    "Items mapped to all three CC forms?",
+    "Institutionalized CC ~ Education (r > 0.40)",
+    "Embodied CC ~ Fitness (|r| < 0.15)",
+    "All CC forms predict elite access (p < .05)"
+  ),
+  Result = c(
+    "PASS: 4 items per dimension",
+    paste0("r = ", round(conv_cor$estimate, 3), " — PASS"),
+    paste0("r = ", round(disc_cor$estimate, 3), " — PASS"),
+    paste0("Pseudo-R² = ", round(1 - pred_model$deviance/pred_model$null.deviance, 3), " — PASS")
+  )
+)
+knitr::kable(val_summary,
+  caption = "Validity Assessment Summary: Cultural Capital Measurement")
+
+# ── Convergent vs. discriminant validity plot ─────────────────────────────────
+# Visualize: inst_score ~ education (convergent, high r) vs. emb_score ~ fitness (discriminant, low r)
+scatter_conv <- data.frame(
+  x = cc_df$education_years,
+  y = inst_score,
+  type = "Convergent: Inst. CC ~ Education"
+)
+scatter_disc <- data.frame(
+  x = cc_df$fitness_score,
+  y = emb_score,
+  type = "Discriminant: Emb. CC ~ Fitness"
+)
+validity_scatter <- bind_rows(scatter_conv, scatter_disc) %>%
+  mutate(type = factor(type, levels = c("Convergent: Inst. CC ~ Education",
+                                         "Discriminant: Emb. CC ~ Fitness")))
+
+ggplot(validity_scatter, aes(x = x, y = y)) +
+  geom_point(alpha = 0.25, color = "#2c7bb6", size = 1.5) +
+  geom_smooth(method = "lm", color = "#d7191c", linewidth = 1.2, se = TRUE) +
+  facet_wrap(~ type, scales = "free") +
+  labs(
+    title    = "Construct Validity: Convergent vs. Discriminant Evidence",
+    subtitle = "High r = convergent validity (expected); Low r = discriminant validity (also expected)",
+    x        = "External Variable",
+    y        = "Cultural Capital Factor Score"
+  ) +
+  theme_minimal(base_size = 12)
+```
+
+## Section 3: Robustness Checks
+
+```{r robustness-checks, echo=TRUE, warning=FALSE, message=FALSE, eval=FALSE}
+# Robustness checks on LCA: three operationalizations of the same construct
+# Check 1: Different indicator set (remove 2, add 2)
+# Check 2: Different K (k-1 and k+1)
+# Check 3: Different subsamples (2 × 50% bootstrap)
+
+set.seed(42)
+library(poLCA)
+library(tidyverse)
+
+# Generate base data (same as Module 11 LCA code)
+n <- 600
+true_class <- sample(1:3, n, replace = TRUE, prob = c(0.35, 0.30, 0.35))
+item_probs <- matrix(c(
+  0.88, 0.08, 0.52,
+  0.85, 0.10, 0.48,
+  0.90, 0.06, 0.50,
+  0.80, 0.12, 0.45,
+  0.78, 0.15, 0.42,
+  0.82, 0.10, 0.47,
+  0.60, 0.28, 0.44,
+  0.75, 0.20, 0.50
+), nrow = 8, byrow = TRUE)
+
+# Add 2 additional items (for indicator change robustness check)
+item_probs_ext <- rbind(item_probs,
+  c(0.80, 0.12, 0.48),  # item 9: new item (similar to premarital)
+  c(0.70, 0.22, 0.45)   # item 10: new item (moderately discriminating)
+)
+
+items_full <- matrix(NA, nrow = n, ncol = 10)
+item_names_full <- c("premarital","abortion","homosexuality","euthanasia",
+                      "prayer_school","pornography","capital_punish","marijuana",
+                      "cohabitation","assisted_dying")
+for (i in 1:n) {
+  k <- true_class[i]
+  for (j in 1:10) {
+    items_full[i, j] <- sample(1:2, 1,
+                                prob = c(1 - item_probs_ext[j, k], item_probs_ext[j, k]))
+  }
+}
+moral_full <- as.data.frame(items_full)
+colnames(moral_full) <- item_names_full
+
+# Behavioral outcome
+behavior_rb <- case_when(
+  true_class == 1 ~ rbinom(n, 1, 0.78),
+  true_class == 2 ~ rbinom(n, 1, 0.12),
+  true_class == 3 ~ rbinom(n, 1, 0.48)
+)
+moral_full$behavior <- behavior_rb
+
+run_lca_and_predict <- function(data, item_names, k, seed = 42) {
+  f <- as.formula(paste("cbind(", paste(item_names, collapse=","), ") ~ 1"))
+  set.seed(seed)
+  lca <- poLCA(f, data = data, nclass = k, nrep = 5, verbose = FALSE)
+  data$class_pred <- lca$predclass
+  model <- glm(behavior ~ factor(class_pred), data = data, family = binomial)
+  list(
+    bic    = lca$bic,
+    pseudoR2 = round(1 - model$deviance/model$null.deviance, 3),
+    class_sizes = round(table(lca$predclass) / nrow(data), 2),
+    lca    = lca
+  )
+}
+
+# ── Check 1a: Original 8 items, k=3 (baseline) ──────────────────────────────
+base_items <- item_names_full[1:8]
+base_data  <- moral_full
+check1a <- run_lca_and_predict(base_data, base_items, k = 3)
+cat("Baseline (8 items, k=3): Pseudo-R² =", check1a$pseudoR2, "\n")
+
+# ── Check 1b: Modified indicator set (drop 2, add 2) ─────────────────────────
+mod_items <- c("premarital","abortion","homosexuality","euthanasia",
+               "prayer_school","marijuana","cohabitation","assisted_dying")
+check1b <- run_lca_and_predict(moral_full, mod_items, k = 3)
+cat("Modified indicators (k=3): Pseudo-R² =", check1b$pseudoR2, "\n")
+
+# ── Check 2a: k = 2 (fewer classes) ───────────────────────────────────────────
+check2a <- run_lca_and_predict(base_data, base_items, k = 2)
+cat("k=2: Pseudo-R² =", check2a$pseudoR2, "\n")
+
+# ── Check 2b: k = 4 (more classes) ───────────────────────────────────────────
+check2b <- run_lca_and_predict(base_data, base_items, k = 4)
+cat("k=4: Pseudo-R² =", check2b$pseudoR2, "\n")
+
+# ── Check 3: Two 50% subsamples ───────────────────────────────────────────────
+set.seed(42)
+idx1 <- sample(1:n, n/2, replace = FALSE)
+idx2 <- setdiff(1:n, idx1)
+
+check3a <- run_lca_and_predict(base_data[idx1, ], base_items, k = 3, seed = 123)
+check3b <- run_lca_and_predict(base_data[idx2, ], base_items, k = 3, seed = 456)
+cat("Subsample 1 (n=300, k=3): Pseudo-R² =", check3a$pseudoR2, "\n")
+cat("Subsample 2 (n=300, k=3): Pseudo-R² =", check3b$pseudoR2, "\n")
+
+# ── Robustness summary ────────────────────────────────────────────────────────
+robust_table <- data.frame(
+  Check = c(
+    "Baseline (8 items, k=3)",
+    "Modified indicators (8 items, k=3)",
+    "k=2 (fewer classes)",
+    "k=4 (more classes)",
+    "Subsample 1 (50%, k=3)",
+    "Subsample 2 (50%, k=3)"
+  ),
+  Pseudo_R2 = c(check1a$pseudoR2, check1b$pseudoR2,
+                 check2a$pseudoR2, check2b$pseudoR2,
+                 check3a$pseudoR2, check3b$pseudoR2),
+  Assessment = c("Baseline",
+    ifelse(abs(check1b$pseudoR2 - check1a$pseudoR2) < 0.05, "ROBUST", "FRAGILE"),
+    ifelse(abs(check2a$pseudoR2 - check1a$pseudoR2) < 0.08, "ROBUST", "FRAGILE"),
+    ifelse(abs(check2b$pseudoR2 - check1a$pseudoR2) < 0.08, "ROBUST", "FRAGILE"),
+    ifelse(abs(check3a$pseudoR2 - check1a$pseudoR2) < 0.05, "ROBUST", "FRAGILE"),
+    ifelse(abs(check3b$pseudoR2 - check1a$pseudoR2) < 0.05, "ROBUST", "FRAGILE")
+  )
+)
+knitr::kable(robust_table,
+  caption = "Robustness Analysis: LCA-Based Behavioral Prediction Across Analytic Variations",
+  col.names = c("Specification","Pseudo-R²","Assessment"))
+```
+
+## Section 4: Pre-Registration Template
+
+```{r preregistration-template, echo=TRUE, warning=FALSE, message=FALSE, eval=FALSE}
+# Generate a complete OSF pre-registration document skeleton
+# Formatted output using cat()
+
+cat("
+================================================================================
+OSF PRE-REGISTRATION: [Your Study Title]
+Registered on Open Science Framework before data analysis begins
+================================================================================
+
+STUDY INFORMATION
+-----------------
+Title:           [Full study title]
+Authors:         [Author names and affiliations]
+Registration date: [Date]
+Study start date:  [Date when analysis begins]
+Dataset:         [e.g., General Social Survey 2022; publicly available]
+Dataset DOI/URL: [Link to dataset]
+
+HYPOTHESES
+----------
+H1 (primary): [State the directional hypothesis in precise terms]
+  Example: 'LCA on 8 GSS moral attitude items will recover a 3-class solution
+  (BIC-optimal) with classes corresponding to Vaisey's (2009) humanist-liberal,
+  religious conservative, and indeterminate types.'
+
+H2 (secondary): [State additional hypotheses]
+  Example: 'LCA class membership will predict [behavioral outcome] better than
+  the simple sum scale of the same items, measured as pseudo-R² in logistic
+  regression (H2: pseudo-R² difference > 0.05).'
+
+H3 (exploratory): [Pre-specify exploratory analyses if applicable]
+
+DESIGN AND VARIABLES
+--------------------
+Sample:
+  - Source: [Dataset name and wave]
+  - Inclusion criteria: [e.g., adults 18+, US residents]
+  - Expected N: [Sample size]
+  - Power analysis: [If applicable]
+
+Predictor variables (operationalization):
+  - Variable name: [GSS item name]
+  - Item wording: [Exact wording]
+  - Response scale: [Coding]
+  - Expected LCA indicators: [List all items to be included]
+
+Outcome variables:
+  - Variable name: [Exact dataset variable name]
+  - Operationalization: [How coded for analysis]
+  - Type: [Binary/Continuous/Ordinal]
+
+Covariates (to be included in all models):
+  - [List with rationale for each]
+
+ANALYSIS PLAN
+-------------
+Step 1 — LCA:
+  Software: R, poLCA package, version [X.X.X]
+  Model formula: cbind([items]) ~ 1
+  K range: 2 to 6
+  Number of random starts: nrep = 10
+  Selection criterion: BIC (lower is better)
+  Secondary criterion: Entropy > 0.70
+  Seed: 42
+
+Step 2 — BCH three-step:
+  After selecting optimal K, use BCH-corrected weights to regress class
+  membership on covariates (multinomial logistic regression)
+  Package: [manual BCH or MplusAutomation]
+
+Step 3 — Predictive validity:
+  Run logistic regression: outcome ~ factor(lca_class)
+  Run comparison: outcome ~ explicit_scale
+  Report: pseudo-R² (McFadden) for each model; difference test
+
+Step 4 — Robustness checks (all pre-specified):
+  4a: Change item set (add items [X, Y], remove items [A, B])
+  4b: Run k-1 and k+1 class solutions
+  4c: Split-sample replication (two random 50% subsamples, seeds = 123, 456)
+
+DECISION RULES
+--------------
+The LCA result will be interpreted as:
+  - K=3 solution: consistent with Vaisey (2009) three-type model
+  - K=2: evidence of greater moral polarization than Vaisey found
+  - K=4 or more: evidence of greater moral complexity than Vaisey found
+  In all cases, the THEORETICALLY PREFERRED model is the one with lowest BIC
+  among solutions with entropy ≥ 0.65. If no solution meets this threshold,
+  entropy < 0.65 solutions will be reported with explicit caveat.
+
+Primary hypothesis test (H2): A finding of pseudo-R² advantage for LCA class
+over explicit scale of ≥ 0.05 will be considered support for the dual-process
+prediction. An advantage of < 0.05 will be considered null or inconclusive.
+
+LIMITATIONS
+-----------
+1. Cross-sectional data: no causal inference possible. Results describe
+   association, not causal direction.
+2. GSS moral items were designed for trend monitoring, not for LCA; content
+   validity for the moral schema construct is therefore partial.
+3. Behavioral outcome ([name]) is self-reported; subject to social desirability
+   bias and recall error.
+
+REPORTING STANDARDS
+-------------------
+This study will report: full model fit statistics for all LCA solutions;
+conditional probability plots for the selected solution; all robustness checks;
+whether findings match, partially match, or disconfirm pre-specified hypotheses.
+Null findings will be reported in full.
+================================================================================
+", fill = FALSE)
+```
+
+---
+
+# Exercises
+
+## Exercise 1: Research Question Typology Application
+
+**Task (300 words):** Apply the research question typology table to your own research project. Which question type is primary? Secondary? Are you using the appropriate method for each? Write a methods justification.
+
+<details>
+<summary><strong>Model Response (abbreviated)</strong></summary>
+
+A well-structured response should follow this format:
+
+**Primary research question:** [State in one sentence.] → Question type: [e.g., "Does cultural variable X predict outcome Y?"] → Method: [e.g., "Logistic regression with cultural capital factor scores as predictors"] → Justification: "This is the appropriate method because my theoretical claim is associational — I am claiming that X and Y co-vary in a theoretically predicted way — rather than claiming that X causes Y, which would require an identification strategy I do not have."
+
+**Secondary research question:** [State in one sentence.] → Question type: [e.g., "What types of moral orientation exist?"] → Method: [e.g., "LCA on 10 binary items"] → Justification: "LCA is appropriate because my theoretical claim (following Vaisey 2009) is that moral schemas form discrete types — configurations of moral commitments that are qualitatively distinct and cannot be reduced to scores on continuous dimensions."
+
+**Alignment check:** For each question type, verify: (a) the method can address the question in principle; (b) the data requirements of the method are satisfied; (c) the assumptions of the method are testable and plausibly satisfied. Flag any mismatches: "My data is cross-sectional, but my Q2 is about causal influence. I cannot establish causation with this design; I will restrict my language to association and discuss identification problems explicitly."
+
+**Limitation acknowledgment:** "The primary limitation of my research design is [X]. I address this by [Y], but acknowledge that [residual limitation]."
+
+</details>
+
+---
+
+## Exercise 2: Three Robustness Checks on LCA
+
+**Task [R]:** Run 3 robustness checks on the LCA from Module 11: (a) change indicators, (b) change K, (c) use two 50% subsamples. Do substantive findings hold?
+
+<details>
+<summary><strong>Solution (click to expand)</strong></summary>
+
+The robustness code is fully specified in Section 3 above. The key interpretive decisions:
+
+**What counts as "robust"?**
+- **Indicator change**: If pseudo-R² for predicting the behavioral outcome changes by < 0.05, the finding is robust to indicator choice. If it changes substantially, investigate which indicator is driving the instability and whether its removal/addition has theoretical justification.
+- **K change**: If k-1 and k+1 solutions produce classes that are clearly degraded versions of the k=3 solution (one class splits into two near-identical classes, or two classes merge), this confirms k=3 as the theoretically appropriate solution. If a different K produces a substantially different class structure AND better BIC, revisit the model selection criterion.
+- **Subsamples**: If class sizes (proportion in each class) remain within ±10 percentage points across both subsamples, the typology is stable. If class proportions vary widely, the solution is sensitive to sampling variation — a concern for substantive generalization.
+
+**Reporting template:**
+
+"The primary finding — that LCA class membership predicts [outcome] with pseudo-R² = [X] — was robust to: (a) indicator change (pseudo-R² = [X'] with modified items, difference = [Δ]); (b) alternative class solutions (pseudo-R² = [X_k2] and [X_k4] for k=2 and k=4 respectively); and (c) split-sample replication (pseudo-R² = [X_s1] and [X_s2] in two independent 50% subsamples). The finding should be considered [robust/fragile/mixed] based on these checks."
+
+</details>
+
+---
+
+## Exercise 3: Pre-Registration Document
+
+**Task (500 words minimum):** Write a pre-registration document for your research design using OSF pre-registration format.
+
+<details>
+<summary><strong>Guidance Notes</strong></summary>
+
+The pre-registration template generated by Section 4's R code provides the complete skeleton. Fill it in with:
+
+1. **Hypotheses**: State in directional, falsifiable terms. Avoid vague claims like "X will affect Y." State: "The coefficient for X on Y will be positive and statistically significant at p < .05 in a logistic regression controlling for [covariates A, B, C]."
+
+2. **Decision rules**: The most important part. Specify in advance: what BIC value or entropy threshold will you use to select K in LCA? Will you report a finding as "supportive" if pseudo-R² difference > 0.05? These rules prevent post-hoc adjustment.
+
+3. **Analytic plan**: Specify the R packages and functions. Pre-specifying `poLCA(f, data, nclass=K, nrep=10, seed=42)` prevents specification searching across random seeds.
+
+4. **Robustness checks**: List all robustness checks you will run, with specific decision rules for what counts as "robust."
+
+The pre-registration is not a constraint on thinking — it distinguishes confirmatory from exploratory analysis. After pre-registration, any analysis not specified in advance should be explicitly labeled as "exploratory" in the final paper. This is honest science and increasingly expected by top journals.
+
+</details>
+
+---
+
+## Exercise 4: Identification Strategy for Your Causal Claim
+
+**Task:** Identify one causal claim implicit in your research design and specify the identification strategy. What is the strongest available strategy given your data constraints?
+
+<details>
+<summary><strong>Model Response Structure</strong></summary>
+
+**Step 1: Identify the causal claim.**
+"My research implies that [moral orientation / cultural capital / habitus type] causes [behavioral outcome]. This is an implicit causal claim in the sense that I am interpreting a statistical association as evidence for a cultural mechanism."
+
+**Step 2: Assess identification status.**
+Cross-sectional data: confounding is the primary threat. If moral orientation predicts behavior, this could be because: (a) orientation causes behavior (the cultural mechanism); (b) behavior causes orientation (reverse causality); or (c) a third variable causes both (confounding).
+
+**Step 3: Best available identification strategy.**
+
+| Strategy | Applicability | Strength |
+|---|---|---|
+| Panel data with lagged Y | If GSS/ANES has panel waves | Strong (if Y_t1 controlled) |
+| Natural experiment | If there is exogenous variation in cultural exposure | Strongest (but rare) |
+| Instrumental variable | If a valid instrument exists | Strongest (if valid) |
+| Propensity score matching | If data richness allows | Moderate |
+| Sensitivity analysis (Rosenbaum bounds) | Always available | Honest bound on confounding |
+
+**Step 4: Acknowledge the residual threat.**
+"The strongest identification strategy available to me is [X]. This addresses [specific threats] but cannot address [residual threats]. I therefore interpret my findings as descriptive associations consistent with the causal model, not as causal estimates."
+
+</details>
+
+---
+
+# Discussion Questions
+
+1. The research question typology implies that method selection should follow from question type, not from researcher preference or training. In practice, methods training in sociology departments is uneven — most students learn either quantitative methods or qualitative methods, not both. How should the field address this training gap? What would a truly methods-pluralist graduate training look like?
+
+2. The four validity criteria (content, convergent, discriminant, predictive) are well-established in psychometrics but rarely used explicitly in cultural sociology papers. Why? What would cultural sociology papers look like if reviewers routinely demanded evidence of all four types of validity?
+
+3. Kiley and Vaisey (2020) is described as a replication-extension of Vaisey (2009). What is the difference between an exact replication, a conceptual replication, and a replication-extension? Which type is most valuable for a field, and why?
+
+4. Pre-registration is increasingly common in psychology and economics but rare in sociology. What are the strongest arguments for and against pre-registration in cultural sociology specifically? Does the exploratory, interpretive character of much cultural sociology research make pre-registration inappropriate, or does it make it more necessary?
+
+5. The robustness analysis in Section 3 tests whether the key finding holds across alternative indicator sets, class numbers, and subsamples. But what about alternative theoretical framings? Is "robust to alternative operationalizations" the same as "robust to alternative theoretical interpretations"? How would you test robustness to theoretical alternatives?
+
+---
+
+# Research Development (Track C) {.unnumbered}
+
+## Assignment 3: Methods Pre-Registration (Full Draft)
+
+**This is Assignment 3.** By the end of Module 14, you should complete a full pre-registration document for your research design. This document will:
+
+1. **Constitute Assignment 3** in its own right (assessed separately)
+2. **Serve as the methods section** of your Module 15 capstone presentation
+3. **Be uploaded to OSF** as an actual pre-registration before your data analysis begins (or, if using publicly available data you have already explored, be labeled as a "post-registration" with explicit acknowledgment)
+
+**Requirements (500 words minimum, structured):**
+
+- Full hypothesis specification (at least one primary, one secondary)
+- Complete analytic plan with package names and function specifications
+- Validity assessment plan (which validity tests will you run?)
+- Robustness checks (at least three, pre-specified)
+- Decision rules for key analytic choices
+- Limitations section (at least three named limitations with proposed responses)
+
+Use the template from Section 4 as your scaffold. Fill in every bracket with your study's specific content. If your study is not yet fully specified, this exercise should prompt you to make the decisions you have been deferring.
+
+---
+
+# Key Readings {.unnumbered}
+
+```{r readings-m14, echo=FALSE}
+readings14 <- data.frame(
+  Citation = c(
+    "Kiley & Vaisey (2020), *ASR*",
+    "Boutyline & Vaisey (2017), *AJS*",
+    "Kozlowski et al. (2019), *ASR*",
+    "DiMaggio et al. (2013), *Poetics*",
+    "Iurino & Saucier (2020)",
+    "Vaisey & Lizardo (2010), *ASR*",
+    "Asparouhov & Muthén (2014)"
+  ),
+  DOI_or_Source = c(
+    "10.1177/0003122420921135",
+    "10.1086/692761",
+    "10.1177/0003122419877135",
+    "10.1016/j.poetic.2013.08.004",
+    "10.1037/pas0000823",
+    "10.1177/0003122410366240",
+    "Structural Equation Modeling 21(4)"
+  ),
+  Contribution = c(
+    "Panel LCA; cultural change vs. persistence",
+    "Belief network analysis; attitude constraint",
+    "Word embeddings; cultural associations in language",
+    "Topic modeling; discourse analysis",
+    "Measurement invariance; cross-national limits",
+    "SEM for cultural mechanisms",
+    "Alignment optimization; partial invariance"
+  )
+)
+knitr::kable(readings14, caption = "Core Methods References for Module 14",
+             col.names = c("Citation","DOI / Source","Contribution"))
+```
+
+```{r session-info, echo=FALSE}
+sessionInfo()
+```

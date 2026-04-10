@@ -1,0 +1,448 @@
+---
+title: "Module 3: Schemas, Frames, Scripts, and Cultural Logics"
+subtitle: "Concepts, Debates, and Operationalization"
+author: "MA Cultural and Cognitive Sociology"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    theme: flatly
+    code_folding: show
+    number_sections: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+```
+
+# Weeks 5–6: Schemas, Frames, Scripts, and Cultural Logics
+
+## Overview
+
+The theoretical vocabulary examined in this module — schemas, frames, scripts, and cultural logics — constitutes the core conceptual toolkit of cultural and cognitive sociology. Each of these concepts captures something real about how culture operates in the organization of social life, but they are often deployed interchangeably in ways that obscure important distinctions with direct methodological consequences. A researcher who conflates a schema (an automatic, prereflective cognitive structure) with a frame (a situationally deployed interpretive resource) will design measurement instruments that tap the wrong level of cognitive processing and draw theoretical conclusions that are not warranted by the data. The goal of this module is to achieve conceptual precision: to understand what each of these concepts claims to describe, where they overlap and where they diverge, and what empirical strategies follow from each.
+
+The central methodological challenge of the module is what we will call the "measurement indeterminacy problem": because cultural constructs like schemas and frames are defined in ways that make them prereflective or situationally constructed, standard survey instruments — which rely on respondents' ability to reflect on and report their mental states — are systematically mismatched to the constructs they claim to measure. This module surveys the main methodological responses to this problem, from indirect survey methods (LCA on attitude batteries) to implicit measures (IAT, response latency) to ethnographic behavioral observation, assessing the strengths and limitations of each.
+
+---
+
+## 1. Schema: From Cognitive Science to Structural Sociology
+
+The concept of schema enters social science from the cognitive psychology of memory, specifically from Frederic Bartlett's foundational 1932 work *Remembering* (Cambridge University Press), in which Bartlett demonstrated experimentally that human memory is not a passive recording device but an active reconstructive process guided by prior knowledge structures. His "War of the Ghosts" experiments — in which British participants repeatedly recalled an unfamiliar Native American narrative — showed that each retelling assimilated the original story to the participant's existing cultural schemas: elements that did not fit their cultural frames were distorted, simplified, or omitted; elements that did fit were elaborated and normalized. The theoretical conclusion was that memory is schema-driven in a constitutive sense: what we remember is not the raw input but a schematized reconstruction of it.
+
+The sociological appropriation of the schema concept transformed its theoretical status. In cognitive psychology, schemas are individual cognitive structures, acquired through individual learning history. In sociology, the question is not how any individual acquires schemas but how schemas are socially distributed, collectively maintained, and reproduced through interaction and institutional practice. The critical move comes in William Sewell Jr.'s 1992 *American Journal of Sociology* article "A Theory of Structure: Duality, Agency, and Transformation" (DOI: 10.1086/229967), which redefines social structure through a dual-aspect theory: structure consists of *schemas* (virtual, transposable rules and schemas for action) and *resources* (actual, material, or social capacities). This is a sociological adaptation of Giddens' structuration theory, but Sewell sharpens it in a crucial direction: schemas are explicitly cognitive — they are the cognitive rules, procedures, and protocols that actors carry with them and deploy across institutional contexts.
+
+The two properties Sewell attributes to schemas have direct methodological implications. First, *transposability*: schemas learned in one context can be applied in structurally analogous situations in other contexts. A person who learns to navigate hierarchical authority relations in a military setting will carry those schemas into civilian organizational life. This means that behavior in domain B can be partly explained by schemas learned in domain A — a finding that would be theoretically significant but empirically invisible if the researcher studied only domain B. Second, *polysemy*: schemas can be applied in multiple, sometimes contradictory ways. The same schema of "family" can be deployed to support both patriarchal authority and egalitarian partnership, depending on which aspects of the schema are activated by the context. This means that knowing a person holds a particular schema does not determine how they will deploy it in any specific situation — the relationship between schemas and behavior is stochastic rather than deterministic.
+
+The conjunction of transposability and polysemy creates the "measurement indeterminacy problem" for schema research. If the same observable behavior can activate multiple schemas, and if the same schema can generate multiple behaviors, then there is no direct one-to-one correspondence between behavioral or attitudinal indicators and underlying schemas. The researcher cannot infer from a response to a single survey item which schema activated that response; they can only infer schematic structure from the *pattern* of responses across multiple items in multiple contexts — which is precisely what latent variable methods (LCA, CFA) are designed to capture.
+
+---
+
+## 2. Frame: Goffman, Social Movements, and the Interactional Level
+
+Erving Goffman's *Frame Analysis* (1974, Harvard University Press, Chapters 1–2) introduced frames into social science as an account of the cognitive work involved in understanding social situations. Goffman's argument is that social interaction is not self-interpreting: actors must actively *frame* each situation — determine what kind of activity is occurring, what role they and others are playing, what the expectations are — before they can participate competently. A frame, for Goffman, is the answer to the question "What is it that's going on here?" It is a definition of the situation that organizes actors' perceptions, interpretations, and responses.
+
+Several features distinguish frames from schemas in Goffman's usage. Frames are *situational and interactional*: they are brought to bear on specific ongoing interactions, not stored as deep dispositional structures. They can be shifted, contested, and transformed within an interaction — a conversation can be reframed from friendly banter to hostile confrontation through a single linguistic move. Frames are also *publicly legible*: they operate through shared understandings of how situations are defined, and actors can negotiate frame definitions with one another. This public, interactional character of frames makes them more accessible to direct research methods than schemas: ethnographic observation, conversation analysis, and discourse analysis can capture frame deployment in real time.
+
+Snow and Benford's application of the frame concept to social movement mobilization (1988, *Sociological Forum*) transformed it into an explicitly strategic concept. Successful movement mobilization requires *frame alignment* — the coordination of participants' interpretive frames with the movement's frame. Snow and Benford identify three framing tasks: *diagnostic framing* (identifying the problem and attributing blame — e.g., "poverty is caused by structural inequality, not individual failure"); *prognostic framing* (identifying the solution — e.g., "raise the minimum wage"); *motivational framing* (providing a call to action — e.g., "if we organize, we can win"). This tripartite structure has been extensively used in social movement research and has generated productive empirical work, including content analysis of movement documents, media coverage, and activist interviews.
+
+The distinction between frames and schemas — both of which organize interpretation and guide behavior — is subtle but consequential. Wood, Stoltz, Van Ness, and Taylor's 2018 *Sociological Theory* article "Schemas and Frames" (DOI: 10.1177/0735275118794901) provides the most rigorous conceptual clarification in the recent literature. Their argument is that schemas are dispositional and automatic — they operate below the level of conscious deployment — while frames are situational and potentially deliberate — they are mobilized and sometimes contested in the course of interaction. This distinction has measurement implications: schemas should be measured through instruments that do not require deliberate reflection (LCA on attitude batteries, implicit measures, behavioral observation); frames can be measured through content analysis of discourse, interview-based analysis of sense-making, and ethnographic study of interpretive activity.
+
+---
+
+## 3. Script: Cognitive Structure for Routine Event Sequences
+
+The script concept derives from the cognitive science of artificial intelligence, specifically from Roger Schank and Robert Abelson's 1977 work *Scripts, Plans, Goals and Understanding* (Erlbaum), which proposed that a central challenge in natural language understanding is representing the organized knowledge actors have about routine event sequences. A "restaurant script" contains organized knowledge about the sequence of events in a restaurant visit: entering, being seated, receiving menus, ordering, receiving food, eating, receiving the bill, paying, leaving. This sequentially organized knowledge guides both comprehension (understanding descriptions of restaurant visits even when many steps are omitted) and behavior (acting appropriately in restaurant settings without deliberate planning).
+
+The sociological significance of scripts is that they reveal how much of routine social interaction is cognitively pre-organized, requiring minimal deliberate planning or conscious attention. Social life is possible largely because actors share scripts for common interaction types — they know, without explicit negotiation, what to expect and what to do in meetings, classrooms, medical consultations, job interviews, and a vast range of other routine settings. Scripts reduce the cognitive load of social participation by providing ready-made interaction templates that can be deployed automatically.
+
+Ridgeway and Correll (2004) extend the script concept in a direction of particular relevance to cultural sociology: they argue that status characteristics — gender, race, education — function as scripts for interaction. When actors encounter others in task situations, they automatically activate status-relevant expectations derived from cultural beliefs about the relative competence associated with different social categories. These expectations script the interaction: who speaks more, whose suggestions are accepted, who is deferred to, who is interrupted. This status characteristics theory makes testable predictions about interaction micro-processes and has been extensively validated experimentally.
+
+The methodological implication of the script concept is that behavior in routine situations is often the most theoretically informative data point, precisely because scripts govern it automatically. Observation of interaction sequences — rather than interview reports about attitudes toward the interaction — is the most direct route to script content. Conversation analysis and interaction coding schemes are the appropriate methods for script research.
+
+---
+
+## 4. Cultural Logic: The Macro-Level of Meaning
+
+The institutional logics perspective, initiated by Friedland and Alford's 1991 chapter "Bringing Society Back In: Symbols, Practices, and Institutional Contradictions" (in Powell & DiMaggio (eds.), *The New Institutionalism in Organizational Analysis*, University of Chicago Press), locates culture at a level above individual cognition: not the schemas and frames through which individuals process experience, but the macro-level organizing principles that structure entire institutional domains. Friedland and Alford identify five central institutional orders of Western capitalist societies — capitalism, the state, democracy, the nuclear family, and Christianity — each with its own logic: its own categories of practice and discourse, its own organizing principles, its own criteria of value and legitimacy.
+
+The significance of the institutional logics framework is that it provides a structural account of cultural variation that is irreducible to individual cognition. Organizations and fields are structured by multiple, sometimes contradictory logics simultaneously — a hospital is governed simultaneously by a medical logic (patient welfare, clinical judgment, professional autonomy) and a market logic (cost efficiency, throughput, competitive positioning). When logics conflict, organizational actors must negotiate between them, and the resolution of that negotiation shapes the practices that emerge. This is a cultural explanation of organizational behavior that operates at the field level, not the individual level.
+
+Thornton, Ocasio, and Lounsbury's 2012 book *The Institutional Logics Perspective* (Oxford University Press, Chapters 1–3) systematizes and extends the framework, showing how logics operate simultaneously at multiple levels: societal-level cultural orders, field-level organizational arrangements, and individual-level cognitive schemas. The multi-level problem is the theoretical challenge at the core of the institutional logics perspective: how do macro-level logics "get into" actors' heads? The answer, Thornton et al. propose, is through socialization, through the organizational arrangements that actors participate in, and through the material practices that logics mandate. This is a Bourdieusian answer, in effect: logics become embodied as habitus through participation in field-specific practice.
+
+The distinction between cultural logics and schemas/frames is a distinction of level: logics are structural principles that organize fields and institutions; schemas are the cognitive residue of those logics as they become embodied in individual actors. The two levels are not independent — schemas reflect logics, and logics are reproduced through the schematic processing of individual actors — but they are analytically distinct and require different methods to study. Logics are most accessible through comparative historical analysis, document analysis, and ethnography of organizational practice; schemas through the individual-level methods described in the rest of this module.
+
+---
+
+## 5. The Schema Measurement Problem: Three Methodological Approaches
+
+The measurement indeterminacy problem identified above — that schemas are pre-reflective and therefore not fully accessible to introspective report — does not mean that schemas cannot be studied empirically. It means that standard survey methods are insufficient on their own and must be complemented by methods designed to tap automatic processing more directly. Three methodological approaches are available in the literature, each with distinct strengths and limitations.
+
+**Vaisey's indirect survey approach** (2009, DOI: 10.1086/597179) uses Latent Class Analysis on attitude batteries to identify patterns of schematic response that respondents themselves cannot fully articulate. The logic is that if a latent schema is organizing a respondent's responses to multiple attitude items, that organization should show up as a pattern in the data — items associated with the same schema will co-occur systematically across respondents, producing identifiable latent classes. The key move is to treat the *pattern* of responses (LCA) rather than any single item response as the indicator of schematic structure. This approach has the advantage of using existing survey data and does not require experimental manipulation; its limitation is that it remains vulnerable to the criticism that survey items, even forced-choice, still require deliberate response generation and may not penetrate below System 2 processing.
+
+**Implicit measures** — the Implicit Association Test (IAT), response latency measures, priming paradigms — are designed to measure automatic cognition more directly by assessing the speed and accuracy of associations rather than deliberately constructed attitudes. Miles, Charron-Chénier, and Schleifer's 2019 *ASR* paper "Measuring Automatic Cognition" (DOI: 10.1177/0003122419832497) demonstrates the feasibility of deploying web-based response latency measures in large samples, arguing that the speed with which respondents associate concepts (e.g., White/Black faces with positive/negative attributes in the race IAT) reflects automatic schematic associations that explicit attitude items may not capture. Their paper is a methodological landmark because it demonstrates that implicit measures are deployable at scale and yield substantively different information than explicit attitude items — the implicit and explicit measures often diverge, and both diverge from self-reported behavior, suggesting that they tap distinct layers of cultural processing.
+
+**Ethnographic and observational methods** sidestep the problem of reflective access altogether by studying behavior directly, inferring schemas from the regularities of practice rather than from respondents' reports about their mental states. Loïc Wacquant's *Body and Soul* (2004) is the paradigmatic example: Wacquant studied boxing by becoming a boxer himself, undergoing the same physical training regimen as his subjects and acquiring, in his own body, the practical schemas that organize boxers' perception, movement, and technique. The schemas he describes — the boxer's kinesthetic sense of distance, the automatic reading of opponents' "tells," the embodied timing of the jab — are simply not accessible through interview or survey; they are only visible in practice. The limitation of ethnographic methods for schema research is scope: they are highly intensive and yield detailed, context-specific accounts of particular schematic communities, but they do not support the cross-group comparisons and statistical modeling that large-N quantitative approaches enable.
+
+---
+
+## 6. Hunzaker and Valentino (2019): Mapping Cultural Schemas Through Concept Association
+
+Hunzaker and Valentino's 2019 *ASR* paper "Mapping Cultural Schemas: From Theory to Method" (DOI: 10.1177/0003122419875638) represents the current methodological frontier for schema measurement in quantitative cultural sociology. The paper proposes a survey method specifically designed to elicit cognitive associations rather than consciously constructed attitudes: respondents are presented with a focal concept (e.g., "poverty," "success," "family") and asked to rate the closeness of its association with a set of attribute words. The resulting association matrices — aggregated across respondents — capture the shared cognitive structure of the relevant cultural domain: which attributes are strongly associated with the focal concept, which are distant, and how the association structure varies across social groups.
+
+The method's theoretical advantage is that it asks about associations rather than attitudes. "How strongly do you associate [poverty] with [laziness]?" requires a different cognitive operation than "Do you think poor people are lazy?" The first question taps a more automatic associative link; the second invites deliberate moral evaluation and is more susceptible to social desirability bias. The schema mapping approach aims to get closer to the automatic cognitive structure while remaining deployable in standard survey formats.
+
+The paper applies the method to poverty schemas — the cultural representations through which Americans understand the causes and nature of poverty. The results show that American poverty schemas are organized around two primary dimensions: a "deserving/undeserving" axis (which attributes responsibility and blame) and a "structural/individual" axis (which locates causality). These dimensions are differentially activated by social group membership, education, and political ideology, and they predict attitudes toward poverty policy more strongly than explicit political ideology measures. This is methodologically significant: the schema map captures cultural structure that explicit attitude items miss.
+
+---
+
+## 7. Homan, Valentino, and Weed (2017): Poverty Schemas as Empirical Application
+
+Homan, Valentino, and Weed's 2017 *Social Forces* paper "Being and Becoming Poor" (DOI: 10.1093/sf/sow071) provides a methodological model for applying schema theory in a survey experiment design. The paper examines how cultural schemas about poverty shape beliefs about poor people and poverty policy. The experimental design embeds variation in the racial cues associated with poverty — drawing on the well-established finding in American politics that racial schemas are activated by poverty-related stimuli — and measures how those activations modulate support for welfare policy.
+
+The paper's methodological contribution is to demonstrate that schema activation can be studied experimentally, not merely as a cross-sectional correlate. By randomly assigning respondents to conditions that differentially activate race-poverty schema linkages, Homan et al. can make causal claims about how schema activation shapes policy attitudes that cross-sectional survey research cannot support. The factorial survey design — in which vignette elements are randomly varied — is the standard instrument for this purpose, and the paper is a model of its execution.
+
+---
+
+## Methods Lab 3: Survey Design for Schema Detection
+
+In this lab we compare two versions of the same survey question — an explicit attitude item and a vignette-based scenario item — and demonstrate that vignette designs produce different distributional patterns consistent with the hypothesis that they access more automatic judgment.
+
+```{r lab3-setup, echo=TRUE, warning=FALSE, message=FALSE, eval=FALSE}
+library(tibble)
+library(dplyr)
+library(ggplot2)
+library(tidyr)
+
+set.seed(42)
+
+n <- 200  # 200 simulated respondents
+
+# ====================================================================
+# TWO CONDITIONS:
+# Condition 1: Direct Likert item
+#   "Do you agree that poor people are largely responsible for their poverty?"
+#   (1 = Strongly disagree to 5 = Strongly agree)
+#   Expected: ceiling effect at agree end due to social desirability
+#   suppressing "agree" responses; compressed distribution
+#
+# Condition 2: Vignette scenario
+#   "John is 35, works part-time, and cannot pay his rent this month.
+#    On a scale of 1-5, how much is his situation the result of
+#    his own choices?"
+#   Expected: more variance, less ceiling effect, more automatic
+#   schema-consistent responses activated by the concrete scenario
+#
+# Condition 3: Open-ended (simulated as normal distribution, high SD)
+#   "Please briefly describe why people become poor in your view."
+#   Open-ended coded for individual vs. structural attribution.
+#   Simulated as a continuous variable representing structural attribution.
+# ====================================================================
+
+# Condition 1: Direct Likert item
+# Social desirability suppresses "agree" (high values) → beta distribution
+# skewed toward "disagree" end
+direct_likert <- round(
+  rbeta(n, shape1 = 2.5, shape2 = 4.5) * 4 + 1
+)
+direct_likert <- pmin(pmax(direct_likert, 1), 5)
+
+# Condition 2: Vignette-based item
+# More even distribution — concrete scenario activates automatic schemas
+# that are less subject to social desirability suppression
+# Simulated as approximately uniform with slight central tendency
+vignette_item <- round(
+  rbeta(n, shape1 = 2.2, shape2 = 2.2) * 4 + 1
+)
+vignette_item <- pmin(pmax(vignette_item, 1), 5)
+
+# Condition 3: Open-ended (simulated as structural attribution score)
+# Open-ended responses show highest SD — respondents freely elaborate
+# This captures both ends of the attribution continuum
+open_ended <- round(
+  rnorm(n, mean = 2.8, sd = 1.4)
+)
+open_ended <- pmin(pmax(open_ended, 1), 5)
+
+# Combine into a dataset
+survey_data <- tibble(
+  respondent = 1:n,
+  direct_likert = direct_likert,
+  vignette_item = vignette_item,
+  open_ended = open_ended
+)
+
+# Reshape to long format
+survey_long <- survey_data %>%
+  pivot_longer(
+    cols = c(direct_likert, vignette_item, open_ended),
+    names_to = "item_type",
+    values_to = "response"
+  ) %>%
+  mutate(
+    item_type = factor(item_type,
+                       levels = c("direct_likert", "vignette_item", "open_ended"),
+                       labels = c("Direct Likert", "Vignette Scenario", "Open-Ended"))
+  )
+
+# ====================================================================
+# VISUALIZATION: Violin plots with overlaid boxplots
+# Expected output:
+# Direct Likert: compressed distribution, skewed toward "disagree"
+#   — consistent with social desirability effects
+# Vignette: more symmetric, covers full range, less ceiling effect
+#   — consistent with more automatic schema activation
+# Open-ended: widest distribution, highest SD
+#   — consistent with unrestricted elaboration of both schema poles
+# ====================================================================
+
+ggplot(survey_long, aes(x = item_type, y = response, fill = item_type)) +
+  geom_violin(alpha = 0.6, trim = FALSE) +
+  geom_boxplot(width = 0.12, outlier.shape = NA, alpha = 0.85,
+               color = "gray30") +
+  geom_jitter(width = 0.08, alpha = 0.15, size = 0.8) +
+  scale_fill_manual(values = c("#20808D", "#A84B2F", "#1B474D")) +
+  labs(
+    title = "Distribution of poverty attribution responses by item type",
+    subtitle = "Simulated data (n=200): consistent with differential schema access by item format",
+    x = "Item Format",
+    y = "Response (1 = structural attribution, 5 = individual attribution)",
+    fill = "Item Type"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "none") +
+  scale_y_continuous(breaks = 1:5)
+
+# ====================================================================
+# STATISTICAL SUMMARY
+# ====================================================================
+survey_long %>%
+  group_by(item_type) %>%
+  summarise(
+    mean = round(mean(response), 2),
+    sd = round(sd(response), 2),
+    min = min(response),
+    max = max(response),
+    ceiling_effect_pct = round(mean(response == 5) * 100, 1)
+  ) %>%
+  knitr::kable(
+    caption = "Distributional properties by item format",
+    col.names = c("Item Type", "Mean", "SD", "Min", "Max", "% at Ceiling")
+  )
+```
+
+**Interpretation note:** The vignette condition is expected to show less pronounced ceiling effects and more variance than the direct Likert condition. This pattern is theoretically interpretable as the vignette condition activating more automatic, schema-consistent judgments while the direct Likert condition activates more deliberate, socially desirable responding. The high variance in the open-ended condition reflects the freedom respondents have to elaborate either structural or individual attribution schemas at length, producing a distribution that covers the full scale.
+
+---
+
+## Exercises
+
+### Exercise 1: Distinguishing Schema, Frame, Script, and Cultural Logic
+
+**Prompt:** Write 400 words distinguishing schema, frame, script, and cultural logic using the domain of medical encounters as your empirical example. Show how the same observable behavior can be theorized using each concept, and what that implies for measurement.
+
+<details>
+<summary>**Full Annotated Solution**</summary>
+
+Consider the observable behavior of a patient who does not ask their physician questions during a clinical consultation, despite having concerns and not fully understanding the diagnosis. This behavior is ubiquitous and sociologically interesting — patient silence is one of the most consequential features of clinical encounters, with direct implications for informed consent, treatment adherence, and health equity. Each of the four conceptual frameworks offers a distinct theoretical account of this behavior.
+
+**Schema:** A schema-theoretic account would argue that the patient's silence reflects an automatic cognitive schema of "doctor-patient encounter" in which the physician is the authoritative source of medical knowledge and the patient is a recipient of that knowledge, not a co-producer of it. This schema is acquired through prior experience of medical encounters and is activated automatically when the patient enters the clinical setting. The key features of the schema — deference to medical authority, presentation of symptoms without elaboration, acceptance of diagnosis without challenge — are enacted automatically, below the level of conscious deliberation. The patient is not deciding to be silent; the schema is generating silent behavior without deliberate choice. Measurement implication: to study this schema, researchers should not ask patients whether they "believe they should ask questions" (which activates System 2 and may produce responses inconsistent with the schema). Instead, they should observe actual consultation behavior, or use vignette designs that present clinical scenarios and measure response patterns without direct attitude questions.
+
+**Frame:** A framing account would argue that the patient's silence reflects the situational frame that governs clinical encounters: this is a "medical consultation," not a "collaborative conversation." The frame defines roles (expert physician, lay patient), legitimate speech acts (symptom description, diagnosis delivery, prescription), and the appropriate exercise of agency (physician diagnoses and prescribes; patient describes and complies). Within this frame, asking questions that challenge the physician's authority is a violation of the situational definition — a frame break that would require both parties to renegotiate the definition of the situation. Measurement implication: frames are accessible through discourse analysis of consultation transcripts, conversation analysis of turn-taking structure, and interview accounts of how patients interpret the situation. Unlike schemas, frames can be contested and negotiated — and studying how patients and physicians manage frame negotiations is an accessible research strategy.
+
+**Script:** A script account would argue that the medical consultation is governed by a temporally ordered script: check-in, waiting room, examination room entry, symptom presentation, physical examination, diagnosis, prescription, departure. Each step in the script has expected speech acts and expected behaviors. The patient's silence at the diagnosis stage is expected by the script — questions are not scripted at that point. This is why many clinical communication training programs focus on teaching physicians to explicitly "pause for questions" — they are inserting a script-break that licenses patient speech acts that the default script does not include. Measurement implication: scripts are best studied through observation of interaction sequences and through violation experiments — systematically departing from the expected script and observing how participants respond to restore script order.
+
+**Cultural logic:** An institutional logics account would argue that the medical consultation is organized by the intersection of a medical professional logic (which values clinical authority, evidential hierarchy, and professional judgment) and a patient welfare logic (which values patient autonomy, informed consent, and shared decision-making). These logics are in tension, and their institutional resolution — currently, clinical encounters are predominantly organized by the professional logic — shapes the structural conditions within which patient silence emerges as the default pattern. Measurement implication: logics operate at the field level and are most accessible through analysis of institutional documents (clinical protocols, informed consent forms, professional codes of ethics), organizational ethnography, and comparative analysis of how consultation practices vary across health systems with different institutional logic configurations (e.g., NHS vs. US fee-for-service vs. Israeli HMO models).
+
+The same observable behavior — patient silence — has been explained by four distinct theoretical accounts that each imply different levels of analysis and different methods. Crucially, these accounts are not simply alternatives: they operate at different levels (individual cognitive, interactional, sequential, field-level) and are in principle simultaneously true. A fully adequate account of patient silence would need to integrate all four, which is precisely what multi-method research designs are designed to do.
+
+</details>
+
+---
+
+### Exercise 2: Three Item Formats — Extending the Lab Code
+
+**Prompt:** Modify the survey simulation code to test three item formats: Likert direct, vignette, and open-ended. Visualize and interpret differences in distribution shape.
+
+```{r ex2-extended-simulation, echo=TRUE, eval=FALSE}
+# The code in Methods Lab 3 already simulates three conditions.
+# Here we extend the visualization with additional descriptive tests.
+
+library(tibble)
+library(dplyr)
+library(ggplot2)
+library(tidyr)
+
+set.seed(42)
+n <- 300  # Larger sample for clearer distributional picture
+
+# Likert: constrained by social desirability → left-skewed
+direct_likert <- round(rbeta(n, shape1 = 2.5, shape2 = 4.5) * 4 + 1)
+direct_likert <- pmin(pmax(direct_likert, 1), 5)
+
+# Vignette: more variance, less desirability bias
+vignette_item <- round(rbeta(n, shape1 = 2.2, shape2 = 2.2) * 4 + 1)
+vignette_item <- pmin(pmax(vignette_item, 1), 5)
+
+# Open-ended (coded): highest variance, both ends of scale available
+open_ended <- round(rnorm(n, mean = 2.8, sd = 1.4))
+open_ended <- pmin(pmax(open_ended, 1), 5)
+
+survey_data <- tibble(
+  respondent = 1:n,
+  direct_likert = direct_likert,
+  vignette_item = vignette_item,
+  open_ended = open_ended
+)
+
+# Test for distributional differences using Kruskal-Wallis test
+# (non-parametric, appropriate for ordinal data)
+survey_long <- survey_data %>%
+  pivot_longer(cols = -respondent, names_to = "item_type",
+               values_to = "response")
+
+kruskal.test(response ~ item_type, data = survey_long)
+
+# Pairwise comparisons using Wilcoxon test with Bonferroni correction
+pairwise.wilcox.test(survey_long$response, survey_long$item_type,
+                     p.adjust.method = "bonferroni")
+
+# Variance comparison (Levene-type)
+survey_data %>%
+  summarise(
+    var_likert = var(direct_likert),
+    var_vignette = var(vignette_item),
+    var_open = var(open_ended)
+  ) %>%
+  knitr::kable(digits = 3,
+               caption = "Variance by item format (higher variance = less ceiling effect)")
+
+# Density plots overlaid
+ggplot(survey_long %>%
+         mutate(item_type = factor(item_type,
+                                   levels = c("direct_likert", "vignette_item", "open_ended"),
+                                   labels = c("Direct Likert", "Vignette", "Open-Ended"))),
+       aes(x = response, fill = item_type, color = item_type)) +
+  geom_density(alpha = 0.4, linewidth = 1) +
+  scale_fill_manual(values = c("#20808D", "#A84B2F", "#1B474D")) +
+  scale_color_manual(values = c("#20808D", "#A84B2F", "#1B474D")) +
+  labs(
+    title = "Density of poverty attribution responses by item format",
+    subtitle = "Direct Likert shows leftward compression; Vignette and Open-Ended more symmetric",
+    x = "Response (1=structural, 5=individual attribution)",
+    y = "Density",
+    fill = "Format", color = "Format"
+  ) +
+  theme_minimal(base_size = 12)
+```
+
+<details>
+<summary>**Full Annotated Solution**</summary>
+
+The expected pattern across the three formats is theoretically interpretable through the dual-process framework (Vaisey 2009) and Homan et al.'s (2017) vignette approach.
+
+The Direct Likert format is the most susceptible to social desirability effects: asking respondents to directly state their views on whether the poor are responsible for their poverty activates System 2 deliberative reasoning and the social norms about acceptable attitudes. The distribution should show leftward skew — more respondents endorsing structural attribution — not necessarily because most respondents hold genuinely structural schemas, but because the direct format invites normative framing.
+
+The Vignette format presents a specific individual ("John is 35, works part-time...") rather than asking about "the poor" in the abstract. Concrete scenarios activate more automatic judgments — the respondent's schematic response to a specific person rather than their normative attitude toward a social category. The distribution should be more symmetric and more variable, suggesting less suppression of automatic schema-consistent judgments. This is consistent with Homan et al.'s (2017) finding that vignettes tap more automatic attributional schemas than direct attitude questions.
+
+The Open-Ended format produces the widest distribution because it removes the constraint of the fixed scale altogether: respondents can elaborate at length in whichever direction their schemas and deliberate reasoning take them. Coding free-text responses on a structural-to-individual dimension produces a distribution that captures both ends of the attributional schema. The high variance here reflects genuine population heterogeneity in poverty schemas — heterogeneity that is partially suppressed by the response constraints of the Likert format.
+
+The statistical implication is that measurement format is itself a confound in cultural research: studies that use only direct Likert items to measure cultural schemas will systematically underestimate individual attribution and overestimate schematic consensus. A methodologically rigorous study of poverty schemas would use at minimum a combination of direct items and vignette scenarios to triangulate the distributional pattern.
+
+</details>
+
+---
+
+### Exercise 3: Critical Analysis of Miles et al. (2019) Response Latency Approach
+
+**Prompt:** Miles et al. (2019) propose response latency as a measure of automatic cognition. What are the three main assumptions of this approach? Identify one study design where it would be valid and one where it would be questionable.
+
+<details>
+<summary>**Full Annotated Solution**</summary>
+
+Miles, Charron-Chénier, and Schleifer (2019) deploy web-based response latency measures — measuring the time between stimulus presentation and response submission — as a proxy for automatic cognition, drawing on dual-process theory and the large cognitive psychology literature on implicit association testing (DOI: 10.1177/0003122419832497). The approach rests on three main assumptions.
+
+**Assumption 1: Response speed reflects automaticity of association.** The implicit association test paradigm assumes that when a cognitive association is strong and automatic, respondents will respond faster when they pair concepts that are associated in their schemas (e.g., White + good) than when they pair concepts that are not associated (White + bad). Slower responses indicate effortful processing — a System 2 override of an automatic System 1 response — while faster responses indicate automatic, schema-consistent processing. This assumption is well-supported in laboratory IAT research but requires more scrutiny in web survey contexts, where response times are confounded by typing speed, device type, internet latency, and distraction.
+
+**Assumption 2: Between-person variation in response latency is theoretically meaningful.** For response latency to be a valid measure of automatic cognition across a population, the between-person differences in speed should reflect differences in schematic structure rather than differences in motor or cognitive ability, device characteristics, or survey-taking habits. Miles et al. address some of these confounds by standardizing response times relative to each respondent's baseline speed, but residual confounding remains a concern.
+
+**Assumption 3: What is being measured is nondeclarative rather than declarative culture.** The implicit measure approach assumes that latency measures tap automatic, nondeclarative associations — the kind of cultural content that respondents cannot fully report and that may diverge from their explicit attitudes. This assumption requires empirical validation: if latency measures simply predict the same variance as explicit attitude items, there is no evidence that they are accessing a distinct layer of cultural processing.
+
+**A design where this approach is valid:** A study of racial bias in a domain where social desirability is known to suppress explicit attitude reporting (e.g., implicit racial prejudice among police officers) would benefit from response latency measurement. If explicit attitude items show no racial bias (likely floor effect due to professional norms) but latency measures reveal faster race-congruent associations, the divergence provides evidence that implicit schema measurement is capturing genuine automatic associations that explicit reporting suppresses. The divergence between explicit and implicit measures is itself theoretically informative.
+
+**A design where this approach is questionable:** A study of attitudes toward abortion or same-sex marriage in a population that is not subject to significant social desirability effects — for example, among strong partisans in a non-judgmental anonymous survey context — would find that response latency adds little to explicit attitude measures. In contexts where respondents' explicit attitudes accurately reflect their automatic associations (because the attitudes are deeply internalized and socially validated within the respondent's community), the implicit/explicit divergence that justifies the response latency approach disappears, and the added complexity of latency measurement is not justified by its incremental validity.
+
+</details>
+
+---
+
+### Exercise 4: Designing a Concept Association Study
+
+**Prompt:** Design a concept-association study following Hunzaker and Valentino (2019) to measure schemas about immigration in a specific population. Specify the domain, focal concept, association task, and coding procedure.
+
+<details>
+<summary>**Full Annotated Solution**</summary>
+
+**Study title:** Mapping Immigration Schemas among Israeli Jewish and Arab Citizens
+
+**Theoretical rationale:** Immigration schemas — the cognitive-cultural structures through which people understand the nature and consequences of immigration — are a central determinant of immigration attitudes and policy preferences. Following Hunzaker and Valentino (2019), we distinguish immigration schemas from immigration attitudes: schemas are the pre-reflective cognitive structures that organize the interpretation of immigration-related information, while attitudes are the evaluative judgments that those schemas generate. By mapping schemas directly, we can identify the structural dimensions along which variation occurs and predict attitude formation more accurately than with direct attitude measurement (DOI: 10.1177/0003122419875638).
+
+**Population and sample:** Israeli Jewish and Arab citizens aged 18–70, recruited through stratified online panel, N=600 (300 Jewish, 300 Arab). The comparative design allows examination of how schemas vary by ethnic community membership — a critical variable in the Israeli context where the same immigration events (Jewish diaspora return; Palestinian displacement and migration) carry radically different schema content for the two communities.
+
+**Focal concept:** "Immigration" (in Hebrew for Jewish participants: *aliyah/hagirah*; in Arabic for Arab participants: *hijra/aliyah*). The choice of word will be counterbalanced across respondents to assess whether the concept label itself (aliyah vs. hagirah, both meaning immigration but with different cultural valences in Hebrew) activates different schemas.
+
+**Association task:** Following Hunzaker and Valentino (2019), respondents are presented with the focal concept ("immigration") in the center of the screen and asked to rate the closeness of association between "immigration" and each of 30 attribute words on a scale from 0 (no association) to 10 (very strong association). The 30 attribute words are drawn from prior qualitative research and cover domains including: economic attributes (opportunity, burden, labor, welfare), cultural attributes (diversity, tradition, threat, enrichment), security attributes (crime, terrorism, community, disorder), temporal attributes (past, future, continuity, change), and status attributes (refugees, workers, citizens, professionals).
+
+**Coding and analysis procedure:**
+
+*Step 1:* Compute the mean association rating between "immigration" and each attribute word, separately for Jewish and Arab subsamples.
+
+*Step 2:* Construct an individual-level association matrix (respondent × attribute word) and submit it to a two-dimensional MDS (multidimensional scaling) solution to identify the primary structural axes of the immigration schema space.
+
+*Step 3:* Use hierarchical clustering on the mean association ratings to identify natural clusters of attributes — attribute clusters represent the sub-components of the immigration schema (economic sub-schema, security sub-schema, cultural enrichment sub-schema, etc.).
+
+*Step 4:* Regress immigration policy attitudes (support for refugee admission, views on integration requirements) on the association scores for each cluster, separately for the two ethnic communities, to assess the predictive validity of schema dimensions.
+
+*Step 5:* Compare schema structure across Jewish and Arab subsamples using Procrustes rotation of the MDS solutions to assess cross-group structural equivalence.
+
+The expected finding is that Jewish participants' immigration schemas are structured by an economic-security axis reflecting dominant policy discourse, while Arab participants' schemas are structured by a displacement-rights axis reflecting the Palestinian experience of forced migration and statelessness — reflecting genuinely different cognitive architectures organized by different historical experiences.
+
+</details>
+
+---
+
+## Discussion Questions
+
+1. Wood et al. (2018) argue that schemas and frames are fundamentally distinct — schemas are dispositional and automatic; frames are situational and potentially deliberate. But in many empirical studies, researchers treat frames as if they were schemas (stable cognitive structures that respondents carry across situations) or schemas as if they were frames (consciously deployed in specific interactions). What would it take to design research that preserves this distinction?
+
+2. The institutional logics perspective (Friedland & Alford 1991; Thornton et al. 2012) operates at the macro-level of institutional fields. How does a field-level logic become an individual-level cognitive schema? What theoretical mechanism bridges these levels, and how could that mechanism be studied empirically?
+
+3. Hunzaker and Valentino (2019) claim that concept-association data measure schemas more directly than attitude items. A critic might argue that concept-association tasks simply measure semantic associations in long-term memory, which is not the same as the automatic, generative schemas that Sewell or Vaisey have in mind. How would you evaluate this critique? Does it undermine the Hunzaker-Valentino approach?
+
+4. Wacquant's *Body and Soul* (2004) approach to nondeclarative culture — learning boxing in order to study boxing schemas — is often cited as methodologically innovative. But it raises a serious epistemological question: if the researcher must become a competent boxer to access boxing schemas, how can they report those schemas to readers who are not boxers? Is there a contradiction between acquiring nondeclarative cultural knowledge and representing it in declarative discourse?
+
+5. Miles et al. (2019) find that implicit and explicit measures of racial cognition often diverge. What theoretical interpretation would Lizardo (2017) offer for this divergence? What interpretation would Vaisey (2009) offer? Are these interpretations equivalent, or do they imply different methodological conclusions?
+
+---
+
+## Research Development (Track C): Refining Your Construct
+
+**Assignment C-3:** Building on the construct you identified in Module 1 (C-1) and the dataset you selected in Module 2 (C-2), you will now refine your theoretical specification. Write approximately 300 words addressing the following:
+
+1. **Is your construct a schema (pre-reflective), a frame (interactional and situational), a script (sequential), or a cultural logic (field-level organizing principle)?** Or is it a combination — for example, a schema that manifests as frame deployment in specific interaction contexts? Be as precise as possible. Cite the theoretical frameworks from this module to justify your classification.
+
+2. **What measurement strategy follows from this determination?** Specifically: does the theoretical characterization of your construct as nondeclarative (habitus, schema, automatic cognition) or declarative (frame, logic, stated belief) require you to use methods beyond standard survey items? If your construct is pre-reflective, how will you operationalize it with the data available to you? If your dataset does not contain the ideal indicators, what is the best available approximation and what are its limitations?
+
+3. **Anticipate the measurement indeterminacy problem** for your construct: given that the same observable indicator could reflect multiple underlying schemas or logics, how will you establish that your latent variable model is capturing the construct you claim to measure rather than some adjacent construct?
+
+---
+
+## Key Readings for Weeks 5–6
+
+- Sewell, W.H. (1992). "A Theory of Structure: Duality, Agency, and Transformation." *American Journal of Sociology* 98(1): 1–29. DOI: [10.1086/229967](https://doi.org/10.1086/229967)
+- Goffman, E. (1974). *Frame Analysis: An Essay on the Organization of Experience*. Harvard University Press. Chapters 1–2.
+- Friedland, R. & Alford, R.R. (1991). "Bringing Society Back In: Symbols, Practices, and Institutional Contradictions." In W.W. Powell & P.J. DiMaggio (eds.), *The New Institutionalism in Organizational Analysis*. University of Chicago Press.
+- Thornton, P.H., Ocasio, W. & Lounsbury, M. (2012). *The Institutional Logics Perspective: A New Approach to Culture, Structure, and Process*. Oxford University Press. Chapters 1–3.
+- Wood, M.L., Stoltz, D.S., Van Ness, J. & Taylor, M.A. (2018). "Schemas and Frames." *Sociological Theory* 36(3): 244–261. DOI: [10.1177/0735275118794901](https://doi.org/10.1177/0735275118794901)
+- Hunzaker, M.B.F. & Valentino, L. (2019). "Mapping Cultural Schemas: From Theory to Method." *American Sociological Review* 84(5): 950–981. DOI: [10.1177/0003122419875638](https://doi.org/10.1177/0003122419875638)
+- Homan, P., Valentino, L. & Weed, E. (2017). "Being and Becoming Poor: How Cultural Schemas Shape Beliefs about Poverty." *Social Forces* 95(3): 1023–1048. DOI: [10.1093/sf/sow071](https://doi.org/10.1093/sf/sow071)
+- Miles, A., Charron-Chénier, R. & Schleifer, C. (2019). "Measuring Automatic Cognition: Advancing Dual-Process Research in Sociology." *American Sociological Review* 84(2): 308–333. DOI: [10.1177/0003122419832497](https://doi.org/10.1177/0003122419832497)

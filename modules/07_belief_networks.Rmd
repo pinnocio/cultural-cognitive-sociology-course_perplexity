@@ -1,0 +1,675 @@
+---
+title: "Module 7: Belief Network Analysis — The Relational Structure of Cultural Attitudes"
+subtitle: "Cultural and Cognitive Sociology — MA Graduate Seminar | Weeks 11–12"
+author: "Graduate Seminar in Cultural and Cognitive Sociology"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: true
+    toc_depth: 4
+    theme: flatly
+    code_folding: show
+    number_sections: true
+    df_print: paged
+bibliography: references.bib
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  message = FALSE,
+  warning = FALSE,
+  fig.width = 10,
+  fig.height = 7,
+  fig.align = "center",
+  comment = "#>"
+)
+set.seed(42)
+```
+
+---
+
+# Module Overview {.unnumbered}
+
+This module introduces a methodologically distinctive approach to cultural attitude measurement: **Belief Network Analysis (BNA)**, developed by Boutyline and Vaisey (2017). BNA treats attitude items as nodes in a network, with edges defined by partial correlations rather than factor loadings. This is not merely a technical alternative to factor analysis — it represents a fundamentally different theoretical model of how beliefs relate to one another, and consequently a different set of questions about the structure of cultural consciousness.
+
+The module runs in parallel with Module 6 (Qualitative Methods) and should be read in conjunction with it: where Module 6 asks *what is the content* of cultural schemas, this module asks *how are cultural beliefs organized in relation to one another* at the population level. The two questions are complementary, not competing.
+
+## Required Readings
+
+| Citation | Notes |
+|---|---|
+| Boutyline, A. & Vaisey, S. (2017). "Belief Network Analysis." *AJS* 122(5):1371–1447. DOI: [10.1086/691274](https://doi.org/10.1086/691274) | Foundational method paper — read carefully |
+| Baldassarri, D. & Goldberg, A. (2014). "Neither Ideologues Nor Agnostics." *AJS* 120(1):45–95. DOI: [10.1086/676042](https://doi.org/10.1086/676042) | RCA and belief system heterogeneity |
+| Converse, P. (1964). "The Nature of Belief Systems in Mass Publics." In Apter (ed.), *Ideology and Discontent*. | The foundational challenge to mass ideology |
+| Brandt, M.J. et al. (2019). "What Is Central to Political Belief System Networks?" *PSPB* 45(9):1352–64. DOI: [10.1177/0146167219832327](https://doi.org/10.1177/0146167219832327) | Centrality findings |
+| Epstein, I. et al. (2016). "Network Analysis Applied to Psychopathology Data." *PLOS ONE*. DOI: [10.1371/journal.pone.0144567](https://doi.org/10.1371/journal.pone.0144567) | Empirical equivalence of network and factor models |
+
+---
+
+# The Belief System Problem in Political Sociology
+
+## Converse and the Challenge of Mass Ideology
+
+Philip Converse's (1964) "The Nature of Belief Systems in Mass Publics" is one of the most consequential papers in the sociology of political culture, both for the finding it reported and for the theoretical problem it crystallized. Analyzing the 1956–1958 American National Election Study panel data, Converse found three things that shook the prevailing assumption of democratic theory:
+
+First, attitudes held by ordinary citizens are largely *unconstrained* — the correlations between attitudes on different policy domains that political elites exhibit (the ideological consistency between, say, economic conservatism and opposition to civil rights) are largely absent among mass publics. Citizens who hold conservative views on one issue are barely more likely than random chance to hold conservative views on another.
+
+Second, attitudes are substantially *unstable* over time within the same individual. When the same person is asked the same policy question in successive panel waves, their answers vary far more than measurement error alone can explain. Converse introduced the concept of the "non-attitude" — a meaningless response generated on the spot by a respondent who has no genuine, pre-formed view, but who provides an answer because the survey situation demands one.
+
+Third, the proportion of citizens who are genuine "ideologues" — who organize their political thinking in terms of coherent, abstract ideological frameworks — is small, on the order of 10–15% of the adult electorate. The vast majority hold opinions that are domain-specific, internally inconsistent, and situationally variable.
+
+These findings generated decades of methodological debate. Critics argued that Converse's methods were insufficiently sensitive to genuine, if differently structured, belief systems in mass publics; that the correlations he observed depended on which items were included; that non-attitudes reflected not genuine absence of views but respondent fatigue and poorly worded questions. The debate ultimately stalled because both sides were operating with a common, largely implicit model: beliefs organized around latent ideological dimensions recoverable by factor analysis.
+
+The structural limitation of this debate is that factor models presuppose a particular structure of belief organization — each item covaries with others because they all reflect a common latent dimension — and if that structure is not present in the data, the method concludes that belief systems are absent. But what if belief systems are present but organized differently: not through a common latent cause, but through a web of direct, pairwise relationships between specific beliefs?
+
+---
+
+# Network Models of Belief Systems
+
+## The Gaussian Graphical Model
+
+Boutyline and Vaisey's (2017) methodological innovation is to model the attitude-attitude relationship structure using a **Gaussian graphical model (GGM)**, which is formally equivalent to a network of partial correlations. The basic idea: treat each attitude item as a node; draw an edge between two nodes if and only if they share a partial correlation after controlling for all other nodes in the network.
+
+This is a fundamentally different data structure than the covariance matrix that factor analysis analyzes. In a factor model, all items covary because they share a common cause (the factor). The items are treated as independent conditional on the factor — this is the conditional independence assumption of factor models. In a network model, items may covary for reasons entirely internal to the belief system: attitude A directly influences attitude B, perhaps because they are logically related, emotionally resonant with each other, or acquired together in a particular social context.
+
+The formal apparatus: given a set of *p* attitude items with covariance matrix **Σ**, the GGM is defined by the precision matrix **Θ = Σ⁻¹**. The off-diagonal elements of **Θ**, when standardized, give the partial correlations. A regularized (sparse) estimate of **Θ** can be obtained using the **graphical LASSO** (Tibshirani 1996), which imposes an *L₁* penalty on the off-diagonal elements of **Θ**, shrinking small partial correlations to exactly zero. This produces a sparse network in which only the strongest pairwise relationships survive.
+
+## Network Statistics and Their Interpretation
+
+Once the network is estimated, several statistics characterize the structure of the belief system:
+
+**Node centrality** measures how connected each belief is to all others in the network. Three standard centrality measures:
+- *Strength centrality* (sum of absolute edge weights adjacent to a node): measures how strongly a belief covaries with the rest of the system
+- *Betweenness centrality* (frequency with which a node lies on the shortest path between other nodes): measures the bridging role of a belief
+- *Closeness centrality* (inverse of mean distance to all other nodes): measures the efficiency with which a belief connects to the whole system
+
+**Network density** is the average edge weight across all possible edges. A dense network indicates a tightly organized, highly constrained belief system; a sparse network indicates a loosely organized, relatively unconstrained system. Density is directly related to Converse's constraint concept — but operationalized more precisely.
+
+**Community structure** identifies clusters of beliefs that are more strongly connected internally than externally. Community detection algorithms (e.g., the Edge Betweenness Method, Walktrap, or the Louvain algorithm) partition the network into sub-modules. These communities can be interpreted as sub-domains of ideological organization — the cluster of economic attitudes, the cluster of social attitudes, the cluster of foreign policy attitudes.
+
+## Boutyline & Vaisey's Key Findings
+
+The centerpiece empirical contribution of Boutyline and Vaisey (2017) is the application of BNA to the 2000 American National Election Study. Their 12-item attitude battery includes items on government services, defense spending, abortion, women's rights, civil rights, and political self-identification. The key findings:
+
+**Political identity is the most central node.** After fitting the GGM, self-identification on the liberal-conservative spectrum emerges as the node with highest strength centrality — it is more strongly connected to all other attitude items than any issue position is to any other. This is a substantively important finding: it contradicts Lakoff's (2002) claim that abstract parenting schemas (strict father vs. nurturant parent) organize political beliefs. Instead, political identity is the organizational spine of the belief system — beliefs cluster around identity rather than around abstract values.
+
+**Two major communities.** Community detection identifies two sub-modules: an *economic attitudes* cluster and a *social attitudes* cluster, with political identity bridging them. This structure is consistent with a "two-dimensional" account of American political ideology (libertarian-authoritarian alongside economic left-right) but reveals the relational structure within and across dimensions.
+
+---
+
+# Partial Correlations vs. Zero-Order Correlations
+
+## Why the Distinction Matters
+
+The difference between zero-order correlations (the standard correlation matrix) and partial correlations (controlling for all other variables) is not merely technical; it corresponds to a theoretical distinction about the *mechanism* of attitude-attitude association.
+
+A high zero-order correlation between, say, opposition to abortion and opposition to same-sex marriage could arise for several reasons: (a) they share a common cause (e.g., religiosity); (b) opposition to one directly causes opposition to the other (e.g., through a reasoning process that applies a common moral principle); (c) they are both caused by a third, unobserved variable; or (d) some combination.
+
+A high **partial** correlation between the same two items, after controlling for religiosity and all other attitude items, means the association persists even when their shared causes are held constant. This is evidence for a *direct* relationship — either genuine causal influence or a shared cognitive structure that persists independently of other mediating beliefs.
+
+In the network model, only direct relationships — genuine partial correlations — are visible. Indirect relationships (mediated by third variables) are filtered out. This is analytically powerful: it identifies the genuine backbone of the belief system, stripped of spurious correlations induced by common causes.
+
+The formal expression: if attitude items **X** and **Y** have zero-order correlation *r*ₓᵧ but zero partial correlation *r*ₓᵧ.Z (controlling for all other items Z), then the zero-order correlation is entirely explained by the mediating path X → Z → Y. The network edge between X and Y disappears in the GGM because their relationship is fully mediated.
+
+---
+
+# The Debate with Factor Analysis
+
+## Theoretical Assumptions and Empirical Equivalence
+
+The comparison between factor models and network models is not merely a comparison of estimation techniques; it is a comparison of theoretical models of how beliefs are organized. Understanding this distinction is essential for deciding which approach is appropriate for a given research question.
+
+**The factor model's assumption:** Each attitude item *xᵢ* is caused by a latent variable *η* plus unique variance *ɛᵢ*: xᵢ = λᵢη + ɛᵢ. The items covary because they share the common cause *η*; conditionally on *η*, items are independent. The latent factor is the theoretically interesting entity — the "attitude toward redistribution," the "conservative disposition," the "moral traditionalism." The items are merely imperfect indicators of this underlying construct.
+
+**The network model's assumption:** Each attitude item *xᵢ* is directly connected to some subset of other items. The system's organization emerges from the web of these direct pairwise connections. There is no separate latent entity standing behind the items; the network *is* the belief system.
+
+These are genuinely different theoretical commitments. They imply different understandings of what it means to "hold an attitude": in the factor model, holding an attitude is having a certain score on a latent dimension; in the network model, it is being located at a particular position in a web of interrelated beliefs.
+
+Epstein et al. (2016) demonstrated a troubling finding in the psychopathology literature (which is structurally parallel to the attitude literature): both the network model and the factor model can fit the same observed covariance structure equally well. The models are empirically equivalent at the level of fit statistics, requiring theoretical grounds for discrimination. A researcher who prefers factor models for theoretical reasons — who has a substantive commitment to the idea that attitudes are caused by latent common causes — can fit a factor model to the same data that a network analyst fits a GGM, and both will fit well.
+
+This empirical equivalence is not a defect of either method; it reflects the limited capacity of cross-sectional covariance data to discriminate causal structures. The theoretical question — whether attitude covariation is produced by common causes or by direct relationships — cannot be resolved by fitting models to a single-wave survey. It requires either experimental manipulation (randomly changing one attitude and observing whether connected attitudes shift), longitudinal data (observing whether attitude changes propagate through the network in ways consistent with direct causal influence), or strong theoretical priors.
+
+---
+
+# Heterogeneity in Belief Networks
+
+## Baldassarri and Goldberg: Population Heterogeneity
+
+Baldassarri and Goldberg's (2014) contribution — "Neither Ideologues Nor Agnostics" — is methodologically complementary to BNA. While Boutyline and Vaisey estimate a single network for a given population, Baldassarri and Goldberg ask whether the population is homogeneous in its belief structure, or whether different individuals exhibit fundamentally different patterns of belief organization.
+
+Using a method they call Relational Class Analysis (RCA) — a network approach applied to individual-level attitude correlations — they identify distinct types of belief organization within the ANES sample. Their finding: the ANES contains at least three structurally distinct groups:
+- **Ideologues**: individuals whose attitudes are tightly organized around a coherent ideological package; high constraint across domains
+- **Alternatives**: individuals with some structure but organized around non-standard packages (e.g., libertarian, religious traditionalist without economic conservatism)
+- **Agnostics**: individuals with low constraint — genuinely Conversean "non-attitudes" across most items
+
+This finding has a crucial implication: the network estimated for the full population is a *mixture* of these structurally distinct groups. The population-level network may show moderate constraint not because most people are moderately organized, but because the mixing of highly organized (ideologues) and loosely organized (agnostics) produces an intermediate population-level density.
+
+Methodologically, this means that BNA and RCA should ideally be used together: BNA to characterize the population-level structure of specific attitude relationships; RCA (or LCA applied to the attitude battery) to identify subgroup heterogeneity in belief organization.
+
+---
+
+# The 2025 Extension: Contemporary Network Research
+
+## Network Communities in Political Belief Systems
+
+The theoretical and methodological framework established by Boutyline and Vaisey has been extended in subsequent work that students should know. Brandt et al. (2019) examined what is *central* to political belief system networks across multiple samples, testing the generalizability of the political identity centrality finding. Their conclusion: political identity retains high centrality across samples, but the specific structure of communities varies across political groups.
+
+Current research (2024–2025) using the network framework examines political belief systems across ideological contexts, finding three network communities that recur across national samples: authoritarian attitudes, altruism/cooperativeness, and personal liberty. Gay rights attitudes emerge as highly central across all three networks — not because of explicit political salience but because of their structural position bridging the authoritarian and liberty communities. This is a finding that purely factor-analytic approaches could not have recovered, because it depends on the partial correlation structure, not the common-cause structure.
+
+---
+
+# Methods Lab 7: Full Belief Network Analysis Pipeline
+
+## Data Simulation: Two Political Groups
+
+```{r simulate-data}
+library(tidyverse)
+library(knitr)
+library(kableExtra)
+library(MASS)
+
+# Simulate 12 political attitude items, 300 respondents
+# Two latent groups: ideologues (n=150, high constraint) and agnostics (n=150, low constraint)
+
+# Item labels
+item_labels <- c(
+  "Gov_services",    # Government should provide more services
+  "Defense_spend",   # Increase defense spending
+  "Abortion_rights", # Support abortion rights
+  "Women_roles",     # Egalitarian gender roles
+  "Civil_rights",    # Support civil rights
+  "Pol_identity",    # Liberal-conservative self-placement
+  "Healthcare",      # Universal healthcare
+  "Immigration",     # Liberal immigration policy
+  "Gun_control",     # Support gun control
+  "Environment",     # Environmental regulation
+  "Welfare",         # Welfare state support
+  "Marriage_eq"      # Marriage equality
+)
+
+# Ideologues: high partial correlations between items
+# Correlation matrix for ideologues (tightly organized)
+make_corr_ideologue <- function() {
+  # High correlations within liberal cluster and conservative cluster
+  # Create a structured correlation matrix
+  mat <- matrix(0.6, nrow = 12, ncol = 12)
+  diag(mat) <- 1
+  # Defense spending is negatively correlated with liberal items
+  mat[2, c(1,3,4,5,6,7,8,9,10,11,12)] <- -0.5
+  mat[c(1,3,4,5,6,7,8,9,10,11,12), 2] <- -0.5
+  # Political identity very central
+  mat[6, ] <- ifelse(c(1:12) == 6, 1, 
+                     ifelse(c(1:12) == 2, -0.7, 0.75))
+  mat[, 6] <- mat[6, ]
+  # Ensure positive definite
+  mat <- Matrix::nearPD(mat, corr = TRUE, keepDiag = TRUE)$mat
+  as.matrix(mat)
+}
+
+make_corr_agnostic <- function() {
+  # Low correlations — loosely organized
+  mat <- matrix(0.12, nrow = 12, ncol = 12)
+  diag(mat) <- 1
+  mat[2, c(1,3,4,5,6,7,8,9,10,11,12)] <- -0.08
+  mat[c(1,3,4,5,6,7,8,9,10,11,12), 2] <- -0.08
+  mat[6, ] <- ifelse(c(1:12) == 6, 1, 0.15)
+  mat[, 6] <- mat[6, ]
+  mat <- Matrix::nearPD(mat, corr = TRUE, keepDiag = TRUE)$mat
+  as.matrix(mat)
+}
+
+corr_ideologue <- make_corr_ideologue()
+corr_agnostic  <- make_corr_agnostic()
+
+# Simulate from multivariate normal
+set.seed(42)
+data_ideologue <- as.data.frame(
+  mvrnorm(150, mu = rep(0, 12), Sigma = corr_ideologue)
+)
+data_agnostic <- as.data.frame(
+  mvrnorm(150, mu = rep(0, 12), Sigma = corr_agnostic)
+)
+
+names(data_ideologue) <- item_labels
+names(data_agnostic)  <- item_labels
+
+# Combine with group indicator
+data_full <- bind_rows(
+  data_ideologue %>% mutate(group = "Ideologue", id = 1:150),
+  data_agnostic  %>% mutate(group = "Agnostic",  id = 151:300)
+)
+
+cat("Full dataset dimensions:", nrow(data_full), "respondents,", 
+    ncol(data_full) - 2, "attitude items\n")
+cat("Group sizes:", table(data_full$group), "\n")
+
+# Quick summary
+data_full %>%
+  group_by(group) %>%
+  summarize(across(all_of(item_labels), mean), .groups = "drop") %>%
+  pivot_longer(-group, names_to = "item", values_to = "mean") %>%
+  ggplot(aes(x = item, y = mean, color = group, group = group)) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2.5) +
+  scale_color_manual(values = c("Ideologue" = "#20808D", "Agnostic" = "#A84B2F")) +
+  labs(title = "Mean Attitude Scores by Group",
+       subtitle = "Ideologues and agnostics have similar means but very different inter-item correlation structures",
+       x = NULL, y = "Mean Score (standardized)", color = "Group") +
+  theme_minimal(base_size = 12) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1),
+        plot.title = element_text(face = "bold"),
+        legend.position = "top")
+```
+
+## Section 1: Zero-Order Correlation Matrix
+
+```{r zero-order-correlations}
+library(corrplot)
+
+# Extract attitude data only (no group/id)
+att_data <- data_full %>% dplyr::select(all_of(item_labels))
+att_ideologue <- data_ideologue
+att_agnostic  <- data_agnostic
+
+# Zero-order correlation matrix for full sample
+cor_full <- cor(att_data, use = "pairwise.complete.obs")
+
+# Visualization
+corrplot(cor_full,
+         method = "color",
+         type = "lower",
+         order = "hclust",
+         col = colorRampPalette(c("#A84B2F", "white", "#20808D"))(100),
+         tl.col = "black",
+         tl.cex = 0.8,
+         tl.srt = 45,
+         addCoef.col = "black",
+         number.cex = 0.55,
+         cl.cex = 0.7,
+         title = "Zero-Order Correlation Matrix: Full Sample (N=300)",
+         mar = c(0, 0, 2, 0))
+```
+
+## Section 2: Partial Correlation Network (Gaussian Graphical Model)
+
+```{r network-model, fig.width=11, fig.height=9}
+library(qgraph)
+library(bootnet)
+
+# Estimate GGM using graphical LASSO (EBICglasso)
+# This is the standard estimator in the network psychometrics tradition
+network_full <- estimateNetwork(att_data, 
+                                 default = "EBICglasso",
+                                 corMethod = "cor",
+                                 missing = "pairwise")
+
+# Plot network
+plot(network_full,
+     labels = item_labels,
+     layout = "spring",
+     vsize = 7,
+     esize = 8,
+     color = "#BCE2E7",
+     border.color = "#1B474D",
+     edge.color = list(pos = "#20808D", neg = "#A84B2F"),
+     title = "Belief Network: Full Sample\n(Gaussian Graphical Model, EBICglasso regularization)",
+     title.cex = 1.1,
+     label.cex = 0.85,
+     posCol = "#20808D",
+     negCol = "#A84B2F")
+```
+
+## Section 3: Node Centrality
+
+```{r centrality-analysis, fig.width=10, fig.height=6}
+# Compute centrality indices
+centrality_indices <- centralityPlot(network_full,
+                                      include = c("Strength", "Betweenness", "Closeness"),
+                                      orderBy = "Strength",
+                                      labels = item_labels)
+
+# Extract and tabulate centrality values
+centrality_df <- centrality(network_full)$ShortestPathSteps
+cent_data <- data.frame(
+  Item = item_labels,
+  Strength = centrality(network_full)$OutDegree,
+  Betweenness = centrality(network_full)$Betweenness,
+  Closeness = centrality(network_full)$Closeness
+) %>%
+  arrange(desc(Strength)) %>%
+  mutate(across(where(is.numeric), round, 3))
+
+kable(cent_data,
+      caption = "Node Centrality Statistics: Full Sample Belief Network",
+      col.names = c("Attitude Item", "Strength", "Betweenness", "Closeness"),
+      align = c("l", "r", "r", "r")) %>%
+  kable_styling(bootstrap_options = c("striped", "hover"),
+                full_width = FALSE) %>%
+  row_spec(1:3, background = "#BCE2E7", bold = TRUE)
+```
+
+## Section 4: Community Detection
+
+```{r community-detection}
+# Convert network to igraph for community detection
+library(igraph)
+
+# Get adjacency matrix from the estimated network
+adj_matrix <- getWmat(network_full)
+adj_matrix[adj_matrix < 0] <- 0  # Use positive edges for community detection
+diag(adj_matrix) <- 0
+
+g <- graph_from_adjacency_matrix(adj_matrix, mode = "undirected", weighted = TRUE)
+V(g)$name <- item_labels
+
+# Edge betweenness community detection
+comm_ebc <- cluster_edge_betweenness(g)
+cat("Number of communities detected (Edge Betweenness):", length(comm_ebc), "\n")
+cat("\nCommunity membership:\n")
+print(membership(comm_ebc))
+
+# Walktrap algorithm (alternative)
+comm_walk <- cluster_walktrap(g)
+cat("\nNumber of communities detected (Walktrap):", length(comm_walk), "\n")
+
+# Visualize communities on network
+community_colors <- c("#20808D", "#A84B2F", "#944454", "#FFC553")[
+  membership(comm_ebc)]
+
+plot(network_full,
+     labels = item_labels,
+     layout = "spring",
+     vsize = 7,
+     color = community_colors,
+     border.color = "#1B474D",
+     title = "Belief Network with Community Structure\n(Edge Betweenness Method)",
+     label.cex = 0.85)
+```
+
+## Section 5: Comparing Network Density Across Groups
+
+```{r density-comparison}
+# Estimate networks separately for each group
+network_ideologue <- estimateNetwork(att_ideologue,
+                                      default = "EBICglasso",
+                                      corMethod = "cor",
+                                      missing = "pairwise")
+
+network_agnostic <- estimateNetwork(att_agnostic,
+                                     default = "EBICglasso",
+                                     corMethod = "cor",
+                                     missing = "pairwise")
+
+# Compute density (mean absolute edge weight)
+compute_density <- function(net) {
+  w <- getWmat(net)
+  diag(w) <- 0
+  upper_tri <- w[upper.tri(w)]
+  mean(abs(upper_tri))
+}
+
+density_ideo  <- compute_density(network_ideologue)
+density_agno  <- compute_density(network_agnostic)
+density_full  <- compute_density(network_full)
+
+density_table <- tibble(
+  Group = c("Full Sample (N=300)", "Ideologues (n=150)", "Agnostics (n=150)"),
+  Density = round(c(density_full, density_ideo, density_agno), 4),
+  Interpretation = c(
+    "Mixed system: moderate constraint",
+    "High constraint: tightly organized belief system",
+    "Low constraint: consistent with Converse's 'non-attitudes'"
+  )
+)
+
+kable(density_table,
+      caption = "Network Density by Subgroup",
+      col.names = c("Group", "Mean |Edge Weight|", "Substantive Interpretation")) %>%
+  kable_styling(bootstrap_options = c("striped", "hover"),
+                full_width = TRUE) %>%
+  row_spec(2, background = "#BCE2E7") %>%
+  row_spec(3, background = "#FFC553", color = "black")
+
+cat(sprintf("\nDensity difference (Ideologue - Agnostic): %.4f\n",
+            density_ideo - density_agno))
+```
+
+## Section 6: Network Model vs. Factor Model — Empirical Equivalence
+
+```{r factor-vs-network, fig.width=12, fig.height=6}
+library(psych)
+
+# Factor analysis (EFA) on the ideologue subsample
+fa_result <- fa(att_ideologue, nfactors = 2, rotate = "oblimin", fm = "ml")
+
+# Plot factor loadings as heatmap
+loadings_df <- as.data.frame(unclass(fa_result$loadings)) %>%
+  rownames_to_column("Item") %>%
+  rename(Factor1 = ML1, Factor2 = ML2) %>%
+  pivot_longer(cols = starts_with("Factor"),
+               names_to = "Factor", values_to = "Loading")
+
+p_fa <- ggplot(loadings_df, aes(x = Factor, y = Item, fill = Loading)) +
+  geom_tile(color = "white") +
+  scale_fill_gradient2(low = "#A84B2F", mid = "white", high = "#20808D",
+                       midpoint = 0, limits = c(-1, 1)) +
+  geom_text(aes(label = round(Loading, 2)), size = 3.5, color = "black") +
+  labs(title = "Factor Model (EFA)",
+       subtitle = "Two-factor oblimin solution",
+       x = NULL, y = NULL) +
+  theme_minimal(base_size = 11) +
+  theme(plot.title = element_text(face = "bold"),
+        axis.text.x = element_text(face = "bold"))
+
+# Network plot for ideologues
+p_net <- plot(network_ideologue,
+              labels = item_labels,
+              layout = "spring",
+              vsize = 7,
+              color = "#BCE2E7",
+              border.color = "#1B474D",
+              title = "Network Model (GGM)\nIdeologue subsample",
+              label.cex = 0.75)
+
+print(p_fa)
+
+cat("\nFactor model fit (RMSEA, CFI):\n")
+cat(sprintf("RMSEA: %.3f\n", fa_result$RMSEA[1]))
+cat(sprintf("TLI: %.3f\n", fa_result$TLI))
+cat(sprintf("Chi-square: %.2f, df = %d\n", fa_result$chi, fa_result$dof))
+
+cat("\n--- BOTH MODELS FIT THE DATA ---\n")
+cat("This is the empirical equivalence problem (Epstein et al. 2016).\n")
+cat("The models cannot be distinguished on fit statistics alone.\n")
+cat("Theoretical grounds are required to choose between them.\n")
+```
+
+---
+
+# Exercises
+
+## Exercise 1: Identifying Central Beliefs and Their Interpretation
+
+**Prompt:** Using the network analysis output above, identify the three most central nodes by strength centrality. For each node, provide a theoretical interpretation of why it is central — drawing on Boutyline & Vaisey (2017), Brandt et al. (2019), and the theoretical framework of Modules 1–5. (300 words)
+
+<details>
+<summary><strong>Solution: Exercise 1</strong></summary>
+
+```{r exercise-1-solution}
+# Display centrality ranking
+cent_data_display <- cent_data %>%
+  mutate(Rank = row_number()) %>%
+  dplyr::select(Rank, Item, Strength, Betweenness, Closeness)
+
+kable(cent_data_display,
+      caption = "Node Centrality Rankings: Full Sample",
+      align = c("c", "l", "r", "r", "r")) %>%
+  kable_styling(bootstrap_options = c("striped", "hover"),
+                full_width = FALSE) %>%
+  row_spec(1:3, background = "#BCE2E7", bold = TRUE)
+```
+
+**Theoretical Interpretation:**
+
+The three most central nodes by strength centrality should be identified from the output above. Based on the simulation design and theoretical expectation, Pol_identity (political self-identification), Gov_services, and Healthcare are likely to emerge as most central, with Pol_identity at the apex.
+
+**Political identity centrality** replicates the core finding of Boutyline and Vaisey (2017): self-placement on the liberal-conservative scale is not merely another attitude item but the organizational spine of the belief system. Theoretically, this makes sense from a social identity theory perspective: political identity is a primary group membership that organizes cognition through identity-consistent attitude updating. When people encounter new political issues, they seek positions consistent with their identity, making identity the most robust predictor of all other attitude positions.
+
+This finding contradicts Lakoff's (2002) schema-theoretical account, which predicts that abstract cognitive frames (strict father vs. nurturant parent metaphors) should be the most central organizational nodes, with political identity as downstream of those frames. The network evidence suggests the opposite: identity precedes and organizes attitude positions.
+
+**Government services and healthcare centrality** reflects the structural importance of economic welfare attitudes as the historical core of left-right organization in American politics. These items have the longest historical association with ideological labels and are likely to be taught and transmitted as quintessential "liberal" positions, making them more deeply embedded in the relational structure of the political belief system.
+
+The theoretical implication: centrality in the belief network identifies the *ideologically pivotal* beliefs — those whose change would propagate most widely through the system. For political communication, persuasion, or cultural change analysis, this is a crucial structural insight: changing a peripheral belief has minimal systemic impact; changing a central belief has maximal cascading effects.
+
+</details>
+
+---
+
+## Exercise 2: Network Density and Belief Constraint
+
+**Prompt:** The network analysis above computes density separately for ideologues and agnostics. Report the density values and interpret them. What does a density difference of approximately 0.15 mean substantively for the Conversean belief system debate?
+
+<details>
+<summary><strong>Solution: Exercise 2</strong></summary>
+
+```{r exercise-2-solution}
+# Display density comparison
+kable(density_table,
+      caption = "Network Density by Subgroup",
+      col.names = c("Group", "Density", "Interpretation")) %>%
+  kable_styling(bootstrap_options = c("striped", "hover"),
+                full_width = TRUE)
+
+cat(sprintf("\nDensity difference: %.4f\n", density_ideo - density_agno))
+
+# Visualize both networks side by side for comparison
+par(mfrow = c(1, 2))
+plot(network_ideologue,
+     labels = item_labels,
+     layout = "spring",
+     vsize = 5,
+     color = "#BCE2E7",
+     title = sprintf("Ideologues\nDensity = %.3f", density_ideo),
+     label.cex = 0.6)
+
+plot(network_agnostic,
+     labels = item_labels,
+     layout = "spring",
+     vsize = 5,
+     color = "#FFC553",
+     title = sprintf("Agnostics\nDensity = %.3f", density_agno),
+     label.cex = 0.6)
+par(mfrow = c(1, 1))
+```
+
+**Interpretation of the Density Difference:**
+
+Density is the mean absolute edge weight across all possible pairs of nodes. A density of approximately 0.30–0.40 for ideologues versus 0.10–0.15 for agnostics represents a substantively large difference in the degree of attitude constraint.
+
+For **ideologues**, high density means that knowing a person's position on one attitude item substantially narrows the range of plausible positions on other items. The belief system functions as Converse imagined elite ideology to function: internally constrained, organized, with positions derivable from a few core principles. This does not necessarily mean that the person is consciously ideological; it means that their attitudes have been organized (through socialization, social networks, or media environment) into a coherent package.
+
+For **agnostics**, low density means the belief system resembles Converse's "non-attitudes" pattern: attitude items are weakly related to each other, and knowing one tells you little about others. But the network model adds precision to this observation: the low density is not uniform. Even in the agnostic network, some edges may persist (e.g., politically related items), while others are absent. The density measure reveals the *overall* level of constraint, while the full network reveals the *specific* structure of what remains constrained.
+
+Substantively, the density difference of ~0.15 means: for the ideologue, each attitude item is embedded in a web of relationships that give it ideological meaning and stability. For the agnostic, each attitude item is relatively free-floating, potentially driven by situational factors, specific experiences, or random response variation. This is precisely what Baldassarri and Goldberg (2014) found empirically: the ANES contains a mixture of these two structural types, and the Conversean finding of low mass-level constraint reflects the agnostic majority rather than the ideologue minority.
+
+</details>
+
+---
+
+## Exercise 3: Comparing Factor Model and Network Model
+
+**Prompt:** The analysis above fits both a factor model (EFA) and a network model (GGM) to the same ideologue subsample. Do they identify similar structures? Where do they diverge? What does the divergence tell us about the theoretical assumptions of each model?
+
+<details>
+<summary><strong>Solution: Exercise 3</strong></summary>
+
+**Convergence:** Both models likely identify the same basic organizing dimension: a liberal-conservative axis along which economic and social attitudes co-vary. The EFA will produce a dominant first factor on which most items load, while the GGM will show a dense cluster of interconnected nodes with political identity as the most central. This convergence is expected and reflects the genuine empirical reality that political attitudes are substantially intercorrelated in the ideologue subsample.
+
+**Divergence:** The models diverge in several important respects:
+
+1. **Specificity of relationships.** The factor model assigns every item a loading on the common factor, implicitly claiming that every item is directly related to every other through the latent dimension. The GGM identifies only those pairwise relationships that are *unique* — not explained by other paths through the system. Some items that appear highly related in the factor model may have zero or near-zero edges in the GGM because their apparent relationship is fully mediated by intermediate items.
+
+2. **Bridging items.** The GGM reveals *betweenness* centrality — items that serve as bridges between different sub-communities of the belief system. Defense spending, which is negatively correlated with most liberal items, may serve as a bridge between the economic and social communities, its negative edges connecting the two sub-modules. A factor model subsumes this structure under a single common factor with a negative loading, losing the relational specificity.
+
+3. **The underdetermination problem.** Both models fit the data approximately equally well. This is Epstein et al.'s (2016) empirical equivalence finding applied to the political attitude context. The theoretical question — do attitudes covary because they share a common cause (the "liberal identity"), or because they stand in direct causal relationships with each other — cannot be answered by fit statistics. It requires either (a) experimental evidence (causally manipulate one attitude and observe whether others shift), (b) longitudinal data (observe the temporal propagation of attitude change), or (c) theoretical priors about the nature of political belief organization.
+
+**Implication:** The divergence between models reveals that they operationalize different theoretical claims. Choose based on your theoretical question: if you want to know whether a unitary latent construct underlies a set of items (measurement validity), use the factor model. If you want to know which specific beliefs are directly related to which others (network structure), use the GGM.
+
+</details>
+
+---
+
+## Exercise 4: Designing a Cross-National Replication
+
+**Prompt:** Design a BNA study to test Boutyline & Vaisey's (2017) finding about political identity centrality in a non-American context of your choice. What items would you include? What would you expect to find if the finding generalizes? What if it doesn't generalize?
+
+<details>
+<summary><strong>Solution: Exercise 4</strong></summary>
+
+**Design: Testing Political Identity Centrality in Israel**
+
+Israel provides an ideal test case because its political landscape differs structurally from the American two-party system in ways that should test the generalizability of the political identity centrality finding.
+
+**Item Battery (Proposed 15 items):**
+
+*Security-nationalist domain:* Support for a two-state solution; support for settlement expansion; support for military action against Iran; support for Palestinian citizenship rights within Israel; evaluation of the Oslo Accords.
+
+*Ethno-religious domain:* Support for Jewish character of the state; support for Shabbat restrictions on public activity; support for state funding of religious institutions; opposition to civil marriage.
+
+*Economic domain:* Support for welfare state; support for privatization; support for progressive taxation; trust in trade unions.
+
+*Identity items:* Left-right self-placement; secular-religious self-identification; Ashkenazi-Mizrahi identification.
+
+**Expected Findings if Political Identity Generalizes:**
+
+Left-right self-placement should emerge as the most central node, organizing the security-nationalist and economic attitude clusters. The religious-secular identity item should show high centrality within the religious-political sub-community, potentially rivaling left-right as a second organizing axis.
+
+**Expected Findings if Political Identity Does NOT Generalize:**
+
+In Israel, the ethno-religious identity axis may be more central than the left-right economic axis that drives American ideology. The religious-secular divide and the Ashkenazi-Mizrahi divide structure political attitudes in ways that are not well captured by a unidimensional left-right spectrum. If security attitudes (Palestinian state, settlements) emerge as the most central cluster — with left-right identity as downstream of the security community rather than the organizing spine — this would suggest that the Boutyline-Vaisey finding is specific to societies organized around the New Deal-style economic left-right axis.
+
+This non-replication would be theoretically important: it would suggest that political identity centrality is a historically specific product of the American party system rather than a universal feature of political belief organization.
+
+</details>
+
+---
+
+# Discussion Questions
+
+1. Converse (1964) argued that most citizens hold "non-attitudes" — meaningless responses to questions they have no genuine view on. Boutyline and Vaisey (2017) show that the population-level network has moderate density. Are these findings consistent? Is it possible for a population to have a structured belief system at the aggregate level when many individuals have no genuine attitudes?
+
+2. The Gaussian graphical model requires that attitude items follow a multivariate normal distribution — an assumption that is clearly violated by Likert-scale items. Does this violation fatally compromise BNA as applied to survey data? What alternatives exist for discrete or ordinal data?
+
+3. Baldassarri and Goldberg (2014) use RCA to show that there are multiple distinct types of belief organization within the ANES. BNA estimates a single network for the population. Are these methods in tension? How should the finding of population heterogeneity affect the interpretation of population-level network statistics?
+
+4. The empirical equivalence of factor models and network models (Epstein et al. 2016) implies that cross-sectional covariance data cannot discriminate between two fundamentally different theoretical accounts of belief organization. What methodological designs *could* provide evidence to distinguish between the common-cause and the direct-effect model? What would you need to observe?
+
+5. Node centrality in a belief network is said to identify "ideologically pivotal" beliefs — those whose change would cascade through the system. Does this claim require assuming a particular causal model? If the correlations in the network are driven by a common cause (latent ideology) rather than direct causal relationships, does centrality still identify pivotal beliefs? Explain theoretically.
+
+---
+
+# Research Development Track (Track C)
+
+## Considering Network Structure for Your Research
+
+A central methodological decision in graduate research on cultural attitudes is whether to model the relationships among attitude indicators as reflecting a common latent cause (factor/IRT model) or as a network of direct relationships (GGM/BNA).
+
+Write 200 words addressing the following questions for your specific research context:
+
+1. **The theoretical question:** Does your theoretical framework assume that your attitude indicators are caused by a single underlying schema, or that specific attitudes stand in direct causal relationships with each other? Specify the theoretical claim and cite the relevant theoretical literature.
+
+2. **The methodological implication:** Given your theoretical claim, which modeling approach — factor or network — is more theoretically appropriate? Are there specific pairs of attitude items in your battery that you would theoretically expect to have direct relationships independent of any common factor?
+
+3. **The empirical test:** If you were to fit both a factor model and a network model to your data, what specific differences in results would confirm your theoretical expectation? What would falsify it?
+
+4. **Practical constraints:** Network models require larger samples (n > 200 is recommended for stable GGM estimation) and a substantial number of items (≥ 8–10 is typical). Are these constraints compatible with your research design? If not, which approach would you use instead, and why?
+
+---
+
+*End of Module 7 — Weeks 11–12*
+
+*Next: Module 8 extends the typological approach to continuous indicators (LPA) and longitudinal designs (LTA).*

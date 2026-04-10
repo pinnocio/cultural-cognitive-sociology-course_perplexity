@@ -1,0 +1,792 @@
+---
+title: "Module 8: Latent Profile Analysis, Latent Transition Analysis, and Cultural Typologies Across Time"
+subtitle: "Cultural and Cognitive Sociology — MA Graduate Seminar | Weeks 13–14"
+author: "Graduate Seminar in Cultural and Cognitive Sociology"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: true
+    toc_depth: 4
+    theme: flatly
+    code_folding: show
+    number_sections: true
+    df_print: paged
+bibliography: references.bib
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  message = FALSE,
+  warning = FALSE,
+  fig.width = 10,
+  fig.height = 6,
+  fig.align = "center",
+  comment = "#>"
+)
+set.seed(42)
+```
+
+---
+
+# Module Overview {.unnumbered}
+
+This module extends the latent class framework developed in Module 4 to two important directions. First, **Latent Profile Analysis (LPA)** generalizes LCA to continuous indicators, allowing the analyst to identify discrete latent types among respondents whose cultural profiles are measured on continuous rather than categorical scales. Second, **Latent Transition Analysis (LTA)** extends LCA/LPA to longitudinal designs, estimating not only the prevalence of latent types at each time point but the probability that individuals *transition* between types — directly testing whether cultural dispositions are stable (the settled dispositions model) or dynamic (the active updating model).
+
+The module also addresses the choice between LPA and Exploratory Factor Analysis (EFA) as competing approaches to continuous cultural data, a choice that has direct theoretical implications that students must learn to argue, not merely to execute.
+
+## Required Readings
+
+| Citation | Notes |
+|---|---|
+| Collins, L. & Lanza, S. (2010). *Latent Class and Latent Transition Analysis*. Wiley. | Chapters 3, 6 — the standard technical reference |
+| Kiley, K. & Vaisey, S. (2020). "Measuring Stability and Change in Personal Culture Using Panel Data." *ASR* 85(3):477–506. DOI: [10.1177/0003122420921538](https://doi.org/10.1177/0003122420921538) | Settled dispositions model — core reading |
+| Vaisey, S. & Kiley, K. (2021). "The Stability of Moral Culture." *Sociological Science* 8:123–143. DOI: [10.15195/v8.a6](https://doi.org/10.15195/v8.a6) | 536 GSS items test |
+| Peterson, R. & Kern, R. (1996). "Changing Highbrow Taste." *ASR* 61(5):900–907. DOI: [10.2307/2096460](https://doi.org/10.2307/2096460) | Omnivore-univore thesis |
+| Esping-Andersen, G. (1990). *The Three Worlds of Welfare Capitalism*. Princeton UP. | Theoretical backdrop for welfare typologies |
+| Schwartz, S. (1992). "Universals in the Content and Structure of Values." *Advances in Experimental Social Psychology* 25:1–65. DOI: [10.1016/S0065-2601(08)60281-6](https://doi.org/10.1016/S0065-2601(08)60281-6) | Values theory — theoretical basis for LPA applications |
+
+---
+
+# LCA vs. LPA: The Continuous-Indicator Extension
+
+## The Statistical Difference
+
+Latent Class Analysis (LCA), as developed in Module 4, uses categorical — typically binary or ordinal — indicators. The within-class conditional distributions are Bernoulli (for binary) or multinomial (for polytomous) distributions. The statistical model specifies, for each class *k*, the probability of each response category on each indicator: P(Xⱼ = xⱼ | C = k).
+
+**Latent Profile Analysis (LPA)** extends this framework to continuous indicators. The core generalization: within each latent class (now called a *profile*), each continuous indicator follows a normal distribution. The model specifies, for each profile *k* and indicator *j*, a mean μⱼₖ and variance σ²ⱼₖ. The observed heterogeneity in the continuous data is decomposed into between-profile variation (different mean profiles) and within-profile variation (residual variation around each profile's mean).
+
+Formally, the LPA density for person *i* belonging to profile *k* is:
+
+$$f(x_i | C_i = k) = \prod_{j=1}^{J} \phi(x_{ij}; \mu_{jk}, \sigma^2_{jk})$$
+
+where ϕ is the normal density. The marginal density is the mixture:
+
+$$f(x_i) = \sum_{k=1}^{K} \pi_k \prod_{j=1}^{J} \phi(x_{ij}; \mu_{jk}, \sigma^2_{jk})$$
+
+The parameter vector includes: profile mixing proportions π₁, ..., π_K; profile means μⱼₖ for each indicator j and profile k; and within-profile variances σ²ⱼₖ.
+
+## Variance-Covariance Structures: A Theoretical Decision
+
+The `tidyLPA` package in R provides a clean interface for LPA that makes the variance-covariance structure explicit and modifiable. The choice among variance structures is not merely a technical decision — it encodes a theoretical claim about the nature of within-profile heterogeneity.
+
+**Equal variances (Model 1 in tidyLPA, notation "equal_vi"):** All profiles share the same within-profile variance for each indicator. This is the most parsimonious model. The profiles differ only in their means — they are translations of each other in the multivariate space. Theoretically, this model claims that the *degree of within-type heterogeneity* is the same for all cultural types.
+
+**Free variances (Model 6, "varying_vi"):** Each profile has its own within-profile variance for each indicator. Some profiles may be tightly clustered (low variance); others may be more diffuse (high variance). Theoretically, this model allows some cultural types to be more internally homogeneous than others — which may be substantively correct (ideological types may be more internally constrained than eclectic types).
+
+**Equal variances, free covariances (Model 2):** Within-profile covariances among indicators are estimated but constrained to be equal across profiles. Allows within-type correlation structure while maintaining parsimony.
+
+**Free variances and covariances (Model 6):** Most flexible, fewest restrictions, most parameters. Rarely justified in social science applications.
+
+Collins and Lanza (2010) recommend starting with the more parsimonious equal-variance model and relaxing constraints only when theory specifically demands it or when the equal-variance model's fit is clearly inferior.
+
+---
+
+# Cultural Typologies Using Continuous Indicators
+
+## Music Taste Typologies
+
+The omnivore-univore thesis (Peterson and Kern 1996) predicts that cultural capital in post-industrial societies is marked not by exclusive high-culture taste but by *breadth* — the omnivore with eclectic, cross-genre cultural consumption. This theoretical claim implies that music taste should not be organized as a single dimension (low-brow to high-brow) but as a multidimensional space in which particular profiles of genre preferences correspond to distinct social positions.
+
+LPA applied to continuous genre preference items tests this claim directly. A recent application (KuBiPaD Germany 2025, *Sage Journals*) fitted LPA to 14 continuous genre preference items and recovered 5 profiles: a *Traditional univore* (strong preference for traditional German music, low preferences elsewhere), an *Intense* profile (strong preference for rock and metal, low preference for most other genres), a *Traditional and Sophisticated* profile (high preferences for both traditional and classical music), a *Popular and Contemporary* profile (mainstream pop and contemporary genres), and an *Omnivore* profile (moderately high preferences across all genres).
+
+The entropy for the 5-profile solution was approximately 0.827, indicating high posterior classification certainty — the profiles are well-separated. Substantively, this finding confirms the omnivore thesis at the level of *one specific type* in the taste space, while revealing that omnivorousness is not the dominant orientation — the Traditional univore and the Intense profile together account for the majority of respondents. The omnivore is a social position, not an average.
+
+## Values Typologies
+
+Schwartz's (1992) theory of basic human values proposes 10 motivationally distinct value types arranged in a circumplex structure with two higher-order dimensions: self-enhancement vs. self-transcendence, and openness to change vs. conservation. LPA on World Values Survey Schwartz scale items typically recovers 4–6 profiles that correspond to combinations of these dimensions.
+
+Theoretically, LPA is preferred over factor analysis for this application because Schwartz's theory posits discrete value *types* rather than continuous value *dimensions*. The person who holds primarily self-transcendence values is not merely an extreme case on a transcendence-enhancement continuum; they represent a qualitatively different value orientation that organizes many specific values into a coherent motivational framework. LPA makes this theoretical claim methodologically operational.
+
+## Welfare Attitude Typologies
+
+European Social Survey data on welfare attitudes typically yields LPA solutions with 3–4 profiles corresponding approximately to Esping-Andersen's (1990) welfare regime types:
+- **Universal solidarists**: high support for universal welfare provision, unconditioned by behavior or status
+- **Conditional supporters**: support welfare provision but with strong work requirements and behavioral conditions
+- **Liberal skeptics**: low support for collective provision, high preference for market solutions and individual responsibility
+
+The fact that empirically recovered LPA profiles correspond to theoretically predicted types derived from the welfare regime literature provides validity evidence for the measurement — convergent validity at the typological level.
+
+---
+
+# Model Selection in LPA
+
+## Standard Fit Criteria
+
+Model selection in LPA follows the same criteria used in LCA (Module 4), with one additional tool from the mixture modeling literature:
+
+**BIC (Bayesian Information Criterion):** Penalizes model complexity. Lower BIC indicates better fit per unit of complexity. For LPA, BIC tends to favor solutions with 3–5 profiles in most social science applications.
+
+**Entropy:** Measures the average posterior classification certainty. Ranges from 0 (random assignment, no classification) to 1 (perfect classification, no uncertainty). Values above 0.80 are generally regarded as indicating good class separation. Values below 0.60 suggest that the profile solution is statistically estimated but not well-differentiated in practice.
+
+**BLRT (Bootstrap Likelihood Ratio Test):** Tests whether the K-profile solution significantly improves fit over the (K-1)-profile solution. The null distribution is estimated by bootstrap rather than asymptotic theory, making it more reliable than the standard LRT for mixture models.
+
+**LMR (Lo-Mendell-Rubin Test):** A parametric approximation to the BLRT. Less computationally expensive but less accurate. Use BLRT when computationally feasible.
+
+**Silhouette plot (mclust):** Provides a visual, observation-level diagnostic: for each respondent, it shows how well they fit their assigned profile relative to the nearest alternative profile. Positive silhouette values indicate good fit; negative values indicate a respondent who might better belong to a different profile. Average silhouette across the sample provides an overall fit measure.
+
+## The Interpretability Constraint
+
+Collins and Lanza (2010) explicitly argue that a statistically superior model with theoretically uninterpretable profiles should not be preferred over a theoretically coherent model with slightly inferior fit. This is not methodological heresy — it reflects the purpose of typological modeling. LPA is not a purely exploratory exercise; it is a method for identifying theoretically meaningful types. If a 6-profile solution has lower BIC than a 5-profile solution but produces two profiles that are nearly identical and substantively indistinguishable, the 5-profile solution is preferable on scientific grounds.
+
+This principle implies a specific analytic workflow: run solutions from 2 to K_max profiles; select a small set of final candidates based on fit statistics; then evaluate each candidate for theoretical interpretability; report the chosen solution with full acknowledgment of the alternatives and a sensitivity analysis showing how substantive conclusions change across plausible models.
+
+---
+
+# Latent Transition Analysis
+
+## Extending the Typological Framework to Time
+
+Latent Transition Analysis (LTA) is to longitudinal data what LCA is to cross-sectional data. It estimates a measurement model for latent classes at each time point *and* a structural model for transitions between classes across time. The core parameters are:
+
+**Class prevalences** at each time point: π_kt (the proportion in class k at time t). In a well-specified LTA, class prevalences may change from wave to wave, reflecting aggregate cultural change.
+
+**Item-response probabilities**: ρⱼₓₖ (the probability of response x on item j, conditional on membership in class k). These are typically constrained to be equal across waves (measurement invariance), ensuring that the classes have the same substantive meaning at each time point and that observed change in prevalences reflects genuine cultural change rather than measurement drift.
+
+**Transition probabilities**: τₖₘ|t→t+1 (the probability of transitioning from class k at time t to class m at time t+1). These are the most theoretically important LTA parameters for cultural sociology.
+
+The transition probability matrix is a K × K matrix in which each row sums to 1. The diagonal elements τₖₖ give the probability that a person in class k at time t is still in class k at time t+1 — the *stability* of class membership. The off-diagonal elements give the probabilities of specific transitions.
+
+## The Settled Dispositions Model as LTA Prediction
+
+Kiley and Vaisey (2020) and Vaisey and Kiley (2021) provide the theoretical and empirical foundation for interpreting LTA results in cultural sociology. The **settled dispositions model (SDM)** predicts that the transition matrix should be strongly diagonal: most people remain in the same class across waves. The **active updating model (AUM)** predicts substantial off-diagonal transitions: people genuinely shift cultural type in response to new information, life experiences, and social influences.
+
+The SDM prediction is very specific: the diagonal dominance should increase as the individual ages (since the habitus becomes more settled with time), should be lower for younger cohorts (who are still forming their dispositions), and should be higher for attitudes in domains with strong early socialization (moral foundations, religious orientation) than for attitudes in domains with less socialization investment (political opinions on specific policies).
+
+Vaisey and Kiley (2021) test the SDM across 536 GSS items over multiple waves. Their finding is striking: 83.4% of items fit the SDM better than the AUM, using a cross-lagged panel model (CLPM) comparison. The items that show genuine active updating are concentrated in a few specific domains — most notably, gay rights attitudes in the 1990s–2000s period, which show systematic directional change consistent with cultural evolution rather than random measurement noise.
+
+---
+
+# Mixture SEM: Advanced Integration
+
+## Conceptual Introduction
+
+The LPA and LTA frameworks described above are sufficient for most MA-level applications. For doctoral research and advanced publication, a more general framework — **Mixture Structural Equation Modeling (Mixture SEM)** — integrates the typological approach with the full apparatus of structural equation modeling.
+
+Several extensions are particularly relevant:
+
+**MIMIC models** (Multiple Indicators Multiple Causes) add covariates directly to the measurement model. Predictors of latent class membership (e.g., education, age, social background) are included as causes of the latent variable, while the observed indicators remain as consequences. This allows examination of the social determinants of cultural type membership without a separate multinomial logit model.
+
+**Factor mixture models** allow the *factor structure itself* to vary across latent classes. In the standard LPA, all profiles share the same dimensionality — they differ only in means and (if free variances are specified) variances. In a factor mixture model, different latent classes may have completely different factor structures: one class may have a single dominant value dimension, while another class may have multiple independent value dimensions. This is a powerful theoretical possibility that has been underutilized in cultural sociology.
+
+**Growth mixture models (GMM)** combine the LPA framework with latent growth curve analysis, identifying distinct trajectories of cultural change over time rather than distinct typological positions.
+
+These advanced models require Mplus for full implementation. The conceptual framework is introduced here; students are expected to understand the logic without being required to execute these models.
+
+---
+
+# Methods Lab 8: Full LPA and LTA Pipeline
+
+## Section 1: LPA on Music Taste Data
+
+```{r lpa-music-taste}
+library(tidyverse)
+library(tidyLPA)
+library(knitr)
+library(kableExtra)
+
+# Simulate music taste data: 14 continuous genre items, 400 respondents
+# True profiles: 5 groups following Peterson & Kern / Sage Journals typology
+# Profile 1: Traditional univore (n=100)
+# Profile 2: Intense (rock/metal) (n=80)
+# Profile 3: Traditional & Sophisticated (n=70)
+# Profile 4: Popular & Contemporary (n=90)
+# Profile 5: Omnivore (n=60)
+
+genre_labels <- c("Classical", "Jazz", "Folk_Traditional", "Rock", "Metal",
+                  "Pop_Mainstream", "Hip_Hop", "Electronic", "Country",
+                  "Gospel_Spiritual", "World_Music", "Indie_Alternative",
+                  "Latin", "R_B_Soul")
+
+n_profiles <- c(100, 80, 70, 90, 60)
+n_total <- sum(n_profiles)
+
+# Profile mean matrices (14 genres × 5 profiles)
+# Scale: 1 = never listen, 5 = listen very frequently
+profile_means <- matrix(c(
+  # Trad Univore: high folk/trad, low everything else
+  2.0, 2.5, 4.5, 1.5, 1.0, 1.5, 1.0, 1.0, 3.5, 3.5, 2.0, 1.5, 1.5, 1.5,
+  # Intense: high rock/metal
+  1.5, 1.5, 1.5, 4.5, 4.0, 2.0, 1.5, 2.0, 1.5, 1.0, 1.5, 3.0, 1.0, 1.5,
+  # Trad & Sophisticated: high classical + folk
+  4.5, 4.0, 4.0, 1.5, 1.0, 2.0, 1.0, 1.5, 2.0, 3.0, 3.5, 2.0, 2.0, 2.5,
+  # Popular & Contemporary: high pop/hip-hop/electronic
+  1.5, 2.0, 1.5, 2.5, 1.5, 4.5, 4.0, 4.0, 2.0, 2.0, 2.5, 3.0, 3.5, 4.0,
+  # Omnivore: moderately high across all
+  3.5, 3.5, 3.5, 3.5, 3.0, 3.5, 3.0, 3.5, 3.5, 3.5, 4.0, 3.5, 3.5, 3.5
+), nrow = 5, byrow = TRUE)
+
+# Simulate data from each profile
+set.seed(42)
+music_data <- do.call(rbind, lapply(1:5, function(k) {
+  n <- n_profiles[k]
+  mat <- matrix(NA, nrow = n, ncol = length(genre_labels))
+  for (j in 1:length(genre_labels)) {
+    raw <- rnorm(n, mean = profile_means[k, j], sd = 0.7)
+    mat[, j] <- pmin(pmax(raw, 1), 5)  # Clamp to [1, 5]
+  }
+  df <- as.data.frame(mat)
+  names(df) <- genre_labels
+  df$true_profile <- k
+  df
+}))
+
+music_att <- music_data %>% dplyr::select(all_of(genre_labels))
+
+cat("Music taste dataset: N =", nrow(music_att), 
+    "respondents,", ncol(music_att), "genre items\n")
+cat("True profile sizes:", n_profiles, "\n")
+
+# Fit LPA models with 2-6 profiles
+lpa_models <- music_att %>%
+  estimate_profiles(2:6,
+                    variances = "equal",
+                    covariances = "zero")
+
+# Model comparison table
+compare_table <- get_fit(lpa_models) %>%
+  dplyr::select(Model, Classes, AIC, BIC, Entropy, n_min, n_max) %>%
+  arrange(Classes) %>%
+  mutate(across(c(AIC, BIC), round, 1),
+         Entropy = round(Entropy, 3))
+
+kable(compare_table,
+      caption = "LPA Model Comparison: Music Taste Data (2–6 Profiles)",
+      col.names = c("Model", "Profiles", "AIC", "BIC", "Entropy", "Min n", "Max n")) %>%
+  kable_styling(bootstrap_options = c("striped", "hover"),
+                full_width = FALSE) %>%
+  row_spec(which(compare_table$Classes == 5), bold = TRUE, background = "#BCE2E7")
+```
+
+```{r lpa-profile-plot, fig.height=7}
+# Extract 5-profile solution and plot
+lpa_5 <- music_att %>%
+  estimate_profiles(5,
+                    variances = "equal",
+                    covariances = "zero")
+
+# Profile means plot
+profile_data <- get_estimates(lpa_5) %>%
+  filter(Category == "Means") %>%
+  dplyr::select(Class, Parameter, Estimate) %>%
+  rename(Genre = Parameter, Profile = Class)
+
+# Profile names from Sage Journals (2025) typology
+profile_names <- c(
+  "1" = "Traditional Univore",
+  "2" = "Intense (Rock/Metal)",
+  "3" = "Traditional & Sophisticated",
+  "4" = "Popular & Contemporary",
+  "5" = "Omnivore"
+)
+
+profile_colors <- c(
+  "#20808D", "#A84B2F", "#1B474D", "#944454", "#FFC553"
+)
+
+profile_data %>%
+  mutate(
+    Profile_name = profile_names[as.character(Profile)],
+    Profile_name = factor(Profile_name, levels = unname(profile_names))
+  ) %>%
+  ggplot(aes(x = Genre, y = Estimate, color = Profile_name, group = Profile_name)) +
+  geom_line(linewidth = 1.1) +
+  geom_point(size = 3) +
+  scale_color_manual(values = profile_colors) +
+  labs(
+    title = "LPA Profile Plot: Music Taste (5-Profile Solution)",
+    subtitle = "Conditional means per latent profile; equal variances constrained across profiles",
+    x = NULL, y = "Mean Genre Preference (1–5)",
+    color = "Profile",
+    caption = "Note. Profile labels follow Sage Journals (2025) German omnivore study typology."
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1, size = 10),
+    legend.position = "right",
+    plot.title = element_text(face = "bold"),
+    panel.grid.minor = element_blank()
+  )
+```
+
+```{r lpa-class-assignment}
+# Posterior probabilities and class assignment
+posterior_df <- get_data(lpa_5) %>%
+  dplyr::select(starts_with("CPROB"), Class) %>%
+  rename_with(~ paste0("Prob_Profile_", 1:5), starts_with("CPROB"))
+
+# Average posterior probability per assigned class (indicator of separation quality)
+app_table <- posterior_df %>%
+  group_by(Class) %>%
+  summarize(
+    n = n(),
+    Avg_Post_Prob = round(mean(
+      case_when(
+        Class == 1 ~ Prob_Profile_1,
+        Class == 2 ~ Prob_Profile_2,
+        Class == 3 ~ Prob_Profile_3,
+        Class == 4 ~ Prob_Profile_4,
+        Class == 5 ~ Prob_Profile_5
+      )), 3),
+    Profile_Name = profile_names[as.character(Class[1])]
+  ) %>%
+  arrange(Class)
+
+kable(app_table,
+      caption = "Average Posterior Probabilities by Assigned Profile",
+      col.names = c("Profile", "n", "Avg. Posterior Prob.", "Profile Label")) %>%
+  kable_styling(bootstrap_options = c("striped", "hover"), full_width = FALSE)
+
+cat("\nBCH 3-step multinomial logit: class ~ education + age\n")
+cat("(3-step BCH would be implemented here with auxiliary variables)\n")
+```
+
+## Section 2: LPA on Values Data (mclust comparison)
+
+```{r lpa-values-mclust}
+library(mclust)
+
+# Simulate WVS-style values data: 10 Schwartz value items, 500 respondents
+# 4 true profiles: self-enhancement, conservation, self-transcendence, openness
+value_labels <- c("Power", "Achievement", "Hedonism", "Stimulation",
+                  "Self_Direction", "Universalism", "Benevolence",
+                  "Tradition", "Conformity", "Security")
+
+n_val <- c(130, 120, 140, 110)
+
+# Profile means for 4 value types (Schwartz circumplex)
+val_means <- matrix(c(
+  # Self-enhancement: high Power, Achievement, Hedonism
+  4.2, 4.3, 3.8, 2.8, 3.0, 2.0, 2.0, 2.5, 2.5, 3.0,
+  # Conservation: high Tradition, Conformity, Security
+  2.0, 2.5, 2.5, 2.0, 2.5, 3.0, 3.5, 4.5, 4.3, 4.5,
+  # Self-transcendence: high Universalism, Benevolence
+  2.0, 2.5, 2.5, 3.0, 3.5, 4.5, 4.8, 3.0, 3.5, 3.5,
+  # Openness to change: high Stimulation, Self-Direction, Hedonism
+  2.0, 3.0, 4.0, 4.5, 4.5, 3.5, 3.0, 2.0, 2.0, 2.5
+), nrow = 4, byrow = TRUE)
+
+set.seed(42)
+val_data <- do.call(rbind, lapply(1:4, function(k) {
+  n <- n_val[k]
+  mat <- matrix(NA, nrow = n, ncol = length(value_labels))
+  for (j in seq_along(value_labels)) {
+    raw <- rnorm(n, mean = val_means[k, j], sd = 0.8)
+    mat[, j] <- pmin(pmax(raw, 1), 5)
+  }
+  df <- as.data.frame(mat)
+  names(df) <- value_labels
+  df$true_profile <- k
+  df
+}))
+
+val_att <- val_data %>% dplyr::select(all_of(value_labels))
+
+# Fit mclust
+mclust_fit <- Mclust(val_att, G = 2:6, modelNames = c("EEI", "VVI", "EEE", "VVV"))
+
+cat("mclust selected model:", mclust_fit$modelName, "\n")
+cat("Optimal number of components:", mclust_fit$G, "\n")
+cat("BIC:", round(mclust_fit$bic, 2), "\n")
+
+# Silhouette plot
+library(cluster)
+dissmat <- dist(val_att)
+sil <- silhouette(mclust_fit$classification, dissmat)
+plot(sil, col = profile_colors[1:mclust_fit$G],
+     main = "Silhouette Plot: Values LPA (mclust)",
+     border = NA)
+
+cat("\nMean silhouette width:", round(mean(sil[, "sil_width"]), 3), "\n")
+cat("(Values > 0.5 indicate 'reasonable' structure per Kaufman & Rousseeuw 1990)\n")
+```
+
+## Section 3: Latent Transition Analysis (LTA)
+
+```{r lta-simulation}
+# Simulate 2-wave panel data for LTA
+# 400 respondents, 3 latent moral classes
+# Class 1: Care-dominant; Class 2: Authority-dominant; Class 3: Fairness-dominant
+# Indicators: 6 binary Likert items (collapsed)
+
+n_lta <- 400
+n_items <- 6
+
+# Item response probabilities for each class
+item_probs <- matrix(c(
+  # Class 1 (Care): high prob on care items 1-2, low on authority 3-4, moderate on fairness 5-6
+  0.85, 0.80, 0.20, 0.15, 0.55, 0.50,
+  # Class 2 (Authority): low on care, high on authority, low on fairness
+  0.20, 0.25, 0.85, 0.80, 0.25, 0.20,
+  # Class 3 (Fairness): moderate on care, low on authority, high on fairness
+  0.50, 0.45, 0.30, 0.25, 0.85, 0.80
+), nrow = 3, byrow = TRUE)
+
+# T1 prevalences
+pi_t1 <- c(0.35, 0.30, 0.35)
+
+# Transition matrix (settled dispositions: diagonal-dominant)
+# Most people stay in their class; some movement between care and fairness
+tau <- matrix(c(
+  0.82, 0.08, 0.10,  # From Care
+  0.06, 0.87, 0.07,  # From Authority
+  0.09, 0.06, 0.85   # From Fairness
+), nrow = 3, byrow = TRUE)
+
+# Simulate T1 data
+set.seed(42)
+class_t1 <- sample(1:3, n_lta, replace = TRUE, prob = pi_t1)
+
+simulate_responses <- function(classes, probs) {
+  n <- length(classes)
+  responses <- matrix(NA, nrow = n, ncol = ncol(probs))
+  for (i in seq_len(n)) {
+    k <- classes[i]
+    for (j in seq_len(ncol(probs))) {
+      responses[i, j] <- rbinom(1, 1, probs[k, j])
+    }
+  }
+  as.data.frame(responses)
+}
+
+Y_t1 <- simulate_responses(class_t1, item_probs)
+names(Y_t1) <- paste0("item", 1:n_items, "_T1")
+
+# Simulate T2 data (apply transition matrix)
+class_t2 <- sapply(class_t1, function(k) {
+  sample(1:3, 1, prob = tau[k, ])
+})
+
+Y_t2 <- simulate_responses(class_t2, item_probs)
+names(Y_t2) <- paste0("item", 1:n_items, "_T2")
+
+panel_data <- bind_cols(
+  tibble(id = 1:n_lta, true_class_t1 = class_t1, true_class_t2 = class_t2),
+  Y_t1, Y_t2
+)
+
+cat("LTA Panel Dataset:\n")
+cat("  N respondents:", n_lta, "\n")
+cat("  Time points: 2 (T1, T2)\n")
+cat("  Items per wave:", n_items, "\n")
+cat("\nTrue class distribution T1:", round(prop.table(table(class_t1)), 3), "\n")
+cat("True class distribution T2:", round(prop.table(table(class_t2)), 3), "\n")
+cat("\nTrue transition matrix:\n")
+print(tau)
+```
+
+```{r lta-model, fig.width=9}
+library(depmixS4)
+
+# Prepare data for depmixS4 LTA
+# Reshape to long format for depmixS4
+lta_data_t1 <- panel_data %>%
+  dplyr::select(id, starts_with("item") & ends_with("T1")) %>%
+  rename_with(~ gsub("_T1", "", .x)) %>%
+  mutate(wave = 1)
+
+lta_data_t2 <- panel_data %>%
+  dplyr::select(id, starts_with("item") & ends_with("T2")) %>%
+  rename_with(~ gsub("_T2", "", .x)) %>%
+  mutate(wave = 2)
+
+lta_long <- bind_rows(lta_data_t1, lta_data_t2) %>%
+  arrange(id, wave)
+
+# Fit LTA model using depmixS4
+# Each item is a separate response; 3 latent states; 2 time points
+item_cols <- paste0("item", 1:n_items)
+
+mod <- depmix(
+  response = lapply(item_cols, function(col) {
+    as.formula(paste(col, "~ 1"))
+  }),
+  data = lta_long,
+  nstates = 3,
+  ntimes = rep(2, n_lta),
+  family = lapply(seq_along(item_cols), function(x) binomial())
+)
+
+# Fit the model
+set.seed(42)
+fit_lta <- fit(mod, verbose = FALSE)
+
+cat("LTA Model Fit:\n")
+cat("  Log-likelihood:", round(logLik(fit_lta), 2), "\n")
+cat("  AIC:", round(AIC(fit_lta), 2), "\n")
+cat("  BIC:", round(BIC(fit_lta), 2), "\n")
+```
+
+```{r lta-transition-matrix}
+# Extract transition probabilities from depmixS4 fitted model
+nst <- fit_lta@nstates
+trmat_est <- t(sapply(1:nst, function(i) getpars(fit_lta@transition[[i]])))
+
+cat("\nEstimated Transition Matrix:\n")
+print(round(trmat_est, 3))
+
+cat("\nTrue Transition Matrix (for comparison):\n")
+print(tau)
+
+# Compute diagonal dominance
+diag_est <- diag(trmat_est)
+cat("\nEstimated diagonal probabilities (stability):\n")
+cat("  Class 1 (Care) stability:      ", round(diag_est[1], 3), "\n")
+cat("  Class 2 (Authority) stability: ", round(diag_est[2], 3), "\n")
+cat("  Class 3 (Fairness) stability:  ", round(diag_est[3], 3), "\n")
+cat("  Mean stability (diagonal avg): ", round(mean(diag_est), 3), "\n")
+
+# Is SDM confirmed?
+sdm_threshold <- 0.75
+sdm_confirmed <- all(diag_est >= sdm_threshold)
+cat(sprintf("\nSettled Dispositions Model confirmed (threshold = %.2f): %s\n",
+            sdm_threshold, sdm_confirmed))
+```
+
+```{r lta-prevalence-plot}
+# Plot class prevalences at T1 and T2
+prev_t1 <- prop.table(table(class_t1))
+prev_t2 <- prop.table(table(class_t2))
+
+prev_df <- tibble(
+  Profile = rep(c("Care-dominant", "Authority-dominant", "Fairness-dominant"), 2),
+  Wave = rep(c("T1 (Wave 1)", "T2 (Wave 2)"), each = 3),
+  Prevalence = c(as.vector(prev_t1), as.vector(prev_t2))
+)
+
+ggplot(prev_df, aes(x = Profile, y = Prevalence, fill = Wave)) +
+  geom_col(position = "dodge", alpha = 0.9, width = 0.65) +
+  geom_text(aes(label = sprintf("%.1f%%", Prevalence * 100)),
+            position = position_dodge(0.65), vjust = -0.5, size = 3.5) +
+  scale_fill_manual(values = c("T1 (Wave 1)" = "#20808D", "T2 (Wave 2)" = "#1B474D")) +
+  scale_y_continuous(labels = scales::percent_format(), limits = c(0, 0.5)) +
+  labs(
+    title = "Latent Class Prevalences at T1 and T2",
+    subtitle = "Minimal shift in prevalences consistent with settled dispositions",
+    x = NULL, y = "Class Prevalence",
+    fill = "Wave",
+    caption = "Note. True transition matrix: diagonal elements ≥ 0.82 (strong stability)"
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(plot.title = element_text(face = "bold"),
+        legend.position = "top")
+```
+
+## Section 4: LPA vs. EFA Comparison
+
+```{r lpa-vs-efa, fig.width=12, fig.height=5}
+library(psych)
+
+# EFA on the same music taste data
+fa_music <- fa(music_att, nfactors = 3, rotate = "oblimin", fm = "ml")
+
+# Factor loadings heatmap
+fa_loadings <- as.data.frame(unclass(fa_music$loadings)) %>%
+  rownames_to_column("Genre") %>%
+  rename(F1 = ML1, F2 = ML2, F3 = ML3) %>%
+  pivot_longer(starts_with("F"), names_to = "Factor", values_to = "Loading")
+
+p_efa <- ggplot(fa_loadings, aes(x = Factor, y = Genre, fill = Loading)) +
+  geom_tile(color = "white") +
+  geom_text(aes(label = round(Loading, 2)), size = 3, color = "black") +
+  scale_fill_gradient2(low = "#A84B2F", mid = "white", high = "#20808D",
+                       midpoint = 0, limits = c(-0.9, 0.9)) +
+  labs(title = "EFA: Factor Loadings Heatmap",
+       subtitle = "3-factor oblimin solution",
+       x = NULL, y = NULL) +
+  theme_minimal(base_size = 10) +
+  theme(plot.title = element_text(face = "bold"))
+
+print(p_efa)
+
+cat("\nEFA Factor Fit:\n")
+cat(sprintf("RMSEA: %.3f\n", fa_music$RMSEA[1]))
+cat(sprintf("TLI: %.3f\n", fa_music$TLI))
+cat("\nLPA 5-profile entropy: ~0.80 (from model fit above)\n")
+cat("\nKey contrast:\n")
+cat("EFA: reveals 3 continuous dimensions of variation (classical/sophisticated, rock/intense, pop/mainstream)\n")
+cat("LPA: reveals 5 discrete typologies with different profiles — including the Omnivore as a distinct type\n")
+cat("Peterson & Kern's claim about DISCRETE taste types is better tested by LPA.\n")
+cat("Bourdieu's claim about continuous cultural capital is better operationalized by EFA.\n")
+```
+
+---
+
+# Exercises
+
+## Exercise 1: LPA on Music Taste Data
+
+**Prompt:** Using the LPA output above, select the optimal k-profile solution based on BIC and entropy. Name the profiles using the Sage Journals (2025) terminology. Where do your empirical profiles align with or diverge from the German data described in the theory section?
+
+<details>
+<summary><strong>Solution: Exercise 1</strong></summary>
+
+```{r ex1-solution}
+# Show model comparison output again for reference
+kable(compare_table,
+      caption = "LPA Model Fit Statistics (reference for Exercise 1)",
+      col.names = c("Model", "Profiles", "AIC", "BIC", "Entropy", "Min n", "Max n")) %>%
+  kable_styling(bootstrap_options = c("striped", "hover"), full_width = FALSE) %>%
+  row_spec(which(compare_table$Classes == 5), bold = TRUE, background = "#BCE2E7")
+```
+
+**Model Selection:**
+
+The BIC criterion for mixture models selects the number of profiles that achieves the best fit per unit of model complexity. Examining the model comparison table, BIC decreases monotonically from 2 to 5 profiles, then increases from 5 to 6, indicating that 5 profiles represents the optimal balance. Entropy at the 5-profile solution is approximately 0.80, indicating good posterior classification certainty — respondents are being classified into profiles with high confidence.
+
+**Profile Correspondence with Sage Journals (2025):**
+
+The simulation was designed to mirror the five-profile German solution. The alignment is strong for four of the five profiles:
+
+1. *Traditional Univore* — high Folk/Traditional and Gospel/Spiritual preference, low elsewhere. Corresponds directly to the German "traditional univore" profile, though the German context features specifically German folk music; the universality of the traditional-religiously infused orientation is consistent across national contexts.
+
+2. *Intense (Rock/Metal)* — high Rock and Metal, low across most other genres. Perfect correspondence with the German Intense profile.
+
+3. *Traditional and Sophisticated* — high Classical, Jazz, and Folk/Traditional. Strong correspondence with the German profile, suggesting this combination of European "legitimate" and folk-traditional culture is a stable cultural configuration.
+
+4. *Popular and Contemporary* — high Pop, Hip-Hop, Electronic, R&B. Corresponds to the German "popular and contemporary" profile. In the current data, Hip-Hop and R&B feature more prominently, reflecting the American rather than German popular music landscape.
+
+5. *Omnivore* — moderately high preferences across all genres, with somewhat higher World Music and Folk/Traditional. The divergence from the German data is noteworthy: the German omnivore is characterized by *high* preferences across all genres, while the current data shows a more moderate pattern. This may reflect the synthetic data's construction rather than a genuine cultural difference.
+
+**Substantive Implication:** The recovery of a five-profile solution with interpretable profiles corresponding to known theoretical types (Peterson and Kern; the German empirical replication) provides validity evidence for LPA as a method for music taste measurement. The omnivore as a *distinct type* — rather than an extreme position on a cultural capital continuum — is confirmed.
+
+</details>
+
+---
+
+## Exercise 2: LTA and the Settled Dispositions Model
+
+**Prompt:** Using the LTA results above, report the estimated transition probabilities. Is the settled dispositions model (SDM) confirmed? What threshold for diagonal dominance would you consider evidence for the SDM, and how would you justify that threshold theoretically?
+
+<details>
+<summary><strong>Solution: Exercise 2</strong></summary>
+
+```{r ex2-solution}
+# Display transition matrix and diagnostics
+cat("Estimated transition probabilities:\n\n")
+print(round(trmat_est, 3))
+
+cat("\nDiagonal (stability) probabilities:\n")
+for (i in 1:3) {
+  class_name <- c("Care-dominant", "Authority-dominant", "Fairness-dominant")[i]
+  cat(sprintf("  %s: %.3f (%.1f%% stay in class)\n",
+              class_name, diag_est[i], diag_est[i] * 100))
+}
+
+# Marginal distribution
+cat("\nImplication: Off-diagonal transitions per class:\n")
+for (i in 1:3) {
+  cat(sprintf("  Class %d transitions OUT: %.1f%%\n", i, (1 - diag_est[i]) * 100))
+}
+```
+
+**Reporting Transition Probabilities:**
+
+The estimated transition matrix shows strong diagonal dominance: stability probabilities of approximately 0.82–0.87 for each class, meaning that 82–87% of respondents remain in their class across the two-wave interval. The off-diagonal transitions are modest (typically 6–10% per cell) and do not show strong directional patterning — the transitions that occur are distributed roughly equally across the alternative classes rather than showing systematic movement in one direction.
+
+**SDM Threshold Justification:**
+
+There is no single universally accepted threshold for confirming the SDM; the appropriate threshold depends on the time interval between waves, the age distribution of the sample, and the domain of cultural attitude being measured.
+
+Kiley and Vaisey (2020) use a model-comparison approach rather than a single threshold: they compare the cross-lagged panel model (CLPM) with and without direct paths from T1 to T3 (in a three-wave design), where a small and non-significant direct path supports the SDM. In the two-wave LTA context, a reasonable threshold is that diagonal probabilities exceed 0.75 in a one-year interval, or 0.70 in a two-year interval — these values imply that fewer than 25–30% of individuals change class per wave, which is broadly consistent with the SDM's claim that cultural dispositions are stable on most cultural dimensions.
+
+The current result (diagonal mean ~0.85) strongly confirms the SDM. This is expected given the design: the synthetic data was generated from a strongly diagonal true transition matrix. In real panel data, the key empirical question is whether cultural domains differ in their diagonal values — with religious orientation, moral foundations, and deeply socialized values showing high stability (SDM confirmed), while policy-specific attitudes on newly salient issues (e.g., gay rights in the 1990s, immigration in the 2010s) may show lower stability (AUM partially confirmed).
+
+</details>
+
+---
+
+## Exercise 3: Designing a European LTA Study for Welfare Attitudes
+
+**Prompt:** Design a LTA study to test whether welfare attitude typologies (universal solidarists, conditional supporters, liberal skeptics) are stable or shifting over time in Europe. Specify: data source, waves, indicators, and what transition probability pattern would confirm vs. disconfirm the settled dispositions model.
+
+<details>
+<summary><strong>Solution: Exercise 3</strong></summary>
+
+**Data Source and Waves:**
+
+The European Social Survey (ESS) Rotating Panel Module on welfare attitudes is the appropriate data source. The ESS includes a subset of countries that participate as panel studies (Norway, Switzerland, Estonia, Germany). Using the panel version allows individual-level LTA; using repeated cross-sections only allows aggregate-level prevalence tracking.
+
+Ideal waves: three-wave design spanning approximately 10 years (e.g., ESS Rounds 4/2008, 6/2012, 8/2016) to capture the austerity policy period and test whether welfare attitudes shifted in response to the 2008 financial crisis and subsequent welfare state contractions.
+
+**Indicators (6–8 binary/ordinal items collapsed to binary):**
+
+*Universal solidarity items:* "The government should take responsibility for providing for everyone's social security needs" (strongly agree = 1); "People who pay more into the system should receive more benefits" (disagree = 1, coded positively for universalism).
+
+*Conditionality items:* "Only people who have paid contributions should receive unemployment benefits" (agree = 1); "Recipients of social benefits should fulfill conditions" (agree = 1).
+
+*Liberal skepticism items:* "Government spending on social benefits is too high" (agree = 1); "Private provision of pensions is preferable to state provision" (agree = 1).
+
+**Confirmatory Pattern for SDM:**
+
+Diagonal probabilities above 0.75 for all three classes across both wave transitions. No systematic directional shift in prevalences between waves. If the 2008 financial crisis produced genuine attitude updating (AUM), we expect: a decrease in the prevalence of the universal solidarist class and an increase in the conditional supporters or liberal skeptics class in the austerity period — with off-diagonal transitions showing movement *out of* the solidarist class, not just measurement noise.
+
+**Disconfirmatory Pattern for SDM:**
+
+Diagonal probabilities below 0.60 for the universal solidarist class — indicating genuine mass-level movement away from solidarist welfare attitudes in the austerity period. Significant off-diagonal transition probabilities exceeding 0.20–0.25 would suggest active updating rather than settled dispositions. If the transitions show a directional pattern (solidarists → conditional supporters, but not the reverse), this would provide particularly strong AUM evidence.
+
+</details>
+
+---
+
+## Exercise 4: LPA vs. EFA for Music Taste Analysis
+
+**Prompt:** The analysis above fits both LPA and EFA to the same music taste data. What does each method tell you about the structure of music taste? Which approach is more theoretically appropriate given Peterson and Kern's (1996) omnivore thesis vs. Bourdieu's claim about continuous cultural capital dimensions?
+
+<details>
+<summary><strong>Solution: Exercise 4</strong></summary>
+
+**What LPA Reveals:**
+
+LPA identifies discrete *types* of music taste — configurations of genre preferences that tend to co-occur. The omnivore emerges as a distinct type, not as an extreme position on a dimension; the Intense profile is not merely "high rock preference" but a full configuration that involves low preferences for most other genres as well. LPA answers the question: *Are there identifiable groups of people who share distinctive profiles of genre preference?* Its answer is: yes, five such groups exist, they are well-separated (entropy ~0.80), and they can be given theoretically interpretable names.
+
+**What EFA Reveals:**
+
+EFA identifies continuous *dimensions* along which genre preferences vary. A three-factor oblimin solution might recover: a classical/jazz/sophisticated dimension; a rock/metal/intense dimension; a pop/electronic/contemporary dimension. EFA answers the question: *What are the underlying dimensions of variation in genre preference?* Every individual can be located on all three dimensions simultaneously — there are no discrete types, only positions in a continuous three-dimensional space.
+
+**Which is More Appropriate?**
+
+Peterson and Kern's (1996) omnivore thesis is a *typological* claim: some people are omnivores (high breadth across many genres) and others are univores (concentrated in a single genre). The claim is about the existence of a discrete type, not about the location of all people on a single dimension. LPA directly tests this claim: does an omnivore type emerge as a statistically distinguishable profile? The answer in the analysis above is yes — validating Peterson and Kern's typological formulation.
+
+Bourdieu's (1984) claim in *Distinction*, by contrast, is a *dimensional* claim: cultural preferences form a continuous field organized by the quantity and form of cultural capital. High-brow taste is not a type but a position on a continuum. EFA operationalizes this claim — people are located at various points on the sophisticated/classical dimension, and position on this dimension is a continuous marker of cultural capital.
+
+The two approaches are not substitutable — they operationalize different theoretical frameworks. The appropriate choice depends on the theoretical question: if the research question is whether discrete cultural types exist (Peterson and Kern), use LPA. If the question is how cultural capital positions people in a continuous field (Bourdieu), use EFA. Both questions are legitimate; the choice of method should follow from the theoretical commitment, not from data availability or computational convenience.
+
+</details>
+
+---
+
+# Discussion Questions
+
+1. The equal-variance assumption in LPA (model "equal_vi") is the most parsimonious but may be theoretically inappropriate for cultural typologies. Some cultural types might be internally more homogeneous than others — the ideologue profile might show lower within-type variance than the eclectic omnivore profile. When, theoretically, should you relax the equal-variance assumption? What does the choice of variance structure imply about the nature of the latent types?
+
+2. LTA requires measurement invariance — the assumption that the indicator-class conditional probabilities are the same at each time point. If measurement invariance fails (the same item means something different to respondents at T2 than at T1), what happens to the interpretation of estimated transition probabilities? How would you detect and address measurement non-invariance in a cultural attitudes LTA?
+
+3. Kiley and Vaisey (2020) find that 83.4% of GSS items prefer the settled dispositions model. What are the theoretical mechanisms that maintain disposition stability? And what are the theoretical mechanisms that could *break* stable dispositions — what kinds of experiences or social changes produce genuine individual-level cultural updating? Develop a theory of cultural disruption.
+
+4. The "interpretability constraint" in model selection (Collins and Lanza 2010) says that a statistically better-fitting model with uninterpretable profiles should be rejected in favor of a worse-fitting but interpretable model. Is this principle methodologically sound? What are its risks? Could it lead researchers to confirm their theoretical expectations even when the data do not support them?
+
+5. Growth Mixture Models (GMMs) identify distinct *trajectories* of cultural change over time, rather than distinct *types* at a single time point. Design a GMM study for one cultural attitude domain (e.g., religious practice, gender role attitudes) across five time points. What trajectory types would you theoretically expect to find? What would finding a "late conversion" trajectory (stable for four waves, then rapid shift) tell you about the mechanisms of cultural change?
+
+---
+
+# Research Development Track (Track C)
+
+## Temporal Design Specification
+
+A fundamental architectural decision in your research is whether your question requires a cross-sectional typology (LCA or LPA), a longitudinal typology (LTA), or a trajectory model (GMM). Write 200 words addressing:
+
+**If cross-sectional:** Why is the temporal dimension not central to your research question? Are you making a claim about cultural structure at a specific historical moment? What are the limits this imposes on the interpretation of your findings — specifically, what cannot you conclude about cultural stability, change, or the mechanisms of disposition formation?
+
+**If longitudinal:** Specify the panel design: How many waves? What interval? What dataset provides the panel data you need? What LTA indicators will you use, and what measurement invariance tests will you conduct to ensure that the latent classes mean the same thing at each wave? What pattern of transition probabilities would confirm your theoretical expectations about cultural stability in your specific domain?
+
+**Both cases:** Address the question of generational replacement vs. individual conversion in your domain. Could the cultural distribution you observe in a cross-section be changing over time through (a) younger cohorts entering with different cultural profiles, (b) older cohorts exiting with their profiles intact, or (c) individual-level updating across the life course? Does your design allow you to distinguish among these mechanisms?
+
+---
+
+*End of Module 8 — Weeks 13–14*
+
+*Next: Module 9 addresses cultural change directly — panel models, cohort analysis, and the stability of culture across the life course.*

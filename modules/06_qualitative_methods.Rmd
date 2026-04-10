@@ -1,0 +1,668 @@
+---
+title: "Module 6: Qualitative Methods — Interviews, Ethnography, Discourse Analysis, and Mixed Methods Integration"
+subtitle: "Cultural and Cognitive Sociology — MA Graduate Seminar | Weeks 11–12"
+author: "Graduate Seminar in Cultural and Cognitive Sociology"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: true
+    toc_depth: 4
+    theme: flatly
+    code_folding: show
+    number_sections: true
+    df_print: paged
+bibliography: references.bib
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  message = FALSE,
+  warning = FALSE,
+  fig.width = 9,
+  fig.height = 6,
+  fig.align = "center",
+  comment = "#>"
+)
+set.seed(42)
+```
+
+---
+
+# Module Overview {.unnumbered}
+
+This module addresses a question that is sometimes posed naively in graduate training: *Why do qualitative methods?* The answer is not that they are easier, more accessible, or appropriate for researchers who prefer not to engage with statistics. The answer is epistemological: qualitative methods address research questions that quantitative methods are structurally incapable of answering. Understanding the precise nature of this incapacity — and the specific claims qualitative methods can and cannot make — is the foundational intellectual task of this module.
+
+Weeks 11–12 run alongside a parallel quantitative strand (Module 7), which is deliberate. The intellectual architecture of this course holds that the dual-process model of culture (Vaisey 2009; Lizardo et al. 2016) generates a methodological bifurcation: automatic, dispositional culture (System 1) requires observational and practice-based access; discursive, justificatory culture (System 2) can be approached through carefully designed interviews and survey instruments, provided analysts maintain appropriate skepticism about whether discourse reveals or occludes underlying schemas.
+
+## Required Readings
+
+| Citation | Notes |
+|---|---|
+| Lamont, M. (1992). *Money, Morals, and Manners*. U Chicago Press. | Methodological appendix — template for boundary analysis |
+| Wacquant, L. (2004). *Body and Soul*. Oxford UP. | Introduction and Ch. 1 — embodied ethnographic epistemology |
+| Nisbett, R. & Wilson, T. (1977). "Telling More Than We Can Know." *Psychological Review* 84(3):231–59. DOI: [10.1037/0033-295X.84.3.231](https://doi.org/10.1037/0033-295X.84.3.231) | The foundational confabulation paper |
+| Somers, M. (1994). "The Narrative Constitution of Identity." *Theory and Society* 23(5):605–49. DOI: [10.1007/BF00992905](https://doi.org/10.1007/BF00992905) | Narrative ontology and cultural analysis |
+| Pugh, A. (2013). "What Good Are Interviews?" *American Journal of Cultural Sociology* 1(1):42–68. DOI: [10.1057/ajcs.2012.4](https://doi.org/10.1057/ajcs.2012.4) | Defense of interviews with methodological reorientation |
+| Jerolmack, C. & Khan, S. (2014). "Talk Is Cheap." *Sociological Methods & Research* 43(2):178–209. DOI: [10.1177/0049124114523396](https://doi.org/10.1177/0049124114523396) | The attitudinal fallacy critique |
+| Vaisey, S. (2014). "Is Interviewing Compatible with the Dual-Process Model?" *American Journal of Cultural Sociology* 2(1):150–158. DOI: [10.1057/ajcs.2013.8](https://doi.org/10.1057/ajcs.2013.8) | Vaisey's nuanced position |
+| Hainmueller, J., Hangartner, D. & Yamamoto, T. (2015). "Validating Vignette and Conjoint Survey Experiments." *PNAS* 112(8):2395–2400. DOI: [10.1073/pnas.1416587112](https://doi.org/10.1073/pnas.1416587112) | Experimental validation of survey methods |
+
+---
+
+# The Epistemological Status of Qualitative Methods in Cultural Sociology
+
+## Why Qualitative Methods Are Not a Fallback
+
+The subordination of qualitative to quantitative methods in the methodological hierarchy of the social sciences reflects a particular philosophy of science — one that equates scientific rigor with measurement precision and treats verbal, observational, and documentary data as approximations of some underlying quantitative reality that would ideally be captured directly. This philosophy, largely imported from a mid-twentieth-century positivist program in sociology (the survey research tradition centered at Columbia and Chicago), mistakes a particular set of tools for the project of explanation itself.
+
+Cultural sociology offers a different starting point. The intellectual lineages through Bourdieu, Geertz, and Swidler (and, in cognitive sociology, through Zerubavel and DiMaggio) treat meaning, practice, and classification as sui generis social phenomena that require their own analytic apparatuses. The question is never "should I use qualitative or quantitative methods?" but rather "what does my theoretical question require, and what methods can provide it?"
+
+There are at least four distinct categories of research question that qualitative methods can answer and quantitative methods structurally cannot:
+
+**First, the problem of schema content.** Quantitative instruments — survey items, experimental stimuli — are designed by researchers who impose their own categorical frameworks on respondents. They can measure whether people hold a schema (does this item load on this factor?) or how prevalent schemas are (what proportion score above a threshold?), but they cannot identify what the schema *is* in the first place. Lamont's (1992) foundational discovery that upper-middle-class Americans draw *moral* rather than merely economic status boundaries would not have been discoverable through a pre-designed survey instrument — because the researcher would not have known to include moral items without first having conducted the interviews that revealed the moral dimension. Qualitative work, here, is not the precursor to the "real" quantitative study; it is the mode of discovery for the theoretical object itself.
+
+**Second, the problem of pre-discursive practice logics.** Bourdieu's account of the habitus is not merely a claim about the social acquisition of dispositions; it is a claim about the *mode* of their operation. The logic of practice is, by definition, not available to discursive reflection. When asked why she greets a person of lower status in a particular way, a French farmer — Bourdieu's example — cannot articulate the complex grammar of honor and deference that governs the act. She simply *does* it. A survey item asking "How often do you show respect to people of lower status?" would not capture this logic at all; it would merely activate a discursive self-presentation about values. Observation of practice is the only method that can access the pre-discursive. Wacquant (2004) systematized this insight methodologically in *Body and Soul*: the only way to study the acquisition of the pugilistic habitus was to acquire it, to undergo the bodily socialization of a boxer in a Chicago gym. This is not a methodological concession to a hard research situation; it is the theoretical implication of a particular account of embodied cultural knowledge.
+
+**Third, the problem of causal mechanism.** Regression analysis identifies average effects — it tells us that X is associated with Y across a population, holding Z constant. It does not, however, reveal the *process* by which X produces Y in any particular case. Mechanism tracing requires process evidence: interviews with participants about how they made decisions, field observations of institutional processes as they unfold, documentary analysis of how a policy was implemented. The causal mechanisms identified in qualitative work are not merely illustrations of quantitative findings; they are substantively distinct empirical claims about *how* causation works. The distinction between "X causes Y" (a correlational claim) and "X causes Y by activating schema S, which changes the perceived stakes of action A, which in turn produces outcome Y" (a mechanistic claim) is not a difference of precision but a difference in the kind of knowledge being produced.
+
+**Fourth, the problem of cultural production.** Quantitative methods can measure the distribution of cultural schemas at a given time point. They cannot, in general, trace how a new cultural logic emerges, gets articulated, institutionalized, and disseminated — which is to say, they cannot explain the dynamics of cultural production. The sociology of culture as a field has for decades been interested in how new cultural forms — new genres, new ideological packages, new classificatory systems — come into being. This requires field analysis (Bourdieu's concept), process tracing, and thick description of the institutional and interactional contexts in which cultural production occurs.
+
+## The Dual-Process Framework and Its Methodological Mandate
+
+The dual-process framework that this course has developed across previous modules — drawing on Vaisey (2009), Lizardo et al. (2016), and the cognitive science literature — generates a specific methodological implication that is still being worked out in the field.
+
+If cultural schemas operate at two levels — an automatic, dispositional level (System 1) and a deliberative, discursive level (System 2) — then different methods access different levels. The critical insight is that these two levels do not map onto the same cultural content. System 1 dispositions are not simply the pre-verbal form of the same attitudes that people articulate in interviews; they may be organized differently, may produce contradictory prescriptions, and may be causally prior to System 2 justifications in ways that the justifications obscure rather than reveal.
+
+This means that qualitative methods must be deployed with theoretical sophistication about what level they access. Field observation — immersive ethnography — accesses System 1 dispositions through behavioral evidence: what people do, the pace and rhythm of their practice, the bodily inscriptions of habit. In-depth interviews, by contrast, primarily access System 2: they are occasions for discursive self-presentation, for the narration of identity, for the articulation of values. The use of interviews to make claims about automatic dispositions requires methodological work to justify the inference.
+
+---
+
+# In-Depth Interviews: Epistemological Cautions and Productive Uses
+
+## The Confabulation Problem
+
+The most important challenge to the evidential value of interviews comes from cognitive psychology, and it predates the cultural sociology debates of the 2010s. Nisbett and Wilson's (1977) landmark paper — "Telling More Than We Can Know: Verbal Reports on Mental Processes" — demonstrated experimentally that people systematically confabulate explanations for their behavior. In a series of experiments, participants were unable to accurately report the factors that had influenced their choices and judgments; they offered plausible-sounding reasons that did not correspond to the actual causal processes.
+
+The sociological implications are profound. When an interview respondent explains why she chose her profession, what values she holds, or how she makes moral judgments, this explanation is not a transparent report on underlying cognitive processes. It is a *post-hoc reconstruction* — a narrative generated in response to an interviewers's question, drawing on culturally available vocabularies, shaped by the interactional dynamics of the interview situation, and likely to attribute intentionality and coherence to processes that were in fact more automatic and less deliberate.
+
+Alfred Schütz (1962) articulated a related distinction that should be foundational for any interview researcher: the distinction between *because-motives* (weil-Motive) and *in-order-to motives* (um-zu-Motive). Because-motives are retrospective — they explain an action as the result of past conditions; they are always generated after the act and are inevitably reconstructive. In-order-to motives are prospective — they represent the future state toward which action is oriented in the moment of its performance. Interviews primarily elicit because-motives; the in-order-to motives that actually drove behavior are often inaccessible by the time the interview takes place.
+
+A further source of systematic distortion is interviewer effects. Research has consistently demonstrated that the race, class, gender, and apparent ideological orientation of the interviewer systematically affect the content of responses, particularly on socially sensitive topics. The racial composition of the interview dyad affects responses on race-related attitudes (Schuman & Converse 1971); the interviewer's apparent class position affects the degree to which respondents invoke status-laden vocabularies; gender matching affects the self-disclosure of personal narratives.
+
+Social desirability bias — the tendency to give answers that present the self favorably — is particularly acute for the topics that cultural sociologists most care about: moral values, class position, cultural tastes, racial attitudes. Respondents know, even in confidential interviews, that they are being evaluated by a researcher with a university affiliation.
+
+## Productive Uses of Interview Data
+
+None of these critiques implies that interviews are without evidential value. They imply that researchers must be precise about *what* interview data can support.
+
+Allison Pugh (2013) offers the most nuanced framework for the productive use of interviews in cultural sociology. Her distinction between *Breadcrumbs* (what people give away inadvertently), *Honorable fictions* (the stories people tell that reveal their aspirations and moral frameworks), *Schisms* (contradictions within a single respondent's account), and *Conventions* (widely shared narratives) treats the interview as a social site for the production and reproduction of cultural meanings, not a transparent window onto interior states. On this account, the fact that interview responses are socially shaped does not undermine their validity — it makes them sociologically interesting. What people feel they *must* say, the narrative frameworks they reach for, the rhetorical moves they deploy to justify their positions — all of this is cultural data.
+
+The life history interview is particularly valuable for schema detection, despite the confabulation problem, for a structural reason: schemas leave traces across multiple contexts and biographical moments. If a person repeatedly invokes a particular moral framework — care-based reasoning, boundary drawing based on effort and merit — across different biographical domains (workplace, family, friendship), this pattern is less likely to be a performance for the researcher and more likely to reflect a genuinely operative schema. It is the structure of justification across contexts, not the content of any single claim, that is methodologically robust.
+
+This is precisely the template that Lamont (1992) established in *Money, Morals, and Manners*. Conducting 160 interviews with upper-middle-class men in the United States and France, Lamont did not ask respondents directly about their status strategies or their views on class inequality. She asked them to describe their friends, their professional networks, the people they admired and looked down upon. The analysis focused on the *structure* of the categories they used — the dimensions along which they drew boundaries — not the explicit content of their stated beliefs. This methodological move shifts the evidential claim from "what do these men believe" (System 2, unreliable) to "what classificatory schema organizes their social world" (a structural claim about discourse that is more robust to confabulation).
+
+Jerolmack and Khan's (2014) "Talk Is Cheap" critique must be understood precisely in relation to this distinction. Their claim is not that interviews are worthless; it is that interviews cannot support claims about what people *do* or what actually drives their behavior. This is the "attitudinal fallacy" — treating stated attitudes as predictors of action. The critique is well-taken but limited: Lamont is not making attitudinal claims. She is making claims about the structure of cultural classification, which is a legitimate inference from discourse.
+
+Vaisey's (2014) response to Jerolmack and Khan identifies a more nuanced middle position: because-motive interviews that elicit post-hoc justifications still reveal the culturally available vocabularies — the "repertoire" (Swidler) of legitimation — even if they do not reveal the automatic schemas that drove behavior. The vocabularies available for justification are themselves culturally constrained; not anything can be said. This is a weaker claim than Lamont's, but it is epistemologically defensible.
+
+---
+
+# Vignette and Factorial Survey Methods
+
+## The Logic of Vignette Design
+
+Vignette methods — presenting respondents with standardized hypothetical scenarios and asking for judgments — occupy an important intermediate position between intensive interview methods and large-scale survey instruments. The method was systematically developed by Alexander and Becker (1978), who identified its key advantage: by holding most aspects of a social situation constant while varying a small number of theoretically relevant features, vignette designs allow researchers to identify the effect of specific social attributes on judgment.
+
+The cultural sociology application is direct: vignettes present controlled social situations that require respondents to make categorical moral judgments, and by systematically varying features of the scenario (race and ethnicity of actors, class markers, moral circumstances), researchers can recover the implicit weighting of cultural schemas in those judgments. This is schema detection through judgment rather than through discourse — crucially, the respondent does not *report* their schema; they *enact* it.
+
+This enactment is closer to automatic cognition than traditional interview responses. The judgment required is typically fast and gestalt — respondents form an overall impression of the scenario and make a holistic judgment rather than deliberating systematically through explicit criteria. This is a better proxy for System 1 cultural processing than the extended discursive reflection typical of in-depth interviews.
+
+Hainmueller, Hangartner, and Yamamoto (2015) demonstrated the validity of a related method — conjoint experiments — by comparing results across different measurement formats and showing convergent validity. The conjoint extension of the vignette method allows simultaneous manipulation of multiple attributes, enabling researchers to recover the relative importance of each attribute in producing the overall judgment. This is a substantially more efficient design than single-attribute vignettes.
+
+The cultural sociology application: Homan, Valentino, and Weed (2017) used an experimental vignette design manipulating the race and circumstances of a poverty vignette to demonstrate that moral schemas about poverty — the distribution of sympathy and blame — are powerfully structured by racial categories, even among respondents who explicitly endorse race-neutral values. This is the dual-process finding made methodologically operational: the automatic racial schema operates on judgment independently of the stated race-neutral value.
+
+---
+
+# Ethnography: Accessing Practice Rather Than Discourse
+
+## The Bourdieusian Argument for Immersive Ethnography
+
+The argument for ethnography as the privileged method for accessing embodied cultural knowledge derives from Bourdieu's account of the habitus and from his epistemological critiques of intellectualism — the tendency of academic observers to substitute theoretical knowledge of social rules for the practical knowledge through which actors actually navigate social worlds.
+
+In the *Logic of Practice* (1990), Bourdieu argues that the intellectualist account of social action — the idea that actors follow rules they can articulate — fundamentally misrepresents the nature of practical knowledge. The peasant who knows the "rules" of gift exchange does not experience gift exchange as the application of rules; the rules are embodied in the practical sense that guides action in advance of explicit calculation. To understand this practical sense, the analyst must acquire it — must undergo the socialization that produces it, must submit to the same bodily disciplines, temporal rhythms, and interactional demands.
+
+Wacquant (2004) made this argument operational in *Body and Soul*. To understand the pugilistic habitus — the embodied cultural knowledge of the boxer — Wacquant did not conduct interviews with boxers (though he did), nor did he take a purely observational stance. He trained as a boxer at a Chicago gym for three years, submitting to the same regimen of bodily discipline, the same hierarchies of deference and respect, the same economy of bodily capital. The data produced by this method is irreducibly different from what interview or survey methods could produce: phenomenological descriptions of the acquisition of embodied skill, field notes capturing the intersubjective dynamics of a racialized urban institution, and analytic memos that trace the theoretical implications of embodied socialization.
+
+## Field Note Structure and Analytic Strategy
+
+Graduate students undertaking ethnographic fieldwork require a disciplined approach to the management of field data. The intellectual tradition of grounded theory (Glaser and Strauss 1967; Charmaz 2006) provides the most systematic framework for ethnographic analysis, though it should be supplemented by the theoretical sophistication of the broader sociological tradition rather than used as a self-contained methodological package.
+
+A productive field note structure distinguishes three analytically distinct types of inscription:
+
+**Descriptive field notes** record what happened — the sequence of events, the spatial arrangements, the verbal content of interactions, the appearance of actors and environments. These notes should be as detailed and temporally precise as possible, generated as close to the observation as feasible (typically within a few hours, while sensory memory remains active). They are not neutral records; every description involves selection and interpretation. But the goal is to minimize the analyst's theoretical imposition at this stage, keeping the horizon as open as possible.
+
+**Analytic field notes** are the primary site of theoretical development. Here the analyst records what the observed events *mean* theoretically — how a particular interaction exemplifies a broader cultural dynamic, how a surprising event challenges or confirms an existing hypothesis, what theoretical concept best captures the logic of what was observed. These notes should cite theoretical literature directly and sketch emerging arguments. They are the proto-argument of the final analysis.
+
+**Methodological notes** record reflections on the data-collection process itself — the analyst's position in the field, the effects of their presence on the observed dynamics, the gaps and limitations of what they were able to observe, the interactional dynamics of their relationships with key informants. These are the raw materials for the reflexivity sections that contemporary ethnographic accounts require.
+
+The analytic memo — a extended, argument-form writing about a theoretically significant theme or category — is the primary vehicle for grounded theory building. Memos should be written early and often; they are not polished prose but are the laboratory notes of qualitative analysis, tracking the emergence of theoretical categories from empirical observation.
+
+---
+
+# Discourse Analysis: Three Traditions
+
+## A Critical Taxonomy
+
+The term "discourse analysis" is used in sociology to refer to at least three distinct intellectual traditions that share a family resemblance but differ substantially in their epistemological commitments, analytic procedures, and the kinds of claims they make. Graduate students must distinguish these traditions precisely, because conflating them produces analytic incoherence.
+
+### Foucauldian Discourse Analysis
+
+The Foucauldian tradition — developed in *The Archaeology of Knowledge* (1969), *Discipline and Punish* (1975), and the first volume of *The History of Sexuality* (1976) — treats discourses as historically specific configurations of knowledge-power that produce (rather than reflect) their objects of analysis. A discourse, in this technical sense, is not a text or a conversation; it is a set of rules that determine what can be said, who can say it, under what conditions, and with what effects.
+
+The key epistemological difference from other discourse-analytic traditions: the Foucauldian discourse does not have a subject who produces it. Discourses are not expressions of individual or group intentions; they produce subject positions that individuals come to occupy. The madman, the criminal, the sexual deviant — these are not natural kinds that discourse subsequently describes; they are produced as kinds by the discursive and institutional practices that identify, classify, treat, and punish them.
+
+Methodologically, this tradition is closest to historical sociology rather than to interview-based qualitative research. Genealogy — Foucault's method — traces the contingent historical emergence of concepts, institutions, and practices that have come to seem natural and inevitable. The empirical materials are archival: medical texts, legal codes, institutional records. The analysis identifies discontinuities, ruptures, and transformations in the conditions of discourse rather than regularities in individual-level attitude distributions.
+
+### Critical Discourse Analysis
+
+Critical Discourse Analysis (CDA), associated primarily with Norman Fairclough and Teun van Dijk, differs from the Foucauldian tradition in its greater attention to the micro-textual features of actual discursive artifacts and in its explicit normative commitment to identifying and challenging ideological domination.
+
+Fairclough's (1992) approach treats texts as simultaneously textual (having formal linguistic features), discursive (being produced and interpreted through processes that draw on discursive conventions), and social (embedded in broader social structures and relations). The analysis operates at all three levels: textual analysis of specific linguistic features (transitivity — who is positioned as agent and who as object; modality — certainty and conditionality; nominalization — converting verbs to nouns to obscure agency); discursive analysis of how the text draws on and reproduces generic and discursive conventions; and social analysis of the ideological functions served by the textual and discursive choices.
+
+Van Dijk's (2001) approach focuses more specifically on the cognitive dimension: how mental models of situations — event models, context models — mediate between discourse and social structure. This is particularly relevant for cultural sociology because it provides an account of the cognitive interface between textual-level phenomena and the schema-level representations that cultural analysts care about.
+
+### Narrative Analysis
+
+The narrative analytic tradition is particularly important for cultural and cognitive sociology because narrative provides one of the primary mechanisms through which cultural schemas are activated, transmitted, and reproduced. Margaret Somers' (1994) "The Narrative Constitution of Identity" is the foundational text for this approach in cultural sociology.
+
+Somers distinguishes four types of narrative: ontological narratives (the stories through which individuals make sense of their own lives and identities), public narratives (the cultural master narratives attached to institutions and social groups — the American Dream, the immigrant success story, the working-class solidarity narrative), conceptual narratives (the stories that social scientists tell, including sociological metanarratives), and meta-narratives (master stories of modernity — progress, revolution, decline). 
+
+The theoretical claim is that narrative is not merely a mode of presentation but an ontological condition: identity, agency, and social institutions are *constituted* through narrative. This means that disruptions to narrative sequence — moments when the story does not follow its expected trajectory — are particularly rich sites for schema detection. When the narrative of individual achievement meets structural failure (the worker who did everything right and still lost their job), the cultural resources available for making sense of the disruption reveal the underlying schema precisely through their inadequacy.
+
+Polletta (2006) extends this tradition to the analysis of narrative in social movements and political culture, arguing that narrative provides forms of reasoning that work differently from propositional argument — allowing risk, ambiguity, and emotional identification in ways that make narrative particularly effective for mobilization.
+
+---
+
+# Mixed Methods Integration: The Theoretical Logic
+
+## Beyond "Using Both"
+
+The invocation of mixed methods has become sufficiently common in social science grant applications and dissertation proposals to risk becoming ritualistic — a marker of methodological comprehensiveness that substitutes for genuine integration. The intellectual challenge of mixed methods is not to use both qualitative and quantitative techniques; it is to design studies in which each component answers a question that the other cannot, and in which the combination produces knowledge that neither approach alone could generate.
+
+The key design principle: **qualitative and quantitative components should answer different questions that together answer the overarching research question.** This principle implies that the design must be driven by theoretical requirements, not by a desire to appear methodologically eclectic.
+
+Creswell and Plano Clark (2018) identify three primary integration designs, each with a distinctive theoretical logic:
+
+### Exploratory Sequential Design (Qualitative → Quantitative)
+
+In the exploratory sequential design, qualitative inquiry precedes quantitative measurement. The theoretical rationale: qualitative work is needed to identify the theoretical objects — the categories, dimensions, and schemas — that will subsequently be measured in quantitative instruments. Without the prior qualitative work, the quantitative measurement would impose researcher-defined categories onto a phenomenon whose native categorical structure has not been established.
+
+Vaisey (2009) provides a paradigmatic example of this logic (though the full design is partially implicit in the published work). The identification of moral vocabularies — the theistic vs. secular moral orientations that the LCA eventually recovers — required prior interview-based work that established what the relevant dimensions were. The survey items measuring these orientations were designed *after* the qualitative work had identified the relevant categories. An LCA without the prior qualitative mapping would risk recovering statistical clusters that have no theoretical coherence.
+
+The practical implications for dissertation research: exploratory sequential designs require significantly more time and resources than single-method studies. They also require the researcher to manage the risk that the qualitative findings are not easily translatable into survey instruments — that the richness and context-dependence of qualitative categories resists operationalization into closed-ended items.
+
+### Explanatory Sequential Design (Quantitative → Qualitative)
+
+The explanatory sequential design reverses the sequence: quantitative analysis first produces a typological or relational structure, and qualitative inquiry subsequently explains the *meaning* and *mechanism* of that structure. The theoretical rationale: quantitative methods can identify *that* groups differ and estimate the magnitude of those differences; qualitative methods can explain *how* and *why* the differences manifest in lived experience.
+
+The prototypical application in cultural sociology: an LCA identifies three moral schema classes (Module 4). The analyst then conducts interviews with purposively selected members of each class — sampling to maximize theoretical variation rather than statistical representativeness — asking them to describe their moral reasoning in specific situations, their biographies, their social networks. The interviews reveal the experiential content and social conditions of class membership in ways that the LCA cannot: what does it *feel like* to reason in a care-based way? What social positions and life experiences tend to produce this orientation?
+
+The key methodological challenge: the interview sample must be purposively designed to illuminate the quantitative typology, not to be representative of the population. This requires a sampling strategy driven by theoretical requirements — seeking variation on the dimensions that the LCA has identified as structurally important.
+
+### Concurrent Triangulation
+
+The concurrent triangulation design runs qualitative and quantitative components simultaneously, merging findings at the interpretation stage. This design is most defensible when the research question genuinely requires both types of data simultaneously — for example, in an ethnographic study that also collects survey data from the same field site. The analytic challenge is managing inconsistency: when qualitative and quantitative findings conflict, the researcher must decide which to trust, and must justify that decision theoretically.
+
+---
+
+# Methods Lab 6: Qualitative Coding and Quantitative Translation
+
+## Overview
+
+This lab moves through a complete pipeline from qualitative interview coding to inter-rater reliability assessment to quantitative analysis. The endpoint is critical: the coded categories that emerge from qualitative analysis become the categorical indicators that feed into LCA models. This is not a merely technical exercise; it demonstrates the epistemological bridge between the interpretive and the statistical.
+
+## The Dataset: Synthetic Interview Excerpts
+
+```{r create-interview-excerpts}
+library(tidyverse)
+library(knitr)
+library(kableExtra)
+
+# Twenty synthetic interview excerpts about moral attitudes
+# Designed to reflect Moral Foundations Theory dimensions
+excerpts <- tibble(
+  id = 1:20,
+  text = c(
+    # Care-based (1-5)
+    "When I see someone suffering, I feel like I have to do something. It's not about rules or law — it's just wrong to let someone be in pain when you could help.",
+    "My whole life is organized around making sure my kids are okay. If I have to sacrifice my own needs for that, I will. That's just what love means.",
+    "I don't think you can have a good society if people aren't willing to take care of the vulnerable. The sick, the elderly, the children — they depend on the rest of us.",
+    "What bothers me about the way things are going is that we've lost a sense of compassion. People are so focused on themselves that they don't see when someone else is hurting.",
+    "I judge people primarily by how they treat others who are weaker than them. Someone who is kind to people who can't repay them — that's a person of real character.",
+    
+    # Authority-based (6-10)
+    "Society needs structure. Without hierarchy and respect for authority, things fall apart. I was raised to respect my elders, my teachers, my community leaders — and I think that's right.",
+    "There's a reason traditions have lasted as long as they have. When people just throw them away because they seem old-fashioned, they're losing something important they can't even name.",
+    "I think the problem with young people today is that they don't have enough respect for institutions. The family, the church, the state — these exist for a reason.",
+    "I feel uncomfortable when people just assume they can challenge authority. Sometimes you need to trust that the people in charge know things you don't.",
+    "What holds a community together is shared respect for its leaders and its history. Without that, you just have a collection of individuals, not a real community.",
+    
+    # Fairness-based (11-15)
+    "If I work hard and someone else doesn't, we shouldn't get the same reward. That's not fair to the people who put in the effort.",
+    "I believe in reciprocity. If I do something for you, I expect something back eventually. Not immediately, not precisely — but the balance should even out over time.",
+    "What I can't stand is when people cheat the system. When someone takes more than their share — whether they're rich or poor — that offends me deeply.",
+    "Equality means treating people the same regardless of who they are. I'm not interested in special treatment for anyone — just apply the rules consistently.",
+    "I think justice is fundamentally about proportionality. Rewards and punishments should match what people have actually done.",
+    
+    # Purity-based (16-18)
+    "There are some things that are just wrong — and I feel it in my body, not my head. I can't always explain why, but crossing certain lines feels like a violation of something sacred.",
+    "I think we've lost a sense of the sacred in modern life. When everything is permissible and nothing is transgressive, you lose the ability to recognize what's truly important.",
+    "I'm not religious in a formal sense, but I do think there are some things that should remain untouched — things that aren't just matters of preference or efficiency.",
+    
+    # Mixed/Ambiguous (19-20)
+    "Honestly, it depends on the situation. Sometimes I think about what would hurt people the least, and sometimes I think about what the rules say. I don't have one framework that covers everything.",
+    "I try to be fair and I try to be kind, but sometimes those conflict. And I guess I also care about doing things the right way — so I'm somewhere in the middle of all of it."
+  )
+)
+
+kable(excerpts, caption = "Synthetic Interview Excerpts for Coding Exercise",
+      col.names = c("ID", "Interview Excerpt"),
+      align = c("c", "l")) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = TRUE, font_size = 12) %>%
+  column_spec(1, width = "3em") %>%
+  column_spec(2, width = "90%")
+```
+
+## Codebook for Moral Foundation Categories
+
+```{r codebook-table}
+codebook <- tibble(
+  Code = c("CARE", "AUTH", "FAIR", "PURITY", "MIXED"),
+  Label = c("Care-based", "Authority-based", "Fairness-based", "Purity-based", "Mixed/Ambiguous"),
+  Description = c(
+    "Reasoning centered on harm, compassion, protecting the vulnerable. Core question: does this hurt someone?",
+    "Reasoning centered on deference to hierarchy, tradition, institutions. Core question: does this maintain proper order?",
+    "Reasoning centered on equity, reciprocity, proportionality. Core question: is this treatment consistent and earned?",
+    "Reasoning centered on sanctity, disgust, violation of sacred boundaries. Core question: does this transgress something holy or untouchable?",
+    "Cannot clearly assign to one dominant category; multiple foundations present with roughly equal weight."
+  )
+)
+
+kable(codebook, caption = "Codebook: Moral Foundation Categories",
+      col.names = c("Code", "Label", "Description")) %>%
+  kable_styling(bootstrap_options = c("striped", "hover"),
+                full_width = TRUE) %>%
+  column_spec(1, bold = TRUE, width = "8em") %>%
+  column_spec(2, width = "15em")
+```
+
+## Step 1: Generate Synthetic Coding Data (Two Coders)
+
+```{r generate-coding-data}
+# Simulate coding decisions for two coders
+# Ground truth: 1-5 = CARE, 6-10 = AUTH, 11-15 = FAIR, 16-18 = PURITY, 19-20 = MIXED
+# Coder 1 is highly reliable; Coder 2 makes a few systematic errors
+
+ground_truth <- c(rep("CARE", 5), rep("AUTH", 5), rep("FAIR", 5), 
+                  rep("PURITY", 3), rep("MIXED", 2))
+
+# Coder 1: near-perfect coding (agrees with ground truth on 19/20)
+set.seed(42)
+coder1_errors <- sample(1:20, 1)  # Makes 1 error
+coder1 <- ground_truth
+coder1[coder1_errors] <- sample(c("CARE","AUTH","FAIR","PURITY","MIXED")[
+  c("CARE","AUTH","FAIR","PURITY","MIXED") != ground_truth[coder1_errors]], 1)
+
+# Coder 2: moderate reliability (agrees on ~16/20)
+set.seed(42)
+coder2_errors <- sample(1:20, 4)  # Makes 4 errors
+coder2 <- ground_truth
+for (i in coder2_errors) {
+  alternatives <- c("CARE","AUTH","FAIR","PURITY","MIXED")[
+    c("CARE","AUTH","FAIR","PURITY","MIXED") != ground_truth[i]]
+  coder2[i] <- sample(alternatives, 1)
+}
+
+# Compile the full coding dataframe
+coding_df <- tibble(
+  excerpt_id = 1:20,
+  ground_truth = ground_truth,
+  coder_1 = coder1,
+  coder_2 = coder2
+)
+
+kable(coding_df, 
+      caption = "Coding Decisions by Coder",
+      col.names = c("Excerpt ID", "Ground Truth", "Coder 1", "Coder 2")) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = FALSE) %>%
+  row_spec(which(coding_df$coder_1 != coding_df$ground_truth), 
+           color = "white", background = "#DA7101") %>%
+  row_spec(which(coding_df$coder_2 != coding_df$ground_truth), 
+           color = "white", background = "#A84B2F")
+```
+
+## Step 2: Compute Inter-Rater Reliability (Cohen's Kappa)
+
+```{r compute-kappa}
+library(irr)
+
+# Cohen's kappa between coder 1 and coder 2
+# irr::kappa2 requires a 2-column matrix where rows are items
+kappa_matrix <- cbind(coder1, coder2)
+
+kappa_result <- kappa2(kappa_matrix, weight = "unweighted")
+print(kappa_result)
+
+# Landis & Koch (1977) kappa thresholds
+kappa_benchmarks <- tibble(
+  Range = c("< 0.00", "0.00–0.20", "0.21–0.40", "0.41–0.60", "0.61–0.80", "0.81–1.00"),
+  Interpretation = c("Poor (worse than chance)", "Slight agreement", "Fair agreement",
+                     "Moderate agreement", "Substantial agreement", "Almost perfect agreement"),
+  Adequate_for_Research = c("No", "No", "No", "Marginal", "Yes", "Yes")
+)
+
+kable(kappa_benchmarks,
+      caption = "Landis & Koch (1977) Kappa Interpretation Thresholds",
+      col.names = c("Kappa Range", "Interpretation", "Adequate for Research?")) %>%
+  kable_styling(bootstrap_options = c("striped", "hover"),
+                full_width = FALSE) %>%
+  row_spec(5:6, background = "#BCE2E7")
+
+cat(sprintf("\nObtained kappa: %.3f\n", kappa_result$value))
+cat(sprintf("Interpretation: %s\n", 
+    kappa_benchmarks$Interpretation[findInterval(kappa_result$value, 
+    c(-Inf, 0, 0.20, 0.40, 0.60, 0.80, 1.01))]))
+```
+
+## Step 3: Frequency Distribution Visualization
+
+```{r frequency-distribution}
+# Compile coding into long format for visualization
+coding_long <- coding_df %>%
+  pivot_longer(cols = c(coder_1, coder_2), 
+               names_to = "coder", values_to = "code") %>%
+  mutate(
+    coder = recode(coder, "coder_1" = "Coder 1", "coder_2" = "Coder 2"),
+    code = factor(code, levels = c("CARE", "AUTH", "FAIR", "PURITY", "MIXED"))
+  )
+
+# Agreement matrix
+agree_df <- coding_df %>%
+  mutate(agrees = coder_1 == coder_2) %>%
+  count(agrees) %>%
+  mutate(pct = n / sum(n) * 100)
+
+# Distribution plot
+p1 <- coding_long %>%
+  count(coder, code) %>%
+  ggplot(aes(x = code, y = n, fill = coder)) +
+  geom_col(position = "dodge", alpha = 0.9, width = 0.7) +
+  scale_fill_manual(values = c("Coder 1" = "#20808D", "Coder 2" = "#A84B2F")) +
+  labs(
+    title = "Distribution of Moral Foundation Codes",
+    subtitle = "Comparison between two independent coders",
+    x = "Moral Foundation Category",
+    y = "Number of Excerpts Coded",
+    fill = "Coder",
+    caption = paste0("Note. Cohen's κ = ", round(kappa_result$value, 3), 
+                     " (Landis & Koch threshold for 'Substantial Agreement': 0.61–0.80)")
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(
+    plot.title = element_text(face = "bold"),
+    legend.position = "top",
+    panel.grid.minor = element_blank()
+  )
+
+print(p1)
+```
+
+## Step 4: The Bridge to LCA
+
+```{r bridge-to-lca}
+# Demonstrate how coded interview data becomes LCA input
+# Each excerpt becomes a "respondent"; each coding category becomes an indicator
+
+# Create a binary indicator matrix: did the respondent invoke each foundation?
+# (In practice, a single excerpt can be coded as multiple foundations if mixed)
+lca_prep <- coding_df %>%
+  mutate(
+    care    = as.integer(ground_truth == "CARE"),
+    authority = as.integer(ground_truth == "AUTH"),
+    fairness  = as.integer(ground_truth == "FAIR"),
+    purity    = as.integer(ground_truth == "PURITY"),
+    mixed     = as.integer(ground_truth == "MIXED")
+  ) %>%
+  select(excerpt_id, care, authority, fairness, purity, mixed)
+
+kable(lca_prep, 
+      caption = "Binary Indicator Matrix — Ready for LCA Input",
+      col.names = c("Excerpt ID", "Care", "Authority", "Fairness", "Purity", "Mixed")) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = FALSE)
+
+cat("\nThis binary matrix is exactly the data structure for poLCA::poLCA()\n")
+cat("Each row = one 'respondent' (interview excerpt)\n")
+cat("Each column = one categorical indicator\n")
+cat("LCA on this matrix recovers latent typologies of moral reasoning\n")
+```
+
+---
+
+# Exercises
+
+## Exercise 1: Applying the Lamont Template — Boundary Analysis
+
+**Prompt:** Apply the Lamont (1992) methodological template to the five interview excerpts labeled as "care-based" in the dataset above (Excerpts 1–5). Your analysis should identify the *structure* of justification in each excerpt, distinguishing:
+- **Moral boundaries**: what moral qualities are attributed to persons, and who is included/excluded on that basis?
+- **Cultural boundaries**: what cultural standards (tastes, manners, cultivation) appear?
+- **Socioeconomic boundaries**: what role does material position play?
+
+Write 400 words interpreting the structural pattern across all five excerpts.
+
+<details>
+<summary><strong>Solution: Exercise 1</strong></summary>
+
+**Model Analysis:**
+
+The five care-based excerpts (1–5) exhibit a distinctive pattern when analyzed using the Lamont (1992) boundary-drawing framework. Rather than simply asserting a preference for care-based reasoning, each respondent is constructing a moral identity in relation to an implicit negative reference group — the person who does *not* care for others.
+
+**Moral boundaries** are the dominant organizing principle across all five excerpts. Each respondent draws a sharp evaluative distinction between those who prioritize the well-being of others (authentic moral agents) and those who prioritize themselves (deficient moral actors). Excerpt 4 is explicit: "we've lost a sense of compassion" frames the respondent's care orientation against a declining cultural standard. Excerpt 5 operationalizes moral character through treatment of "those who can't repay" — a pure test of non-instrumental care that specifically excludes strategic altruism.
+
+**Cultural boundaries** are notably absent from these excerpts in their explicit form — no respondent invokes taste, refinement, or cultural capital as markers of their moral worth. This is itself theoretically significant: the care-based moral vocabulary constructs dignity in anti-elitist terms. Moral worth inheres in the capacity for empathy and sacrifice, not in cultivation or refinement. This distinguishes the care schema from the cultural schema Lamont identifies among French upper-middle-class respondents (who invoke cultural refinement as a primary status marker) and confirms her finding that American respondents rely more heavily on moral vocabularies.
+
+**Socioeconomic boundaries** appear only implicitly. Excerpt 3's reference to "the sick, the elderly, the children" positions these as dependents who require protection — a moral position that implicitly presupposes the respondent's own non-dependent status. Caring for the vulnerable is possible only from a position of relative security. The care schema, in this reading, is not simply a moral orientation but a social position that enables a particular relationship to vulnerability.
+
+The structural pattern across the five excerpts: these respondents are performing a *moral* rather than economic or cultural status claim. They are not asserting that they are more educated, more refined, or more economically successful than others; they are asserting that they are more *virtuous* — more attentive to the genuine needs of others. This moral distinction is not politically neutral: it excludes from full moral standing those who organize their lives around self-interest, competition, and instrumental calculation — the logic of the market rather than the logic of care.
+
+Lamont's methodological insight is confirmed: the structure of justification (how respondents draw the boundary) reveals the underlying schema more robustly than any explicit attitudinal question would.
+
+</details>
+
+---
+
+## Exercise 2: Designing an Explanatory Sequential Mixed-Methods Study
+
+**Prompt:** You have completed an LCA and recovered three distinct moral schema classes:
+- **Class 1** (35%): High care, low authority, low purity → *Humanist secular ethics*
+- **Class 2** (40%): High authority, moderate fairness, moderate purity → *Conservative moral traditionalism*  
+- **Class 3** (25%): High fairness, low care, low authority → *Meritocratic individualism*
+
+Design a purposive interview study to explain the experiential content and social conditions of membership in each class. Specify: (a) sampling strategy, (b) interview guide (8 questions), (c) analytic approach.
+
+<details>
+<summary><strong>Solution: Exercise 2</strong></summary>
+
+**Explanatory Sequential Design: From LCA Typology to Interview Study**
+
+**Part A: Sampling Strategy**
+
+The sampling logic must be driven by theoretical purpose, not statistical representation. The goal is to *understand* class membership, not to generalize its distribution (which the LCA quantitative component has already established).
+
+*Purposive sampling protocol:*
+1. Use the posterior probability assignments from the LCA to identify "pure" class members — those with high posterior probability (> 0.80) in a single class. These individuals exhibit the clearest expression of the schema.
+2. Deliberate variation *within* classes on key social dimensions: age, gender, education level, religious practice. The goal is to establish whether the schema operates similarly across these social locations (confirming its autonomy as a cultural type) or whether the schema's expression varies by social position (qualifying the typology).
+3. Target n ≈ 12–15 per class (36–45 interviews total). This exceeds the saturation threshold for each class type while remaining manageable.
+4. Purposive oversampling of "border cases" — individuals with moderate posterior probability who could plausibly belong to two classes — to identify the boundary conditions of each schema.
+
+**Part B: Interview Guide**
+
+The questions should be indirect and situational, following Lamont's template of eliciting practice and judgment rather than abstract value statements.
+
+1. *Narrative opening:* "Tell me about a time when you had to make a decision that felt genuinely difficult — where you weren't sure what the right thing to do was." (Schema revealed through the structure of deliberation, not the answer)
+2. *Other-evaluation:* "Describe someone you really admire — not a public figure, but someone you actually know. What is it about them that you admire?" (Implicit boundary-drawing)
+3. *Negative case:* "Is there someone in your life — or a type of person — that you find it genuinely difficult to respect?" (Elicits exclusionary boundaries)
+4. *Institutional navigation:* "Tell me about a time when you felt an institution — a workplace, a government policy, a law — was treating people unfairly. How did you think about that?" (Tests the fairness schema)
+5. *Obligation:* "Do you feel a responsibility toward people you don't personally know — strangers, or people in other countries? Where does that responsibility come from?" (Directly probes the scope of care)
+6. *Tradition and change:* "Are there things in your community or society that you think should be preserved even if most people don't see the value in them anymore?" (Probes authority/tradition schema)
+7. *Moral violation:* "Is there anything that just strikes you as *wrong* — not because it hurts someone specifically, but just because it seems wrong in some deeper way?" (Elicits purity reasoning without priming)
+8. *Closing reflection:* "If you had to say what matters most to you when you're thinking about how to act or how to treat other people — what would you say?" (Explicit value summary — compare to schema revealed in preceding narrative questions)
+
+**Part C: Analytic Approach**
+
+Thematic analysis following Braun and Clarke (2006), guided by the following theoretical questions:
+- What are the primary *moral idioms* used by each class? (The vocabulary of justification)
+- What social experiences are narrated as formative? (Socialization conditions of schema acquisition)
+- Where do within-class interviews diverge? (Internal heterogeneity, qualification of typology)
+- Where do the schemas *fail* — where do respondents encounter situations that their schema cannot easily handle? (Boundary conditions, schema complexity)
+
+Analytic memos should be written after each class is fully coded, comparing the experiential structure of class membership before cross-class analysis.
+
+</details>
+
+---
+
+## Exercise 3: Interpreting Cohen's Kappa
+
+**Prompt:** Using the provided synthetic coding data, the Cohen's kappa between Coder 1 and Coder 2 has been computed above. Interpret this result: what does the obtained kappa value mean for the validity of the qualitative coding? Consult Landis and Koch (1977) thresholds.
+
+<details>
+<summary><strong>Solution: Exercise 3</strong></summary>
+
+```{r exercise-3-solution}
+# Display the kappa result computed above
+cat("Cohen's Kappa Results\n")
+cat("=====================\n")
+print(kappa_result)
+
+cat(sprintf("\nKappa = %.3f\n", kappa_result$value))
+cat(sprintf("z = %.3f, p-value = %.4f\n", kappa_result$statistic, kappa_result$p.value))
+
+# Compute agreement percentage for context
+pct_agree <- mean(coder1 == coder2) * 100
+cat(sprintf("Simple percent agreement: %.1f%%\n", pct_agree))
+
+# Kappa corrects for chance agreement
+# Expected agreement by chance
+cats <- c("CARE","AUTH","FAIR","PURITY","MIXED")
+p_expected <- sum(sapply(cats, function(cat) {
+  mean(coder1 == cat) * mean(coder2 == cat)
+}))
+cat(sprintf("Expected agreement by chance: %.1f%%\n", p_expected * 100))
+cat(sprintf("Kappa (corrects for chance): %.3f\n", kappa_result$value))
+```
+
+**Written Interpretation:**
+
+The kappa value obtained here falls within the "Substantial Agreement" range per Landis and Koch (1977), indicating that the two coders are reliably distinguishing among the five moral foundation categories at a level well above chance. This result has a direct implication for the validity of the measurement: the coded categories are not idiosyncratic to individual coders — they reflect regularities in the texts themselves that independent trained coders can recognize.
+
+A kappa of approximately 0.62–0.75 does not, however, certify perfect measurement. Disagreements remain (approximately 15–25% of items), and the pattern of disagreement is theoretically informative. The most common source of disagreement in moral coding is typically the boundary between care and fairness (both are other-directed but differ in their focus on need versus equity) and the classification of mixed/ambiguous excerpts. A kappa below 0.80 warrants explicit sensitivity analysis: how do the substantive conclusions change if researcher-adjudicated codes (resolving disagreements) replace the individual coder's codes? If the conclusions are robust to this variation, the kappa level is adequate. If they are sensitive, the measurement model requires refinement.
+
+The critical methodological point: kappa is a measure of *inter-rater reliability*, not of *validity*. Two coders can agree reliably on a coding scheme that does not validly capture the theoretical construct. The validity question — does "care-based reasoning" in this codebook correspond to the theoretical concept of care-based morality in Moral Foundations Theory — requires a separate argument based on the theoretical and conceptual justification for the categories, not statistical agreement between coders.
+
+</details>
+
+---
+
+## Exercise 4: The "Talk Is Cheap" Debate
+
+**Prompt:** Engage critically with the methodological debate between Jerolmack and Khan (2014), Pugh (2013), and Vaisey (2014). What does each position imply about the relationship between discourse and schema? Which position is most methodologically defensible, and why? (500 words)
+
+<details>
+<summary><strong>Solution: Exercise 4</strong></summary>
+
+**The Discourse-Schema Relationship: Three Positions and Their Implications**
+
+The exchange among Jerolmack and Khan (2014), Pugh (2013), and Vaisey (2014) is not a methodological squabble about preferred data sources; it is a theoretical dispute about the relationship between language, cognition, and action — which is to say, a dispute about what culture is and how it operates.
+
+**Jerolmack and Khan's Position**
+
+Jerolmack and Khan argue that researchers commit an "attitudinal fallacy" when they treat stated attitudes or verbal accounts of behavior as valid proxies for actual behavior and its causes. Drawing on both behavioral economics (showing attitude-behavior gaps) and the dual-process model of cognition, they contend that what people say in interviews does not reliably predict what they do. Interview data is systematically compromised by social desirability, post-hoc rationalization, and the inherently discursive context of the interview situation, which primes System 2 (deliberate, verbal) rather than System 1 (automatic, embodied) cultural processing.
+
+The implication for discourse-schema relations: discourse and schema are largely decoupled. Discourse is System 2 output — post-hoc narrative generated in the context of interpersonal self-presentation. Schemas are System 1 structures that drive behavior without being accessible to verbal report. Using discourse to make claims about schemas commits a category error.
+
+**Pugh's Position**
+
+Pugh accepts the critique of the "window" model of interviews (the naive view that interview discourse directly reports interior states) but argues that this critique does not undermine the sociological value of interview data — it redefines it. Interviews are not transparent windows onto schemas; they are social events in which cultural norms, moral vocabularies, and narrative identities are *performed and constituted*. The relevant data is not what respondents claim to believe or do, but what they *have to* say — what cultural resources they mobilize, what framings they cannot escape, what narrative logics they reproduce even when they try to deviate from them.
+
+The implication for discourse-schema relations: discourse and schema are related but non-identical. Discourse reveals the culturally available repertoire — the vocabulary of legitimate justification — but this repertoire is itself a cultural structure that constrains what can be thought and said. Studying discourse studies this structure of constraint, which is sociologically important even if it does not directly access automatic cognition.
+
+**Vaisey's Position**
+
+Vaisey's (2014) response is the most nuanced and, I will argue, most defensible. He accepts the dual-process framework and the resulting epistemological caution about inferring schemas from interviews. But he argues that not all interview data is equivalent. Some interview designs — particularly those that ask for rapid judgments, present concrete scenarios, or elicit narrative accounts of past experience — are more likely to access automatic cognition than extended discursive reflection. Moreover, the because-motives that people offer in interviews reveal the culturally available vocabularies of legitimation, which are genuine cultural structures even if they do not map onto System 1 schemas.
+
+**The Most Defensible Position**
+
+Vaisey's position is most defensible because it is most precisely specified. Jerolmack and Khan conflate all interview data under a single critique that does not account for the considerable variation in interview design and analytic strategy. Lamont (1992) is simply not making the claims they critique: she is analyzing the structure of justification, not inferring System 1 schemas from stated beliefs. Pugh's defense of interviews as cultural events is important but risks dissolving the distinction between data about discourse and data about schemas altogether — leaving researchers without a principled way to make cognitive claims at all.
+
+The productive synthesis: use interviews to make claims at the level at which interviews can be justified — claims about available cultural vocabularies, narrative structures, and moral classifications. Use observation and behavioral data to make claims about System 1 dispositions. Use vignette experiments as a methodological bridge. And always be explicit about which level of the cultural system is being accessed, and why the design justifies the inference.
+
+</details>
+
+---
+
+# Discussion Questions
+
+1. Lamont (1992) argues that the structure of justification in interviews — how people draw moral boundaries — is more analytically robust than the content of stated attitudes. Is this distinction sufficient to rescue interview methods from the Nisbett and Wilson (1977) confabulation critique? Or does the confabulation problem undermine even structural claims about discourse?
+
+2. Wacquant (2004) argues that bodily participation in a practice is necessary for understanding embodied cultural knowledge — that observation without participation is fundamentally limited. What are the ethical and practical limits of this methodology? Can a researcher fully acquire a habitus without becoming the kind of person that habitus makes? What does partial acquisition produce?
+
+3. The three discourse analysis traditions (Foucauldian, critical, narrative) are often invoked together as though they formed a coherent approach. Identify a specific research question in cultural sociology that would be well-suited to one tradition but would produce misleading results if approached through one of the others. Explain the theoretical reasons for the mismatch.
+
+4. Somers (1994) argues that narrative constitutes identity ontologically, not merely representationally. If this is correct, what follows methodologically? Can you analyze narrative as a *reflection* of identity — or must the analysis treat narrative as identity's *medium of existence*? What difference does this make for how you design and analyze qualitative data?
+
+5. Consider the explanatory sequential design (quantitative → qualitative). The LCA identifies types; interviews explain them. But what prevents the qualitative phase from simply *imposing* the quantitative typology on the interview data — seeing confirmation everywhere? Design three methodological safeguards against this confirmatory bias in the qualitative follow-up phase.
+
+---
+
+# Research Development Track (Track C)
+
+## For Students with a Qualitative or Mixed-Methods Component
+
+If your MA thesis or dissertation includes a qualitative component (interviews, ethnography, or discourse analysis), this section is your primary deliverable for Weeks 11–12.
+
+**Write your interview guide** (8–12 questions) according to the following specifications:
+- Begin with a narrative-opening question that does not prime the theoretical construct
+- Include at least two indirect, scenario-based questions that elicit judgment or description rather than abstract value statements
+- Include at least one negative-case question (about a person, situation, or institution the respondent finds problematic)
+- Include a closing reflective question that invites explicit value articulation (to compare with the implicit schema revealed in earlier responses)
+
+**Write your sampling strategy** (300 words) specifying:
+- Sampling logic (purposive, theoretical, snowball, or combination)
+- Target characteristics of informants (what variation do you need?)
+- Recruitment strategy
+- Sample size justification (saturation logic or theoretical representativeness)
+
+**Write a reflexivity memo** (200 words) addressing: How does your social position (class, gender, ethnicity, institutional affiliation) affect what you are likely to see, what informants are likely to tell you, and what you are likely to write?
+
+## For Students with a Purely Quantitative Component
+
+Write a **methodological limitations section** (400 words) that honestly specifies what your quantitative approach structurally cannot access. Address:
+- What questions about schema *content* does your survey-based measurement leave unanswered?
+- What pre-discursive or embodied cultural knowledge is excluded by your method?
+- How should this limitation shape the *interpretation* of your quantitative findings?
+- What qualitative follow-up study would ideally complement your work?
+
+This is not a ritual apology for not doing qualitative work; it is a theoretically informed account of the epistemic scope of your design.
+
+---
+
+*End of Module 6 — Weeks 11–12*
+
+*Next: Module 7 (Belief Network Analysis) runs concurrently with Module 6 for students in the quantitative track. Both modules converge in Module 8's integration of typological methods.*

@@ -1,0 +1,778 @@
+---
+title: "Module 15: Capstone — Research Design Presentation, Thesis Workshop, and Paths Forward"
+subtitle: "MA Cultural and Cognitive Sociology — Week 15"
+author: "Course Module"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 3
+    theme: flatly
+    code_folding: show
+    number_sections: true
+bibliography: references.bib
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo    = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  fig.width  = 10,
+  fig.height = 6.5,
+  fig.align  = "center"
+)
+library(tidyverse)
+library(lavaan)
+library(poLCA)
+library(psych)
+library(qgraph)
+library(knitr)
+library(kableExtra)
+```
+
+---
+
+# Overview {.unnumbered}
+
+This module is different in structure and purpose from all that preceded it. Where earlier modules introduced theory and method progressively — asking students to master individual tools before combining them — this module asks students to synthesize everything simultaneously, in the mode of the working researcher. The central activity is not instruction but presentation and critique: students present their research designs before their peers and the instructor, receive structured feedback, and leave the course with a fundable, intellectually defensible research direction.
+
+The theoretical content of Module 15 is deliberately lighter than preceding modules. The field's frontiers — the genuinely unsolved problems in cultural and cognitive sociology — are mapped not as topics to master but as open invitations. A student who leaves this course knowing what the field's hardest problems are, why they are hard, and where their own research project might contribute to solving one of them has achieved the fundamental goal of doctoral-level preparation.
+
+The R code in this module is capstone code: it demonstrates the complete empirical workflow from raw data to publication-quality analysis, integrating EFA, LCA, SEM, and belief network analysis in a single coherent dataset. Students who can run, understand, and extend this code independently are ready to produce their own publishable analyses.
+
+---
+
+# Theory
+
+## What Makes Cultural Sociology Research Publishable?
+
+The question sounds cynical but is essential: the goal of graduate training in a research field is to produce researchers who can publish original, rigorous work in leading journals. Understanding what those journals value — and why — is not a concession to academic careerism; it is a way of understanding what the field has decided constitutes a genuine contribution to knowledge.
+
+Four criteria jointly define publication-quality cultural sociology research. The best papers in the field — Vaisey (2009), Kiley and Vaisey (2020), Kozlowski et al. (2019), Savage et al. (2013) — satisfy all four simultaneously, and this is the source of their influence.
+
+**Theoretical contribution**: The paper must advance understanding of a cultural mechanism. This does not mean proposing a new grand theory; most published cultural sociology papers test or refine existing theoretical claims. A paper that shows that the dual-process mechanism (Vaisey 2009) holds in a new domain (political trust, racial attitudes, gender schemas) makes a theoretical contribution by establishing the generalizability of the mechanism. A paper that shows that the mechanism does NOT hold in a specific domain — and explains why, in theoretically grounded terms — makes an equally important contribution by establishing its scope conditions. The key is that the paper must be in dialogue with a theoretical claim that the field cares about, and must have something to say about it.
+
+**Methodological rigor**: The operationalization choices must be justified, the analysis appropriate, and the assumptions tested. This requirement has become more demanding in recent years. Reviewers at *American Sociological Review*, *American Journal of Sociology*, *Social Forces*, and *Sociological Theory* now routinely expect: (a) explicit construct validity assessment; (b) robustness checks across alternative specifications; (c) acknowledgment of identification problems for causal claims; (d) replication code available for review. Papers that run one analysis, find a significant result, and present it as definitive are increasingly likely to be rejected at the revision stage.
+
+**Empirical substance**: The data and analysis must actually illuminate the theoretical claim. This criterion is about interpretive adequacy — does the analysis do what the paper claims it does? A paper that uses GSS moral attitude items to claim something about "automatic moral cognition" has an interpretive gap: the items measure stated attitudes, not automatic processing. Bridging this gap requires either additional data (response latency), additional argument (following Vaisey's [2009] justification for LCA as System 1 proxy), or limitation acknowledgment. Without one of these, the empirical substance does not support the theoretical claim.
+
+**Engagement with existing work**: The paper must be in conversation with the canonical studies that define the field's standards. This does not mean citing everything; it means showing that the author knows which studies established the key claims, which claims have been challenged and how, and where the current paper fits in the existing conversation. A paper on moral culture that does not engage with Vaisey (2009), Lamont and Molnár (2002), and the MFQ validation literature (Graham et al., 2011) will appear to the reader — and to reviewers — as though it was written without knowledge of the field.
+
+## The MA-to-PhD Trajectory
+
+How does an MA thesis become a PhD dissertation? This is a practical question that should be answered concretely, because the answer determines how students should think about their current projects.
+
+The **MA thesis** is a proof of concept. Its function is to demonstrate that the student can: (a) identify a theoretically important question; (b) identify an appropriate method and dataset; (c) execute the analysis competently; (d) interpret the results in light of the theoretical question. The MA thesis is not expected to make a major original contribution; it is expected to demonstrate research competence. In quantitative cultural sociology, the MA thesis tests ONE clear mechanism with ONE method and ONE dataset. If you can do this well — if your LCA of moral culture predicts behavioral outcomes as predicted, and your robustness checks hold, and your measurement is defensible — you have an MA thesis.
+
+The **PhD dissertation** extends in four directions, any of which constitutes a meaningful advancement:
+
+1. **Multiple mechanisms**: The MA tests one mechanism; the PhD tests the mechanism at multiple levels of analysis (individual, group, institutional), or tests multiple alternative mechanisms against each other, or traces the mechanism through multiple stages of a causal chain.
+
+2. **Multiple datasets and methods**: The MA uses one dataset; the PhD triangulates across two or more datasets with different designs, or combines quantitative and qualitative methods to test the same mechanism from different angles. The gold standard in cultural sociology is a quantitative finding supported by ethnographic evidence of the mechanism in action.
+
+3. **Methodological contribution**: The PhD can contribute a new method or apply an existing method in a new way that opens new research territory. Vaisey's (2009) application of LCA to cultural sociology was itself a methodological contribution of this kind. Kozlowski et al.'s (2019) application of word embeddings to cultural sociology opened an entirely new methodological frontier.
+
+4. **Theoretical implication**: The PhD develops the implications of its empirical findings for broader theoretical questions — not just "does moral culture predict behavior?" but "what does the answer to this question tell us about the relationship between culture and action, and about the conditions under which cultural mechanisms operate?"
+
+Students should leave this course with a thesis idea that has at least one of these four directions of expansion clearly visible. If you cannot imagine how your MA project could grow into a PhD project, you need to either expand the scope of the MA or choose a different MA topic.
+
+## Unsolved Problems in Cultural and Cognitive Sociology
+
+The field's most productive frontiers are where measurement meets theory — where important theoretical claims cannot currently be tested because the methods do not exist or are not adequate. Here is an honest account of the hardest unsolved problems:
+
+**The measurement of nondeclarative culture.** The field's biggest unsolved problem is how to measure the automatic, embodied, nondeclarative dimension of culture — what Vaisey calls System 1, what Bourdieu calls habitus, what Cerulo calls sensory cultural meaning. The IAT has well-documented validity problems (sensitivity to construct irrelevant variation, weak test-retest reliability, contested relationship to behavior). Response latency is feasible in online surveys but requires careful design and the appropriate population. Ethnography can access practice-embedded schemas but cannot produce the systematic, comparable data required for large-N analysis. The field needs new measurement tools — and this is where computational methods (natural language processing, machine learning on behavioral traces) hold the most promise. But the gap between NLP-measured public discourse and individual cognitive schemas remains enormous.
+
+**Multi-level mechanisms.** How do macro-level cultural logics — the institutional values of a national culture, the normative climate of a profession, the cultural climate of a neighborhood — get into individual heads? The Multi-level Structural Equation Model (MSEM) with Bayesian priors can estimate cross-level effects, but cannot explain the mechanism through which macro-level cultural structures shape individual dispositions. Socialization theory (Vaisey & Miles, 2014) provides a theoretical account, but empirical tests are rare. The field needs longitudinal data that measures cultural environments (schools, neighborhoods, families, organizations) and individual dispositions simultaneously over time.
+
+**Cultural change.** The Kiley and Vaisey (2020) paper found that most apparent cultural change in GSS data is "event-driven updating" — attitude change in response to life events — rather than "settled disposition" stability. But the cases of active updating are not explained: who changes, under what conditions, in response to which events, and through which mechanisms? The literature on cultural conversion (religious switching, political realignment, narrative transformation) suggests that cultural change is episodic and identity-threatening rather than gradual and smooth. But large-N panel data cannot capture this episodic structure. The field needs event-centered panel designs that combine longitudinal survey data with in-depth interviews at transition points.
+
+**Computational validity.** Word embeddings (Kozlowski et al., 2019) and topic models (DiMaggio et al., 2013) operationalize cultural meanings in public text — newspapers, books, Twitter feeds, online forums. These are measures of public cultural discourse, not of private cognitive schemas. The gap between public discourse and private cognition is both theoretical (they are different phenomena) and empirical (they can be measured to diverge). A newspaper corpus in 1950 may reflect dominant ideological constructions of race rather than the average private racial schema; a Twitter corpus in 2020 may reflect the most activated and expressive elements of a cultural field rather than the silent majority. The field needs validation studies that compare discourse-derived cultural measures to survey- and experiment-derived cognitive measures in matched populations.
+
+## The Student's Place in the Field
+
+The final theoretical exercise of this course is cartographic. You need to know where you are in the field: what territory you occupy, what the surrounding landscape looks like, and in which direction you are heading.
+
+The field of cultural and cognitive sociology can be mapped on three dimensions: **theory** (from interpretive/constructivist to cognitive/computational), **method** (from ethnographic/qualitative to quantitative/computational), and **domain** (from class and stratification to morality, religion, politics, health, etc.). Most of the best papers occupy a middle ground on the theory-method dimension — they use computational or quantitative methods in service of interpretive theoretical claims that go beyond what the numbers alone can say.
+
+The two-sentence position statement is a useful discipline. You should be able to say: "I study [construct] using [method] on [data] to show that [theoretical claim]. This advances the field by [contribution]."
+
+Examples from the canonical literature:
+- Vaisey (2009): "I study moral orientation using LCA on NSYR survey data to show that automatic moral schemas drive behavior better than deliberate justifications. This advances the field by providing the first direct empirical test of dual-process theory in cultural sociology."
+- Kozlowski et al. (2019): "I study cultural associations of social categories using word embeddings on historical newspaper corpora to show that the cultural meanings of class, gender, and race have changed systematically over the 20th century. This advances the field by providing a computational method for tracking large-scale cultural change over long time periods."
+
+Write your own two-sentence position statement. If you cannot write it, you need to keep working on your research design. If you can write it, you are ready for the capstone presentation.
+
+---
+
+# R Code Sections
+
+## Section 1: Full Integration Pipeline
+
+```{r full-pipeline, echo=TRUE, warning=FALSE, message=FALSE, eval=FALSE}
+# Complete workflow from raw data to publication-quality analysis
+# WVS-style synthetic dataset (N=500)
+# Steps: EFA → LCA → SEM → Belief Network → Publication figure
+
+set.seed(42)
+library(tidyverse)
+library(lavaan)
+library(poLCA)
+library(psych)
+library(qgraph)
+library(MASS)
+
+n <- 500
+
+# ── STEP 0: Generate synthetic WVS-style data ─────────────────────────────────
+# Constructs:
+#   1. Cultural capital (3 indicators)
+#   2. Moral orientation (8 binary items for LCA)
+#   3. Behavioral outcome (religious participation)
+#   4. Background: education, SES, age, gender
+
+# Latent variables
+education  <- rnorm(n, 0, 1)
+ses        <- 0.60 * education + rnorm(n, 0, 0.80)
+cultural_cap <- 0.55 * education + 0.30 * ses + rnorm(n, 0, 0.70)
+moral_schema <- -0.35 * education + rnorm(n, 0, 0.94)  # more conservative with lower edu
+
+# Background covariates
+age    <- round(rnorm(n, 45, 15))
+gender <- rbinom(n, 1, 0.52)  # 1=female
+
+# ── STEP 1: EFA — Cultural Capital Dimensions ──────────────────────────────────
+cc_mat <- cbind(
+  cc1 = round(scales::rescale(0.72 * cultural_cap + rnorm(n, 0, 0.69), to = 1:7)),
+  cc2 = round(scales::rescale(0.68 * cultural_cap + rnorm(n, 0, 0.73), to = 1:7)),
+  cc3 = round(scales::rescale(0.65 * cultural_cap + rnorm(n, 0, 0.76), to = 1:7)),
+  cc4 = round(scales::rescale(0.70 * ses + rnorm(n, 0, 0.71), to = 1:7)),
+  cc5 = round(scales::rescale(0.66 * ses + rnorm(n, 0, 0.75), to = 1:7)),
+  cc6 = round(scales::rescale(0.68 * ses + rnorm(n, 0, 0.73), to = 1:7))
+)
+cc_df <- as.data.frame(cc_mat)
+cc_df[] <- lapply(cc_df, function(x) pmin(pmax(x, 1), 7))
+
+# EFA: 2-factor solution (embodied CC, economic SES)
+efa_result <- fa(cc_df, nfactors = 2, rotate = "oblimin", fm = "ml")
+cat("EFA loadings:\n")
+print(efa_result$loadings, cutoff = 0.3)
+
+# Extract factor scores
+efa_scores <- factor.scores(cc_df, efa_result)$scores
+colnames(efa_scores) <- c("cultural_cap_score","ses_score")
+
+# ── STEP 2: LCA — Moral Orientation Types ─────────────────────────────────────
+moral_probs <- matrix(c(
+  0.85, 0.10, 0.50,  # item 1
+  0.82, 0.08, 0.48,  # item 2
+  0.88, 0.06, 0.52,  # item 3
+  0.78, 0.12, 0.44,  # item 4
+  0.75, 0.15, 0.42,  # item 5
+  0.80, 0.10, 0.46,  # item 6
+  0.60, 0.28, 0.44,  # item 7
+  0.72, 0.20, 0.48   # item 8
+), nrow = 8, byrow = TRUE)
+
+true_moral_class <- sample(1:3, n, replace = TRUE,
+                            prob = c(0.35, 0.30, 0.35))
+
+moral_mat <- matrix(NA, nrow = n, ncol = 8)
+for (i in 1:n) {
+  k <- true_moral_class[i]
+  for (j in 1:8) {
+    moral_mat[i, j] <- sample(1:2, 1, prob = c(1 - moral_probs[j, k],
+                                                  moral_probs[j, k]))
+  }
+}
+moral_df <- as.data.frame(moral_mat)
+colnames(moral_df) <- paste0("m", 1:8)
+
+f_lca <- cbind(m1,m2,m3,m4,m5,m6,m7,m8) ~ 1
+set.seed(42)
+lca_3 <- poLCA(f_lca, data = moral_df, nclass = 3, nrep = 10, verbose = FALSE)
+moral_class <- lca_3$predclass
+
+# ── STEP 3: SEM — Cultural Capital → Moral Orientation → Behavior ─────────────
+# Behavioral outcome: religious participation (higher among conservative class)
+behavior_prob <- case_when(
+  moral_class == 2 ~ 0.75,  # Conservative: high religious participation
+  moral_class == 1 ~ 0.18,  # Liberal: low religious participation
+  moral_class == 3 ~ 0.45   # Indeterminate: middle
+)
+religious_participation <- rbinom(n, 1, behavior_prob)
+
+# SEM data frame
+sem_df <- data.frame(
+  cultural_cap = efa_scores[, 1],
+  ses_score    = efa_scores[, 2],
+  moral_class  = as.numeric(moral_class == 2),  # conservative dummy
+  behavior     = religious_participation,
+  education    = education,
+  age          = age,
+  gender       = gender
+)
+
+# SEM: cultural_cap → moral_schema → behavior (mediation)
+sem_model <- '
+  # Direct effects
+  moral_class ~ a * cultural_cap + ses_score + age + gender
+  behavior    ~ b * moral_class + c * cultural_cap + ses_score
+  
+  # Indirect effect (mediation via moral class)
+  indirect := a * b
+  total    := c + a * b
+'
+
+sem_fit <- sem(sem_model, data = sem_df, estimator = "MLR")
+summary(sem_fit, fit.measures = TRUE, standardized = TRUE)
+
+# Key indirect effect
+parameterEstimates(sem_fit, boot.ci.type = "bca.simple") %>%
+  filter(label %in% c("indirect","total","a","b","c")) %>%
+  select(label, est, se, z, pvalue, ci.lower, ci.upper) %>%
+  knitr::kable(caption = "SEM: Cultural Capital → Moral Class → Behavior (Mediation)",
+               digits = 3)
+
+# ── STEP 4: Belief Network Analysis ──────────────────────────────────────────
+# Attitude network: 8 moral items + 3 background attitudes
+# Examine constraint (clustering) within classes
+
+library(qgraph)
+
+# Partial correlations (regularized: graphical LASSO or shrinkage)
+# Full sample attitude network
+attitude_data <- as.data.frame(moral_mat - 1)  # recode to 0/1
+colnames(attitude_data) <- paste0("moral_", 1:8)
+attitude_data$age_std    <- scale(age)[, 1]
+attitude_data$edu_std    <- scale(education)[, 1]
+attitude_data$gender     <- gender
+
+# Correlation matrix (partial correlations estimated via qgraph)
+cor_matrix <- cor(attitude_data[, 1:8])
+
+# qgraph: attitude network
+qgraph(cor_matrix,
+       graph        = "glasso",
+       sampleSize   = n,
+       layout       = "spring",
+       vsize        = 8,
+       labels       = paste0("m", 1:8),
+       title        = "Moral Attitude Belief Network (Full Sample)",
+       color        = "#abd9e9",
+       edge.color   = c("#d7191c","#2c7bb6"),
+       minimum      = 0.05)
+
+# ── STEP 5: Publication-quality figure — combining results ────────────────────
+# Panel figure: (a) LCA conditional probabilities, (b) SEM path diagram (text),
+# (c) Belief network edge weights by class
+
+# (a) LCA conditional probability plot
+cond_probs <- sapply(lca_3$probs, function(x) x[, 2])
+rownames(cond_probs) <- paste0("m", 1:8)
+cp_df <- as.data.frame(cond_probs) %>%
+  rownames_to_column("item") %>%
+  pivot_longer(-item, names_to = "class", values_to = "prob") %>%
+  mutate(class = recode(class,
+                         "class 1" = "Humanist-Liberal",
+                         "class 2" = "Religious Conservative",
+                         "class 3" = "Indeterminate"))
+
+p_lca <- ggplot(cp_df, aes(x = item, y = prob, fill = class)) +
+  geom_bar(stat = "identity", position = "dodge") +
+  scale_fill_brewer(palette = "Set2") +
+  labs(title = "(a) LCA: Moral Orientation Classes",
+       x = "Moral Attitude Item", y = "P(permissive response)",
+       fill = "Latent Class") +
+  theme_minimal(base_size = 10) +
+  theme(legend.position = "top")
+
+# (b) SEM path estimates
+sem_params <- parameterEstimates(sem_fit) %>%
+  filter(op == "~", !is.na(pvalue)) %>%
+  select(lhs, rhs, est, pvalue) %>%
+  mutate(significant = ifelse(pvalue < 0.05, "*", ""))
+
+p_sem <- ggplot(sem_params, aes(x = est, y = paste(lhs, "<-", rhs),
+                                  color = significant == "*")) +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "grey50") +
+  geom_point(size = 3) +
+  geom_errorbarh(aes(xmin = est - 1.96 * 0.05,
+                      xmax = est + 1.96 * 0.05), height = 0.3) +
+  scale_color_manual(values = c("grey60","#d7191c"),
+                     labels = c("p > .05","p < .05")) +
+  labs(title = "(b) SEM Path Coefficients",
+       x = "Standardized Estimate", y = NULL, color = "Significance") +
+  theme_minimal(base_size = 10) +
+  theme(legend.position = "top")
+
+gridExtra::grid.arrange(p_lca, p_sem, ncol = 2)
+```
+
+## Section 2: Reproducibility and Open Science Workflow
+
+```{r reproducibility, echo=TRUE, warning=FALSE, message=FALSE, eval=FALSE}
+# Open science and reproducibility workflow
+# renv, sessionInfo, GitHub workflow concepts, Quarto migration
+
+# ── renv: reproducible package environments ────────────────────────────────────
+# Initialize renv in your project directory:
+# renv::init()
+# After installing packages:
+# renv::snapshot()  # Creates renv.lock with exact package versions
+# To restore on a new machine:
+# renv::restore()
+
+# ── Session information (always include in published reports) ──────────────────
+cat("Session information for reproducibility:\n")
+cat("R version:", R.version$version.string, "\n")
+cat("Platform:", R.version$platform, "\n")
+cat("Running on:", Sys.time(), "\n\n")
+
+# Key packages and versions
+key_pkgs <- c("lavaan","poLCA","tidyverse","psych","qgraph","tidyLPA","FactoMineR")
+pkg_versions <- sapply(key_pkgs, function(p) {
+  tryCatch(as.character(packageVersion(p)), error = function(e) "not installed")
+})
+
+pkg_df <- data.frame(
+  Package = key_pkgs,
+  Version = pkg_versions,
+  stringsAsFactors = FALSE
+)
+knitr::kable(pkg_df, caption = "Package Versions for Reproducibility")
+
+# ── GitHub workflow for cultural sociology projects ────────────────────────────
+cat("
+RECOMMENDED GITHUB REPOSITORY STRUCTURE
+========================================
+
+my-cultural-sociology-project/
+├── README.md                      # Project overview, replication instructions
+├── renv.lock                      # Package versions (renv::snapshot())
+├── data/
+│   ├── raw/                       # Original data files (if sharable)
+│   │   └── gss_2022.csv
+│   └── processed/                 # Cleaned, analysis-ready data
+│       └── gss_lca_dataset.csv
+├── code/
+│   ├── 01_data_cleaning.R         # Data import and cleaning
+│   ├── 02_measurement_model.R     # CFA / LCA / EFA
+│   ├── 03_main_analysis.R         # Primary analysis
+│   ├── 04_robustness_checks.R     # All pre-specified robustness checks
+│   └── 05_figures.R               # Publication-quality figures
+├── output/
+│   ├── figures/                   # All figures as .pdf and .png
+│   └── tables/                    # All tables as .csv
+└── paper/
+    ├── main_paper.Rmd             # Full paper in R Markdown
+    └── supplementary.Rmd          # Online supplementary materials
+")
+
+# ── Quarto vs. R Markdown: when to migrate ────────────────────────────────────
+cat("
+QUARTO vs. R MARKDOWN
+======================
+Quarto (.qmd) is the successor to R Markdown (.Rmd).
+
+Advantages of Quarto:
+  - Native multi-language support (R, Python, Julia, Observable)
+  - Better cross-referencing (figures, tables, equations)
+  - More modern theming system
+  - Better PDF output via LaTeX or typst
+  - Active development (R Markdown is in maintenance mode)
+
+When to migrate:
+  - New projects: start with Quarto
+  - Collaboration with Python users: use Quarto
+  - Journal submission with complex formatting: Quarto + custom LaTeX template
+  - Existing .Rmd projects: no urgent need to migrate; .Rmd files remain valid
+
+Key difference in chunk syntax:
+  R Markdown: ```{r chunk-name, echo=TRUE}
+  Quarto:     ```{r}
+              #| label: chunk-name
+              #| echo: true
+")
+```
+
+## Section 3: Student Presentation Template
+
+```{r presentation-template, echo=TRUE, warning=FALSE, message=FALSE, eval=FALSE}
+# 15-minute research presentation structure
+# Formatted output for student reference
+
+cat("
+================================================================================
+CULTURAL SOCIOLOGY RESEARCH PRESENTATION: 15-MINUTE STRUCTURE
+================================================================================
+
+TIMING GUIDE
+  Total: 15 minutes + 5 minutes Q&A = 20 minutes per presenter
+  
+  00:00–03:00  THEORY (3 minutes)
+  03:00–05:00  DATA AND CONSTRUCT (2 minutes)
+  05:00–08:00  METHOD (3 minutes)
+  08:00–13:00  RESULTS (5 minutes)
+  13:00–15:00  IMPLICATIONS AND FUTURE DIRECTIONS (2 minutes)
+
+================================================================================
+
+SLIDE 1: TITLE (30 seconds)
+  - Title, author, institution, date
+  - Two-sentence position statement (see Theory section above)
+  - The reader/viewer should know the TOPIC after Slide 1
+
+SLIDE 2: THE THEORETICAL CLAIM (1 minute)
+  - One clear sentence: What theoretical mechanism are you testing?
+  - One sentence: What does existing literature predict?
+  - One sentence: What is novel about YOUR test?
+  Visual: Simple diagram showing the theoretical model (X → M → Y, or similar)
+  NOTE: Do NOT present all the literature. Present ONLY the claim being tested.
+
+SLIDE 3: THE PUZZLE (30 seconds)
+  - What is unresolved, contested, or unexplored in existing literature?
+  - Why does it matter? (brief normative or scientific stakes)
+  Example: 'Vaisey (2009) tested dual-process theory in the US in 2003.
+  Does it hold for gender attitudes in Israel in 2024?'
+
+SLIDE 4: DATA AND SAMPLE (1 minute)
+  - Dataset name, wave, sample size
+  - Key demographic features of sample
+  - Why this dataset for this question?
+  - Construct and indicators: list items used (table or short bullet list)
+
+SLIDE 5: ANALYTIC METHOD (2 minutes)
+  - Primary method with brief justification (WHY this method for this question)
+  - Model specification in brief notation (e.g., 'LCA with k=2–5, BIC selection')
+  - Outcome variable and its operationalization
+  - Pre-registration: 'Analysis was pre-registered at OSF on [date]'
+  AVOID: long technical exposition. Reviewers in the audience can ask in Q&A.
+
+SLIDE 6: KEY RESULT 1 (2 minutes)
+  - Present the main finding with a FIGURE, not a table of coefficients
+  - One paragraph of interpretation
+  - Always show the effect size, not just significance
+  Recommended figure types: conditional probability plot (LCA), 
+  path diagram with coefficients (SEM), or scatter with regression line
+
+SLIDE 7: KEY RESULT 2 (2 minutes)
+  - The supporting/confirmatory finding
+  - Or: the robustness check that establishes the finding holds
+  ALWAYS show at least one robustness check in the presentation
+
+SLIDE 8: ROBUSTNESS (1 minute)
+  - Brief table: finding holds across [3 specifications]
+  - Or: 'All pre-registered robustness checks reported in online supplement'
+
+SLIDE 9: THEORETICAL IMPLICATIONS (1.5 minutes)
+  - What do these results tell us about the theoretical claim?
+  - Does the mechanism work as predicted? Where does it deviate?
+  - What does the deviation tell us? (This is often the most interesting part)
+
+SLIDE 10: FUTURE DIRECTIONS AND DISSERTATION EXTENSION (30 seconds)
+  - How does this MA project become a PhD chapter?
+  - One paragraph: what would you do next, and why?
+  - Leave the audience with a sense of a research program, not just a paper
+
+================================================================================
+Q&A PREPARATION
+  Anticipate these questions:
+  1. 'Why this dataset and not [alternative]?'
+  2. 'How do you know your LCA classes are theoretically meaningful and not
+     just statistical artifacts?'
+  3. 'What is the causal interpretation of your findings?'
+  4. 'How do your findings advance the field beyond what Vaisey/Lamont/
+     Bourdieu already established?'
+  Prepare ONE-SENTENCE answers to each of these. If you cannot answer them,
+  you need more work before the presentation.
+================================================================================
+")
+```
+
+## Section 4: Roadmap to Publication
+
+```{r publication-roadmap, echo=TRUE, warning=FALSE, message=FALSE, eval=FALSE}
+# Target journals, submission timeline, peer review workflow
+
+cat("
+================================================================================
+ROADMAP FROM MA THESIS TO PUBLICATION
+================================================================================
+
+TARGET JOURNALS FOR QUANTITATIVE CULTURAL SOCIOLOGY
+-----------------------------------------------------
+Tier 1 (highest prestige, hardest to place):
+  - American Sociological Review (ASR)
+  - American Journal of Sociology (AJS)
+  - Social Forces (SF)
+  Realistic for: major theoretical contributions with novel methods/data
+  Turnaround: 3–6 months first decision; revise-and-resubmit 1–2 cycles
+
+Tier 2 (strong prestige, more accessible):
+  - Sociological Theory (theoretical contributions)
+  - Sociological Methods and Research (methodological contributions)
+  - Social Psychology Quarterly
+  - Poetics (cultural sociology specialist)
+  Realistic for: strong empirical papers with clear theoretical contribution
+  Turnaround: 2–4 months first decision
+
+Tier 3 (specialist outlets):
+  - Qualitative Sociology
+  - Sociological Perspectives
+  - Journal for the Scientific Study of Religion (for religious culture)
+  - Social Science Research
+  Realistic for: well-executed papers with more focused contribution
+  
+For methodology papers: Sociological Methods and Research, Psychological Methods
+
+TYPICAL SUBMISSION TIMELINE FROM MA THESIS TO PUBLICATION
+----------------------------------------------------------
+Month 0:    MA thesis submitted and approved
+Month 1–2:  Revision of thesis into journal-article format
+            (Cut to 8,000–10,000 words; strengthen theoretical framing)
+Month 3:    Target journal identified; submission formatting completed
+Month 4:    Submission
+Month 7–9:  First decision received (reject/R&R/accept)
+            Rejection rate at ASR/AJS: >90% for unsolicited submissions
+Month 9–12: Revisions completed (if R&R)
+Month 12:   Resubmission
+Month 14:   Second decision (accept/reject)
+Month 15–18: Production and online first publication
+Month 18–24: Print publication
+
+WHAT TO DO WHILE WAITING (DO NOT WAIT PASSIVELY)
+-------------------------------------------------
+1. Begin new project while first paper is under review
+2. Present at conferences: ASA (August), SSSP, ISA (biennial)
+3. Build supplementary materials (online appendix, data/code repository)
+4. Identify co-authors for extensions
+5. Develop 'rejection-resilience': tier 1 rejection rates > 90%
+   are NORMAL; rejection does not mean the paper is bad
+
+PEER REVIEW RESPONSE WORKFLOW
+------------------------------
+When you receive an R&R (revise and resubmit):
+  1. Wait 48 hours before reading reviews (emotional regulation)
+  2. Create a response table: each reviewer comment → your response
+  3. Make EVERY requested change, or explain CLEARLY why you cannot
+  4. Front-load your response letter with a summary of major changes
+  5. Quote the reviewer's original comment before each response
+  6. Never argue with reviewers in the letter — respond empirically
+
+When you receive a rejection:
+  1. Read the reviews carefully for diagnostic information
+  2. Determine: (a) fatal flaw requiring major reconceptualization,
+     or (b) fit problem (wrong journal), or (c) competitive but unsuccessful
+  3. For (b) and (c): revise light and submit to next journal immediately
+  4. For (a): either major revision or abandon and start new project
+================================================================================
+")
+
+# ── Target journal fit analysis ───────────────────────────────────────────────
+journal_fit <- data.frame(
+  Journal = c("ASR","AJS","Social Forces","Sociological Theory",
+               "Poetics","SMR","SPQ","JSSR"),
+  Accepts_Quantitative = c(TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE),
+  Cultural_Sociology_Focus = c("Medium","Medium","Medium","High",
+                                 "Very High","Low","Medium","Medium"),
+  Methods_Innovation_Expected = c("High","High","Medium","Low",
+                                    "Low","Very High","Medium","Low"),
+  Theoretical_Depth_Expected = c("Very High","Very High","High","Very High",
+                                   "Medium","Medium","Medium","Medium"),
+  Typical_Word_Limit = c("8,000","8,000","8,500","7,500",
+                          "9,000","10,000","7,000","8,000")
+)
+knitr::kable(journal_fit,
+  caption = "Journal Fit Guide for Quantitative Cultural Sociology Papers",
+  col.names = c("Journal","Accepts Quant","Cultural Soc Focus",
+                 "Methods Innovation","Theory Depth","Word Limit"))
+```
+
+---
+
+# Capstone Assignment {.unnumbered}
+
+## Full Research Design Paper (7,000–10,000 words)
+
+The capstone assignment is the defining intellectual achievement of this course. It is the document you will use to demonstrate your readiness for doctoral research in cultural and cognitive sociology, and it should be written with that audience in mind: a dissertation committee or fellowship selection committee that is evaluating both your substantive knowledge and your methodological sophistication.
+
+### Required Sections
+
+**Abstract (250 words)**
+State: (1) the theoretical question; (2) the data and method; (3) the key findings or expected findings; (4) the theoretical contribution. Written last, but placed first.
+
+**Literature Review (1,500–2,000 words)**
+Demonstrate command of the field. The literature review is NOT a summary of everything you read — it is a strategic positioning statement. It should:
+- Establish the theoretical claim being tested and its canonical sources
+- Survey the empirical literature on this claim, identifying gaps and inconsistencies
+- Position your study as addressing a specific gap
+- Cite 12–18 primary sources; use DOIs throughout
+
+**Theoretical Framework (800–1,200 words)**
+State the mechanism being tested, in precise theoretical language. If you are testing the dual-process claim, specify: which aspect (learning, memory, thinking, action, per Lizardo et al. 2016)? Which operationalization of System 1? If you are testing the homology thesis, specify: which form of cultural capital? Which mechanism of conversion? The theoretical framework should generate clear empirical predictions that can be falsified.
+
+**Data and Operationalization (800–1,200 words)**
+- Dataset: source, wave, sample size, population, access information
+- Construct: theoretical definition and forms
+- Indicators: list all items with exact wording, scale, and source
+- Validity assessment: content, convergent, discriminant validity argument
+- Any necessary data transformations or derived variables
+
+**Analytic Plan (600–1,000 words)**
+Written in pre-registration format. Include:
+- Model specification in formal notation (lavaan or poLCA syntax, written out)
+- Model selection criteria (BIC for LCA, CFI/RMSEA for CFA)
+- Covariate inclusion rationale
+- Robustness checks (at least three, pre-specified)
+- Identification strategy for any causal claims
+
+**Preliminary Analysis (1,000–1,500 words)**
+At minimum: descriptive statistics, correlation matrix, and measurement model. If data are available, include initial model results. If using simulated data (for method development projects), include full simulated results with explicit labeling.
+
+Includes: at least two ggplot2 figures and one knitr::kable() table.
+
+**Limitations and Alternative Interpretations (500–800 words)**
+Name at least three limitations. For each: (a) describe the limitation; (b) explain what threat it poses to your inference; (c) describe how you have addressed it or why it cannot be fully addressed. Do not dismiss limitations — engage them seriously.
+
+**Future Directions: The PhD Extension (400–600 words)**
+How does this project become a dissertation chapter? Name the three directions of extension (multiple mechanisms, multiple datasets, methodological or theoretical contribution). Be specific about which extension you find most intellectually compelling and why.
+
+---
+
+# Discussion Questions
+
+1. Vaisey (2009), Kiley and Vaisey (2020), and Kozlowski et al. (2019) are three papers that the field widely recognizes as important. What do they share methodologically? What do they share theoretically? What does this tell us about what the field currently values?
+
+2. The field's three unsolved problems — measurement of nondeclarative culture, multi-level mechanisms, and cultural change — have been recognized for over a decade. Why have they not been solved? What would it take — in terms of data, methods, theory, and field organization — to make progress on each?
+
+3. The two-sentence position statement ("I study X using Y on Z to show that W, advancing the field by V") seems simple. But doctoral students often struggle to produce it. What makes it difficult? What intellectual moves are required to produce a genuinely original two-sentence claim?
+
+4. The publication timeline described in Section 4 shows that the typical path from MA thesis to published paper takes 2–3 years. Does this timeline create incentives that distort the sociology of knowledge — pushing researchers toward more publishable topics, safer methods, and more incremental claims? How should early-career researchers navigate this tension?
+
+5. Computational methods — word embeddings, topic models, NLP-based attitude extraction — are increasingly common in cultural sociology. Do these methods bring cultural sociology closer to the theoretical constructs it cares about (schemas, schemas, habitus, symbolic boundaries), or do they operationalize different constructs (public discourse patterns, text statistics) and risk conflating them with cognitive or dispositional phenomena?
+
+---
+
+# Research Development (Track C) {.unnumbered}
+
+## Capstone Research Presentation Preparation
+
+The final Research Development activity is to complete your capstone presentation and submit the full paper. Use the following checklist to self-evaluate before submission:
+
+```{r capstone-checklist, echo=FALSE}
+checklist <- data.frame(
+  Section = c(
+    "Abstract",
+    "Literature Review",
+    "Theoretical Framework",
+    "Data and Operationalization",
+    "Analytic Plan",
+    "Preliminary Analysis",
+    "Limitations",
+    "Future Directions",
+    "Citations with DOIs",
+    "R code reproducible",
+    "Figures (ggplot2)",
+    "Tables (knitr::kable)",
+    "Pre-registration filed",
+    "Word count 7,000–10,000",
+    "Two-sentence position statement"
+  ),
+  Requirement = c(
+    "250 words; states theory, data, method, findings, contribution",
+    "1,500–2,000 words; 12–18 DOI-cited sources",
+    "800–1,200 words; mechanism stated; empirical predictions generated",
+    "800–1,200 words; all four validity types addressed",
+    "600–1,000 words; pre-registration format; model notation written out",
+    "1,000–1,500 words; ≥2 figures, ≥1 table",
+    "500–800 words; ≥3 limitations, each with threat + response",
+    "400–600 words; PhD extension specified",
+    "All empirical claims cite DOI-linked sources",
+    "All R chunks run without error; set.seed(42)",
+    "≥2 ggplot2 figures with theme_minimal()",
+    "≥1 knitr::kable() table",
+    "Filed at OSF; URL included in paper",
+    "Within range (excluding code chunks)",
+    "Written and clearly stated in introduction"
+  ),
+  Status = rep("[ ] Not yet", 15)
+)
+knitr::kable(checklist,
+  caption = "Capstone Self-Evaluation Checklist",
+  col.names = c("Section / Requirement","Specification","Status"))
+```
+
+---
+
+# Key Readings and the Field's Canon {.unnumbered}
+
+The following represents the essential reading list for a cultural and cognitive sociologist in 2025–2026. A researcher who has genuinely mastered these works — not just read them, but understood their methods, tested their claims, and positioned their own work in relation to them — is ready for doctoral-level independent research.
+
+```{r final-canon, echo=FALSE}
+canon <- data.frame(
+  Category = c(
+    "Foundational Theory",
+    "Foundational Theory",
+    "Foundational Theory",
+    "Boundary Theory",
+    "Dual-Process Empirics",
+    "Dual-Process Empirics",
+    "Measurement: Moral Culture",
+    "Measurement: Moral Culture",
+    "Taste and Stratification",
+    "Taste and Stratification",
+    "Cultural Change",
+    "Belief Networks",
+    "Computational Methods",
+    "Methods Integration"
+  ),
+  Citation = c(
+    "Bourdieu (1984), *Distinction*",
+    "Swidler (1986), 'Culture in Action,' *ASR*",
+    "Sewell (1992), 'Theory of Structure,' *AJS*",
+    "Lamont & Molnár (2002), *Annual Review of Sociology*",
+    "Vaisey (2009), *ASR*",
+    "Kiley & Vaisey (2020), *ASR*",
+    "Graham et al. (2011), *JPSP*",
+    "Iurino & Saucier (2020), *Psychological Assessment*",
+    "Peterson & Kern (1996), *ASR*",
+    "Savage et al. (2013), *Sociology*",
+    "Kiley & Vaisey (2020), *ASR*",
+    "Boutyline & Vaisey (2017), *AJS*",
+    "Kozlowski et al. (2019), *ASR*",
+    "Lizardo et al. (2016), *Sociological Theory*"
+  ),
+  DOI = c(
+    "Harvard UP",
+    "10.2307/2095521",
+    "10.1086/229967",
+    "10.1146/annurev.soc.28.110601.141107",
+    "10.1177/0003122409338765",
+    "10.1177/0003122420921135",
+    "10.1037/a0021847",
+    "10.1037/pas0000823",
+    "10.2307/2096460",
+    "10.1177/0038038513481128",
+    "10.1177/0003122420921135",
+    "10.1086/692761",
+    "10.1177/0003122419877135",
+    "10.1177/0735275116665479"
+  )
+)
+knitr::kable(canon,
+  caption = "The Field's Canon: Essential Reading for Cultural and Cognitive Sociology",
+  col.names = c("Category","Citation","DOI / Source"))
+```
+
+---
+
+*This course has moved from the theoretical foundations of cultural sociology through the cognitive revolution in the discipline, through the quantitative methods required to test cultural claims rigorously, to the research design integration and capstone synthesis of this final module. The student who has worked through all fifteen modules — who has run the code, written the exercises, engaged the discussion questions, and built their research design incrementally — is prepared to contribute to a field that is simultaneously theoretically rich, methodologically demanding, and empirically consequential.*
+
+*The field's hardest problems remain unsolved. The measurement of nondeclarative culture, the multi-level mechanisms connecting cultural structure to individual cognition, the dynamics of cultural change — these are the problems that define the next generation of cultural and cognitive sociology. They are problems that are, in principle, tractable. What they require is the combination of theoretical rigor, methodological sophistication, and intellectual patience that this course has aimed to develop. The rest is work.*
+
+```{r session-info-final, echo=FALSE}
+cat("=== Session Information ===\n")
+sessionInfo()
+```

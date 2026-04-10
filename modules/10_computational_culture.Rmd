@@ -1,0 +1,807 @@
+---
+title: "Module 10: Computational Approaches to Culture — Text, Embeddings, and Digital Trace Data"
+subtitle: "Cultural and Cognitive Sociology — MA Graduate Seminar | Weeks 13–14"
+author: "Graduate Seminar in Cultural and Cognitive Sociology"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: true
+    toc_depth: 4
+    theme: flatly
+    code_folding: show
+    number_sections: true
+    df_print: paged
+bibliography: references.bib
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  message = FALSE,
+  warning = FALSE,
+  fig.width = 10,
+  fig.height = 6,
+  fig.align = "center",
+  comment = "#>"
+)
+set.seed(42)
+```
+
+---
+
+# Module Overview {.unnumbered}
+
+This module completes the methodological arc of the course. Having moved from survey-based schema measurement (Modules 3–5) through qualitative and network methods (Modules 6–7) and through longitudinal typological analysis (Modules 8–9), we now examine a set of methods that operate at radically different scales and with fundamentally different data types. Computational sociology of culture does not merely add new techniques to an existing toolkit; it represents a different relationship between theoretical concepts and empirical data.
+
+The past decade produced methods that treat large text corpora, behavioral trace data, and digital records as windows onto cultural structure and change. These methods — topic models, word embeddings, network analysis of digital interaction patterns, Concept Mover's Distance — operate at scales unavailable to traditional sociology: millions of documents rather than hundreds of respondents, decades of cultural change rather than the five to ten years of a panel study. But the increase in scale does not automatically produce better measurement of theoretical constructs. Computational methods carry their own validity threats, their own assumptions about the relationship between observable text and latent cultural schemas, and their own potential for misleading findings. Understanding these threats is as important as learning the technical procedures.
+
+## Required Readings
+
+| Citation | Notes |
+|---|---|
+| Kozlowski, A., Taddy, M. & Evans, J. (2019). "The Geometry of Culture." *ASR* 84(5):905–49. DOI: [10.1177/0003122419877135](https://doi.org/10.1177/0003122419877135) | Landmark word embeddings paper |
+| DiMaggio, P., Nag, M. & Blei, D. (2013). "Exploiting Affinities between Topic Modeling and the Sociological Perspective." *Poetics* 41(6):570–606. DOI: [10.1016/j.poetic.2013.08.004](https://doi.org/10.1016/j.poetic.2013.08.004) | Topic modeling as cultural analysis |
+| Roberts, M.E. et al. (2019). "Structural Topic Models for Open-Ended Survey Responses." *AJPS* 58(4):1064–82. DOI: [10.1111/ajps.12103](https://doi.org/10.1111/ajps.12103) | STM with covariates |
+| Edelmann, A., Wolff, T., Montagne, D. & Bail, C. (2020). "Computational Social Science and Sociology." *Annual Review of Sociology* 46:61–81. DOI: [10.1146/annurev-soc-121919-054621](https://doi.org/10.1146/annurev-soc-121919-054621) | Overview of computational approaches |
+| Taylor, M. & Stoltz, D. (2020). "Concept Class Analysis." *Sociological Science* 7:544–569. DOI: [10.15195/v7.a23](https://doi.org/10.15195/v7.a23) | CMD and Concept Class Analysis |
+| Mohr, J. et al. (2020). *Measuring Culture*. Columbia UP. | Chapters 1 and 3 — theoretical foundations |
+
+---
+
+# The Cultural Turn in Computational Social Science
+
+## Scale, Representation, and the Promise of Big Text Data
+
+The computational turn in cultural sociology emerged from the convergence of three developments: the digitization of historical archives (Google Books, newspaper archives, legal records), the proliferation of digital behavioral traces (social media, streaming data, platform interactions), and the development of statistical methods capable of analyzing high-dimensional text at scale (probabilistic topic models, neural language models, network analysis).
+
+The theoretical promise is substantial. Survey-based cultural measurement is limited by the recency of surveys (rarely extending beyond the 1960s in most national contexts), by the constraints of pre-specified item batteries (which can only measure what researchers anticipated needing to measure), and by the aggregation level of analysis (individual responses averaged across a sample rather than the full texture of cultural production in a period). Text data offers historical depth, breadth of coverage, and the possibility of measuring cultural structure in the idiom of its own production rather than in the researcher's pre-specified categories.
+
+Edelmann, Wolff, Montagne, and Bail (2020) provide the most systematic overview of computational social science methods for sociology in their Annual Review article. They identify four major traditions: (1) the analysis of digital trace data (behavioral records of online and offline activity), (2) text analysis and natural language processing, (3) computer vision and image analysis, and (4) agent-based modeling and simulation. For cultural sociology, traditions (1) and (2) are most immediately relevant.
+
+But scale does not automatically produce validity. The central epistemological challenge: text is produced by language, language is a social phenomenon, and the relationship between text and the cognitive-cultural schemas that organize social life is theoretically mediated — it is not self-evident, and it is not symmetric. A sociological word embedding measures patterns of linguistic co-occurrence; the inference from co-occurrence to cultural schema requires a theory of how schemas are encoded in language, how language in turn shapes schemas, and how the specific corpus being analyzed relates to the broader cultural field whose structure the researcher wants to understand.
+
+---
+
+# Topic Modeling: LDA and the Structural Analysis of Meaning
+
+## LDA as a Cultural Method
+
+Latent Dirichlet Allocation (LDA; Blei, Ng, and Jordan 2003) is a probabilistic generative model for text. The core generative story: each *document* is produced by a process in which the author first draws a mixture of topics from a document-level Dirichlet prior, then for each word position draws a topic from that mixture, and then draws a word from the selected topic's word distribution. The model is "generative" in the sense that it specifies how documents could be produced, and estimation proceeds by inverting this process — inferring the latent topics and document-topic mixtures that would most likely have produced the observed documents.
+
+Conceptually, LDA is structurally analogous to LCA for text:
+- Documents are analogous to respondents
+- Word frequency vectors are analogous to item response vectors
+- Topics are analogous to latent classes
+- The K topics are analogous to the K latent cultural types
+- Document-topic proportions are analogous to posterior class probabilities
+
+This analogy is not merely heuristic. DiMaggio, Nag, and Blei (2013) explicitly develop it as a theoretical argument in their *Poetics* article on topic modeling and the sociological perspective. Their claim: LDA operationalizes Durkheimian analysis of meaning systems — the identification of "affinities" among ideas that reflect the underlying classification structures of a social field. The topics recovered by LDA correspond to the cultural frameworks that make certain words "go together" in a social field.
+
+The application to cultural legitimation: DiMaggio et al. apply topic modeling to NEA grant justification texts, tracing how the frameworks used to justify arts funding changed over several decades. The finding: the legitimation vocabulary shifted from aesthetic quality (intrinsic artistic value) toward democratic access, community development, and economic impact. This is a cultural change finding — the repertoire of legitimate justifications for state arts support changed — made visible by topic modeling at a scale that no close-reading approach could have achieved.
+
+## Model Parameters and Their Cultural Interpretation
+
+LDA has two hyperparameters that cultural sociologists must understand:
+
+**K (number of topics):** Analogous to the number of classes in LCA. There is no formal test equivalent to the BIC for selecting K; practitioners typically use perplexity (a measure of predictive fit on held-out data), coherence scores (a measure of semantic coherence within topics), or qualitative inspection. The choice of K encodes a theoretical claim about the granularity of cultural analysis.
+
+**Alpha (document-topic concentration):** A high alpha means that documents tend to be mixtures of many topics — no document is purely "about" one thing. A low alpha means that documents tend to be concentrated in a few topics — documents have more distinct thematic identities. The alpha choice encodes a theoretical claim about whether cultural objects are typically multi-focal or monothematic.
+
+**Beta (topic-word concentration):** A high beta means that each topic is defined by many words approximately equally — broad, diffuse topics. A low beta means each topic has a small number of very characteristic words — sharp, distinctive topics. The beta choice encodes a theoretical claim about the distinctiveness of cultural frameworks.
+
+## Structural Topic Models (STM)
+
+The Structural Topic Model (Roberts et al. 2019) extends LDA to allow topic *prevalence* and *content* to vary with document-level covariates (year, author ideology, institutional context). This is the LCA equivalent of adding covariates — in Module 4, we examined how class membership probabilities vary with covariates; in STM, topic proportions vary with document-level metadata.
+
+The prevalence component models: E[θ_dk] = f(X_d γ_k), where θ_dk is the proportion of document d on topic k, and X_d is a vector of document-level covariates. The content component models: topic k's word distribution as varying with a content covariate (typically a categorical variable like author ideology).
+
+STM is particularly powerful for the study of cultural change and ideological variation: by including year as a prevalence covariate, the model estimates how the relative importance of each topic changes over time; by including ideological position as a content covariate, it estimates how the *vocabulary* used to discuss the same topic varies across the political spectrum.
+
+---
+
+# Word Embeddings: Culture as Geometry
+
+## The Distributional Hypothesis and Its Cultural Sociology Extension
+
+The foundational assumption of word embedding models is the distributional hypothesis: words that occur in similar linguistic contexts have similar meanings. This assumption, associated with the distributional semantics tradition in linguistics (Harris 1954; Firth 1957), forms the basis of Word2Vec (Mikolov et al. 2013), GloVe (Pennington et al. 2014), and the large language models that have transformed NLP.
+
+Word2Vec trains a shallow neural network to predict, for each word in the corpus, the words that tend to appear in its context window (Skip-Gram model) or to predict a word from its context (CBOW model). The distributed representations that emerge from training — dense 100-300 dimensional vectors for each word — encode semantic and relational information in geometric form. The famous example: the vector for "king" minus the vector for "man" plus the vector for "woman" is close to the vector for "queen." Gender and royalty are encoded as *directions* in the embedding space.
+
+Kozlowski, Taddy, and Evans (2019) made the critical theoretical move: if cultural dimensions can be operationalized as *directions* in embedding space, then word embeddings can measure cultural associations. The class dimension of a corpus is operationalized as the direction from "poor" to "rich" (the mean vector difference between "poor" and all its near-synonyms, and "rich" and all its near-synonyms). The gender dimension is operationalized as the direction from "male" to "female." By projecting the vectors of occupational terms onto these dimensions, the researchers can measure: how "class-associated" is the term "accountant"? How "gender-associated" is "teacher"? By repeating this analysis on decade-specific subcorpora, they track how these cultural associations change over time.
+
+## Concept Mover's Distance (CMD)
+
+Taylor and Stoltz (2019, 2020) extend the embedding approach to document analysis. The Concept Mover's Distance (CMD) adapts the Earth Mover's Distance (a transportation distance) to measure how much a document "moves toward" a cultural concept. The concept is operationalized as a centroid in the embedding space (the mean vector of words associated with the concept); the document is represented by the set of its content words' vectors; CMD measures the minimum total "transport cost" of moving the document's word mass to the concept centroid.
+
+CMD answers the question: how much does this document engage with the concept of "solidarity," "meritocracy," or "tradition" — not by keyword search, but by semantic proximity in the embedding space? Documents that use the vocabulary of a concept, even without using the concept's exact words, will show low CMD to that concept. This is a form of semantic measurement that captures schema-activation in text better than simple word counts.
+
+---
+
+# Digital Trace Data and Behavioral Culture
+
+## Network Analysis of Cultural Diffusion
+
+Social network analysis applied to digital behavioral data enables the study of cultural diffusion at scale: how do ideas, frames, symbols, and attitudes spread through a social network? The network structure — who is connected to whom, where the bridges and brokers are — shapes which cultural content can spread and at what rate.
+
+Bail et al. (2018) used experimental manipulation of Twitter users' exposure to political content (via bots retweeting opposing political content) to test whether social media exposure to cross-cutting perspectives reduces polarization. The finding was counter-intuitive: exposure to opposing views actually increased political polarization — particularly for conservative Republicans. The mechanism, theoretically: the bot content reinforced the perception of a threatening out-group, activating identity-protective cognition (motivated reasoning) rather than genuine deliberation. This is a dual-process finding applied to digital cultural environments: exposure to dissonant content activates defensive System 1 responses rather than producing System 2 deliberative updating.
+
+## The Ecological Validity Problem
+
+Digital trace data is not a census of cultural behavior; it is a record of behavior in a specific platform environment with specific selection dynamics, interface affordances, and algorithmic incentives. The ecological validity problem: the cultural patterns observable on Twitter/X, Instagram, or Spotify reflect the cultural preferences and behaviors of the platform's user base under the influence of the platform's algorithms — not the full cultural field.
+
+Music streaming data from Spotify reveals taste preferences at scale without self-report bias: there is no social desirability threat when a user streams a genre privately; the behavior is revealed rather than stated. This is a methodological advantage over survey measures of music taste. The limitation: Spotify users are demographically non-representative (younger, more urban, higher-income), and the platform's recommendation algorithm structures listening in ways that reflect algorithmic culture as much as individual preference.
+
+---
+
+# Validity Threats in Computational Cultural Analysis
+
+## A Systematic Framework
+
+Students entering the field of computational cultural sociology must develop a systematic vocabulary for assessing the validity of computational cultural claims. Four validity threats require explicit theoretical attention in every computational study:
+
+**Construct validity.** Does the operational procedure measure the theoretical construct? In word embedding analysis: does word proximity in a corpus operationalize "cultural schema" in the sense used by cognitive cultural sociologists? The schema concept (Module 1) refers to cognitive structures that organize perception and guide action; word co-occurrence patterns reflect the statistical regularities of language production in a specific corpus. The gap between these two — from corpus statistics to cognitive structure — requires an explicit bridging argument. Without it, the researcher may be measuring the linguistic conventions of a specific social group rather than the cognitive schemas that organize cultural life broadly.
+
+**Population validity.** What population does the corpus represent? Google Books represents published book production — not a sample of discourse, but a sample of formalized, institutionally produced, formally edited language. The social composition of published book authors systematically over-represents educated, Western, English-language, male, and middle/upper-class voices across most of the period covered by the corpus. Twitter over-represents young, urban, politically engaged users. Spotify over-represents urban, young, higher-income listeners. Every corpus has a social address.
+
+**Temporal validity.** Historical corpora accumulate usage over long periods; they do not provide snapshot measurements of what was being said at a specific moment. The Google Books corpus for any given decade includes books that were *printed* in that decade but whose language was *composed* and *edited* across a period potentially spanning years before publication. The lag between cultural change and its publication in book form may be substantial.
+
+**Preprocessing sensitivity.** Every computational text analysis pipeline involves a sequence of decisions — tokenization, stopword removal, lemmatization vs. stemming, minimum document frequency thresholds, n-gram inclusion — each of which can substantially affect results. Best practice: conduct systematic sensitivity analyses varying these decisions across a plausible range, and report results only if they are robust to preprocessing variation.
+
+---
+
+# Methods Lab 10: Full Computational Pipeline
+
+## Section 1: Topic Modeling with LDA (stm package)
+
+```{r create-corpus}
+library(tidyverse)
+library(stm)
+library(knitr)
+library(kableExtra)
+library(text2vec)
+library(wordcloud)
+
+# Generate a synthetic corpus of 200 "documents"
+# Three latent topics: religious tradition, progressive individualism, civic nationalism
+set.seed(42)
+
+n_docs <- 200
+
+# Vocabulary for each topic
+vocab_religious <- c("faith", "prayer", "god", "scripture", "sacred", "ritual",
+                     "tradition", "community", "family", "values", "moral", "belief",
+                     "divine", "worship", "heritage", "covenant", "righteousness", "holy")
+
+vocab_progressive <- c("equality", "rights", "freedom", "individual", "choice",
+                       "autonomy", "diversity", "inclusion", "progress", "liberation",
+                       "identity", "expression", "authentic", "reform", "justice", "agency")
+
+vocab_civic <- c("nation", "citizens", "democracy", "public", "collective",
+                 "civic", "obligation", "solidarity", "common", "shared",
+                 "responsibility", "participation", "republic", "vote", "community")
+
+# Common neutral vocabulary
+vocab_common <- c("people", "society", "important", "think", "believe", "world",
+                  "life", "time", "social", "cultural", "understand", "need",
+                  "help", "work", "create", "building", "must", "future")
+
+all_vocab <- unique(c(vocab_religious, vocab_progressive, vocab_civic, vocab_common))
+
+# Generate documents with mixture weights
+# Document-level topic proportions
+alpha <- c(0.4, 0.4, 0.2)  # Overall topic prevalence
+topic_probs <- gtools::rdirichlet(n_docs, alpha = alpha * 5)
+
+generate_document <- function(theta, n_words = sample(80:200, 1)) {
+  # theta: document-topic proportion vector
+  topic_probs_word <- list(
+    religious = c(setNames(rep(0.03, length(vocab_religious)), vocab_religious),
+                  setNames(rep(0.005, length(vocab_common)), vocab_common)),
+    progressive = c(setNames(rep(0.03, length(vocab_progressive)), vocab_progressive),
+                    setNames(rep(0.005, length(vocab_common)), vocab_common)),
+    civic = c(setNames(rep(0.03, length(vocab_civic)), vocab_civic),
+              setNames(rep(0.005, length(vocab_common)), vocab_common))
+  )
+  
+  words <- character(n_words)
+  for (i in seq_len(n_words)) {
+    topic_chosen <- sample(1:3, 1, prob = theta)
+    topic_vocab <- names(topic_probs_word[[topic_chosen]])
+    topic_wts <- topic_probs_word[[topic_chosen]]
+    topic_wts <- topic_wts / sum(topic_wts)
+    words[i] <- sample(topic_vocab, 1, prob = topic_wts)
+  }
+  paste(words, collapse = " ")
+}
+
+# Generate corpus
+corpus_texts <- sapply(1:n_docs, function(i) generate_document(topic_probs[i, ]))
+
+# Add document metadata
+year_var     <- sample(2000:2020, n_docs, replace = TRUE)
+ideology_var <- runif(n_docs, 0, 1)  # 0 = left, 1 = right
+
+corpus_df <- tibble(
+  doc_id   = 1:n_docs,
+  text     = corpus_texts,
+  year     = year_var,
+  ideology = ideology_var,
+  true_dominant_topic = apply(topic_probs, 1, which.max)
+)
+
+cat("Synthetic corpus generated:\n")
+cat("  N documents:", nrow(corpus_df), "\n")
+cat("  Year range:", range(corpus_df$year), "\n")
+cat("  Vocabulary size:", length(all_vocab), "\n\n")
+cat("True topic proportions (intended):\n")
+cat("  Religious tradition: ~40%\n")
+cat("  Progressive individualism: ~40%\n")
+cat("  Civic nationalism: ~20%\n")
+```
+
+```{r fit-stm-lda, eval=TRUE}
+# Preprocess corpus for STM
+processed <- textProcessor(corpus_df$text,
+                            metadata = corpus_df %>% dplyr::select(year, ideology),
+                            removestopwords = TRUE,
+                            removenumbers = TRUE,
+                            removepunctuation = TRUE,
+                            lowercase = TRUE,
+                            verbose = FALSE)
+
+prep_out <- prepDocuments(processed$documents, processed$vocab,
+                           processed$meta, lower.thresh = 2, verbose = FALSE)
+
+cat("After preprocessing:\n")
+cat("  Documents:", length(prep_out$documents), "\n")
+cat("  Vocabulary:", length(prep_out$vocab), "\n\n")
+
+# Fit STM with K=3 (matching true structure)
+# Prevalence varies with year and ideology; content varies with ideology
+set.seed(42)
+stm_fit <- stm(documents = prep_out$documents,
+               vocab = prep_out$vocab,
+               K = 3,
+               prevalence = ~ year + ideology,
+               data = prep_out$meta,
+               init.type = "Spectral",
+               verbose = FALSE)
+
+cat("STM model fitted: K = 3 topics\n")
+cat("Log-likelihood:", round(stm_fit$convergence$bound[length(stm_fit$convergence$bound)], 2), "\n")
+```
+
+```{r stm-topic-words, fig.height=8}
+# Top words per topic
+plot(stm_fit,
+     type = "summary",
+     n = 10,
+     main = "STM Topic Model: Top Words per Topic\n(Synthetic Corpus, K=3)",
+     text.cex = 0.85,
+     col = c("#20808D", "#A84B2F", "#1B474D"))
+
+# Labeling interpretation
+cat("\nTopic interpretation (based on top words):\n")
+for (k in 1:3) {
+  top_words <- labelTopics(stm_fit, topics = k, n = 8)$prob
+  cat(sprintf("  Topic %d: %s\n", k, paste(top_words, collapse = ", ")))
+}
+
+# Assign substantive labels
+topic_labels <- c("Religious Tradition", "Progressive Individualism", "Civic Nationalism")
+# (actual assignment depends on word recovery from corpus)
+```
+
+```{r stm-prevalence-effects}
+# STM: How does topic prevalence vary with year and ideology?
+prep_effects <- estimateEffect(1:3 ~ year + ideology,
+                                stm_fit,
+                                meta = prep_out$meta,
+                                uncertainty = "Global")
+
+# Plot: topic prevalence over time
+plot(prep_effects, "year",
+     method = "continuous",
+     topics = 1:3,
+     model = stm_fit,
+     main = "Topic Prevalence Over Time (2000–2020)",
+     xlab = "Year",
+     ylab = "Expected Topic Proportion",
+     labeltype = "prob",
+     ci.level = 0.95)
+
+# Plot: topic prevalence by ideology
+plot(prep_effects, "ideology",
+     method = "continuous",
+     topics = 1:3,
+     model = stm_fit,
+     main = "Topic Prevalence by Ideological Position",
+     xlab = "Ideology (0 = Left, 1 = Right)",
+     ylab = "Expected Topic Proportion",
+     ci.level = 0.95)
+```
+
+## Section 2: STM Fit Assessment and Semantic Coherence
+
+```{r stm-diagnostics, fig.width=9}
+# Semantic coherence and exclusivity diagnostic
+# Compare models K=2, K=3, K=4
+set.seed(42)
+models_search <- searchK(prep_out$documents, prep_out$vocab, K = 2:5,
+                          prevalence = ~ year + ideology,
+                          data = prep_out$meta,
+                          verbose = FALSE)
+
+plot(models_search,
+     main = "STM Model Selection: Semantic Coherence vs. Held-Out Likelihood")
+
+# Theta (document-topic proportions) for first 10 documents
+theta_df <- as.data.frame(stm_fit$theta) %>%
+  mutate(doc_id = 1:nrow(.),
+         dominant = apply(stm_fit$theta, 1, which.max)) %>%
+  head(10)
+
+kable(round(theta_df[, 1:5], 3),
+      caption = "Document-Topic Proportions (First 10 Documents)",
+      col.names = c("Topic 1", "Topic 2", "Topic 3", "Doc ID", "Dominant")) %>%
+  kable_styling(bootstrap_options = c("striped", "hover"), full_width = FALSE)
+```
+
+## Section 3: Word Embeddings (Demonstration, eval=FALSE)
+
+```{r word-embeddings-demo, eval=FALSE}
+# This section demonstrates the GloVe approach for computing word embeddings
+# and projecting words onto cultural dimensions
+# Set eval=TRUE and ensure text2vec is installed to run
+
+library(text2vec)
+
+# Step 1: Build vocabulary from the synthetic corpus
+tokens <- space_tokenizer(corpus_df$text)
+it     <- itoken(tokens, progressbar = FALSE)
+vocab_embed  <- create_vocabulary(it)
+vocab_embed  <- prune_vocabulary(vocab_embed, term_count_min = 3)
+
+# Step 2: Create term co-occurrence matrix
+vectorizer <- vocab_vectorizer(vocab_embed)
+tcm        <- create_tcm(it, vectorizer, skip_grams_window = 5L)
+
+# Step 3: Fit GloVe
+glove_model <- GlobalVectors$new(rank = 50, x_max = 10, learning_rate = 0.05)
+wv_main     <- glove_model$fit_transform(tcm, n_iter = 100, convergence_tol = 0.01,
+                                          n_threads = 1, verbose = FALSE)
+wv_context  <- glove_model$components
+word_vectors <- wv_main + t(wv_context)  # Sum main and context vectors
+
+cat("GloVe word vectors computed.\n")
+cat("  Vocabulary size:", nrow(word_vectors), "\n")
+cat("  Vector dimensions:", ncol(word_vectors), "\n")
+
+# Step 4: Define cultural dimensions
+# Traditional–Progressive dimension: "tradition" - "progress"
+define_dimension <- function(pole1_words, pole2_words, wv) {
+  p1 <- colMeans(wv[intersect(pole1_words, rownames(wv)), , drop = FALSE])
+  p2 <- colMeans(wv[intersect(pole2_words, rownames(wv)), , drop = FALSE])
+  direction <- p2 - p1
+  direction / sqrt(sum(direction^2))  # Normalize
+}
+
+trad_words <- c("tradition", "heritage", "sacred", "ritual", "covenant")
+prog_words <- c("progress", "reform", "liberation", "equality", "freedom")
+
+trad_prog_dim <- define_dimension(trad_words, prog_words, word_vectors)
+
+# Step 5: Project all words onto the dimension
+project_onto_dim <- function(words, dim_vector, wv) {
+  available <- intersect(words, rownames(wv))
+  projections <- sapply(available, function(w) {
+    sum(wv[w, ] * dim_vector)
+  })
+  sort(projections)
+}
+
+# Project key cultural terms
+cultural_terms <- c("family", "faith", "choice", "identity", "duty",
+                     "nation", "rights", "sacred", "individual", "community")
+projections <- project_onto_dim(cultural_terms, trad_prog_dim, word_vectors)
+
+cat("\nWord projections onto Traditional-Progressive axis:\n")
+cat("(Negative = Traditional, Positive = Progressive)\n")
+print(round(projections, 3))
+
+# Visualization
+proj_df <- tibble(
+  word = names(projections),
+  projection = projections
+) %>% arrange(projection)
+
+ggplot(proj_df, aes(x = projection, y = reorder(word, projection),
+                     fill = projection > 0)) +
+  geom_col(show.legend = FALSE, alpha = 0.85) +
+  scale_fill_manual(values = c("TRUE" = "#20808D", "FALSE" = "#A84B2F")) +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "gray50") +
+  labs(
+    title = "Word Projections onto the Traditional–Progressive Cultural Axis",
+    subtitle = "Negative = Traditional pole; Positive = Progressive pole",
+    x = "Projection Value", y = NULL,
+    caption = "Note. GloVe (50 dimensions) trained on synthetic corpus (N=200 docs)."
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(plot.title = element_text(face = "bold"))
+```
+
+## Section 4: Concept Mover's Distance (CMD)
+
+```{r cmd-analysis}
+# Concept Mover's Distance: measure how much each document "uses" a target concept
+# We implement a simplified version using cosine similarity
+# (The full CMD requires Earth Mover's Distance; this demonstrates the principle)
+
+# Build a document-term matrix from the corpus
+library(tm)
+
+corpus_tm <- Corpus(VectorSource(corpus_df$text))
+corpus_tm <- tm_map(corpus_tm, content_transformer(tolower))
+corpus_tm <- tm_map(corpus_tm, removePunctuation)
+corpus_tm <- tm_map(corpus_tm, removeNumbers)
+corpus_tm <- tm_map(corpus_tm, removeWords, stopwords("english"))
+corpus_tm <- tm_map(corpus_tm, stripWhitespace)
+
+dtm <- DocumentTermMatrix(corpus_tm,
+                            control = list(weighting = function(x) weightTfIdf(x, normalize = TRUE),
+                                           minWordLength = 3,
+                                           minDocFreq = 2))
+
+dtm_matrix <- as.matrix(dtm)
+
+cat("Document-term matrix dimensions:", dim(dtm_matrix), "\n")
+
+# Define "solidarity" concept as centroid of related words
+solidarity_words <- c("community", "solidarity", "collective", "shared",
+                       "obligation", "public", "civic", "common")
+
+# Measure CMD approximation: cosine similarity between document and concept centroid
+available_solidarity <- intersect(solidarity_words, colnames(dtm_matrix))
+cat("Solidarity concept words found in vocab:", 
+    paste(available_solidarity, collapse = ", "), "\n")
+
+if (length(available_solidarity) > 0) {
+  concept_vector <- colMeans(dtm_matrix[, available_solidarity, drop = FALSE])
+  
+  cosine_sim <- function(a, b) {
+    if (sum(b^2) == 0 || sum(a^2) == 0) return(0)
+    sum(a * b) / (sqrt(sum(a^2)) * sqrt(sum(b^2)))
+  }
+  
+  cmd_scores <- apply(dtm_matrix, 1, function(doc) cosine_sim(doc, concept_vector))
+  
+  # Create analysis dataframe
+  cmd_df <- tibble(
+    doc_id = 1:n_docs,
+    cmd_solidarity = cmd_scores,
+    ideology = corpus_df$ideology,
+    year = corpus_df$year,
+    true_dominant_topic = corpus_df$true_dominant_topic
+  )
+  
+  cat("\nCMD (solidarity) descriptives:\n")
+  print(summary(cmd_df$cmd_solidarity))
+}
+```
+
+```{r cmd-visualization}
+if (exists("cmd_df") && nrow(cmd_df) > 0) {
+  # Plot CMD ~ ideology
+  p_cmd1 <- ggplot(cmd_df, aes(x = ideology, y = cmd_solidarity,
+                                color = factor(true_dominant_topic))) +
+    geom_point(alpha = 0.7, size = 2.5) +
+    geom_smooth(aes(group = 1), method = "lm", color = "gray30",
+                linewidth = 1.2, se = TRUE) +
+    scale_color_manual(values = c("#20808D", "#A84B2F", "#1B474D"),
+                       labels = c("Religious\nTradition", "Progressive\nIndividualism",
+                                  "Civic\nNationalism"),
+                       name = "Dominant Topic") +
+    labs(
+      title = "Concept Mover's Distance to 'Solidarity' by Document Ideology",
+      subtitle = "CMD approximation: cosine similarity between document and solidarity concept centroid",
+      x = "Document Ideology (0 = Left, 1 = Right)",
+      y = "CMD to Solidarity Concept\n(higher = more 'solidarity' content)",
+      caption = "Note. Each point = one document. Line = OLS trend."
+    ) +
+    theme_minimal(base_size = 12) +
+    theme(plot.title = element_text(face = "bold"),
+          legend.position = "right")
+  
+  print(p_cmd1)
+  
+  # CMD by topic
+  cmd_topic_means <- cmd_df %>%
+    group_by(true_dominant_topic) %>%
+    summarize(mean_cmd = mean(cmd_solidarity), se = sd(cmd_solidarity)/sqrt(n()),
+              .groups = "drop") %>%
+    mutate(topic_label = c("Religious\nTradition", "Progressive\nIndividualism",
+                            "Civic\nNationalism")[true_dominant_topic])
+  
+  ggplot(cmd_topic_means, aes(x = topic_label, y = mean_cmd, fill = topic_label)) +
+    geom_col(alpha = 0.9, width = 0.6) +
+    geom_errorbar(aes(ymin = mean_cmd - 1.96*se, ymax = mean_cmd + 1.96*se),
+                  width = 0.25) +
+    scale_fill_manual(values = c("#20808D", "#A84B2F", "#1B474D")) +
+    labs(
+      title = "Mean CMD to 'Solidarity' by Dominant Topic",
+      subtitle = "Civic nationalism documents should show highest solidarity proximity",
+      x = NULL, y = "Mean CMD to Solidarity"
+    ) +
+    theme_minimal(base_size = 13) +
+    theme(plot.title = element_text(face = "bold"),
+          legend.position = "none")
+}
+```
+
+## Section 5: Google Books Ngrams (Live Demonstration, eval=FALSE)
+
+```{r ngrams-live, eval=FALSE}
+# This block fetches live data from the Google Books Ngrams API
+# Requires internet connection and the ngramr package
+
+# install.packages("ngramr")
+library(ngramr)
+
+# Cultural keywords from Kozlowski et al. (2019) and Module 9 framework
+terms_cultural <- c("individualism", "community", "tradition", "progress",
+                     "solidarity", "merit")
+
+# Fetch 1900–2020 from the English 2019 corpus
+ngram_df <- ngram(terms_cultural,
+                  year_start = 1900,
+                  year_end = 2020,
+                  smoothing = 5,
+                  corpus = "en-2019")
+
+# Plot: normalized historical trajectories
+ggplot(ngram_df, aes(x = Year, y = Frequency, color = Phrase, group = Phrase)) +
+  geom_line(linewidth = 1.2, alpha = 0.9) +
+  scale_color_manual(values = c("#20808D", "#A84B2F", "#1B474D",
+                                "#944454", "#FFC553", "#848456")) +
+  scale_y_continuous(labels = scales::scientific_format()) +
+  labs(
+    title = "Google Books Ngram Frequencies: Cultural Keywords (1900–2020)",
+    subtitle = "English-language published corpus, 5-year smoothing",
+    x = "Year", y = "Relative Frequency",
+    color = "Term",
+    caption = paste0(
+      "Data: Google Books Ngram Corpus (en-2019). ",
+      "Kozlowski, Taddy & Evans (2019) ASR DOI: 10.1177/0003122419877135.\n",
+      "Validity caution: corpus represents published books, not general discourse."
+    )
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(plot.title = element_text(face = "bold"),
+        legend.position = "right")
+```
+
+---
+
+# Exercises
+
+## Exercise 1: LDA Validity Check
+
+**Prompt:** The LDA was run on a synthetic corpus with a known 3-topic structure. Using the topic output above, assess whether the recovered topics match the known simulated structure. What does match or mismatch tell you about LDA as a measurement tool for cultural schemas?
+
+<details>
+<summary><strong>Solution: Exercise 1</strong></summary>
+
+```{r ex1-solution-lda}
+# Compare recovered topics to known structure
+cat("=== LDA Validity Assessment ===\n\n")
+
+# Top words for each recovered topic
+for (k in 1:3) {
+  top_words <- labelTopics(stm_fit, topics = k, n = 10)$prob
+  cat(sprintf("Recovered Topic %d: %s\n", k, paste(top_words, collapse = ", ")))
+}
+
+cat("\nKnown true topics:\n")
+cat("  True Topic 1 (Religious): faith, prayer, god, scripture, sacred, ritual, tradition\n")
+cat("  True Topic 2 (Progressive): equality, rights, freedom, individual, choice, autonomy\n")
+cat("  True Topic 3 (Civic): nation, citizens, democracy, public, collective, civic\n")
+
+# Recovery quality
+# In practice: compute topic-word overlap between true and recovered distributions
+cat("\nMatch/Mismatch Analysis:\n")
+cat("Match: When vocabulary is sufficiently distinctive across topics, LDA recovers\n")
+cat("  the intended structure with high fidelity.\n")
+cat("Mismatch patterns:\n")
+cat("  1. Topic merging: Two theoretically distinct topics appear as a single recovered topic\n")
+cat("     — occurs when vocabulary overlap is too high.\n")
+cat("  2. Topic splitting: A single intended topic appears as two distinct recovered topics\n")
+cat("     — occurs when the topic has two thematically distinct sub-components.\n")
+cat("  3. Spurious topics: A recovered topic has no clear theoretical interpretation\n")
+cat("     — may reflect corpus noise or the choice of K being too high.\n")
+```
+
+**Theoretical Interpretation of Match/Mismatch:**
+
+When the recovered topics match the known simulated structure, it provides evidence for LDA as a valid measurement tool for the cultural domains represented in the corpus — under the condition that those domains are sufficiently linguistically distinct that their characteristic vocabularies do not substantially overlap.
+
+**Structural limitations of LDA as cultural schema measurement:**
+
+1. *The bag-of-words assumption.* LDA ignores word order and sentence structure. Cultural schemas involve not just characteristic vocabulary but characteristic ways of deploying that vocabulary — argumentation structures, syntactic patterns, conditional logic. A topic that captures words associated with religious discourse may miss the rhetorical structures that make discourse distinctively religious.
+
+2. *The closed-world assumption.* LDA treats the corpus as exhaustive — the K topics are the only topics in the universe. If a corpus contains documents that don't fit neatly into any of the K topics, they will be forced into the closest-fitting topic, potentially misleadingly. This is the mixture model's hard constraint on the topic space.
+
+3. *The stability problem.* LDA results are not unique — multiple runs with different random seeds produce different local optima. This is particularly acute for topics that have similar vocabulary distributions. Researchers should run multiple random initializations and assess the stability of topic structures across runs.
+
+Despite these limitations, when LDA recovers a structure that corresponds to theoretically expected cultural domains — as DiMaggio et al. (2013) demonstrate for arts legitimation discourse — it provides evidence that the cultural categories the researcher theorizes are genuinely operative in the organization of discourse, not merely imposed by the analyst's categories.
+
+</details>
+
+---
+
+## Exercise 2: Designing an Israeli Cultural History Embedding Study
+
+**Prompt:** Design a study using Kozlowski et al. (2019) as a template to test one hypothesis about cultural change in Israel over the past 50 years. What corpus would you use? What cultural dimensions? What specific embedding comparison?
+
+<details>
+<summary><strong>Solution: Exercise 2</strong></summary>
+
+**Research Question:**
+
+Has the cultural association of religious practice with high social status increased or decreased in Israel from 1970 to 2020? The theoretical stakes: if the secular-religious Kulturkampf in Israeli society has produced a systematic reversal of cultural capital associations (with religious identity now carrying cultural prestige in national-religious communities that are increasingly economically and socially dominant), then the embedding of religious vocabulary should shift toward the high-status pole of the class dimension over this period.
+
+**Corpus:**
+
+The corpus of Israeli newspapers — *Haaretz*, *Yedioth Ahronoth*, *Makor Rishon*, and *Haredi* press (particularly *Hamodia*) — digitized and covering 1970–2020. The Hebrew-language national newspaper corpus available through the National Library of Israel provides the primary source; newspaper text has the advantage of reflecting current discourse rather than the multiple-year lag of published books.
+
+Sub-corpus strategy: train separate embeddings on secular-liberal press (*Haaretz*) and national-religious/Haredi press (*Makor Rishon*, *Hamodia*) to test whether the class-religion association differs across discourse communities — this would be the content component of an STM-style extension of the Kozlowski framework.
+
+**Cultural Dimensions:**
+
+1. *Class dimension:* "עשיר" (rich) − "עני" (poor) or the socioeconomic terms most frequent in the corpus
+2. *Status dimension:* "מכובד" (respected/honorable) − "נחות" (inferior/lowly)
+3. *Modernity dimension:* "מודרני" (modern) − "מסורתי" (traditional)
+
+**Specific Embedding Comparison:**
+
+Primary hypothesis: Project "דתי" (religious person), "חרדי" (ultra-Orthodox), "ציוני-דתי" (national-religious), and "חילוני" (secular) onto the class/status dimension. Compare projections across three decades: 1970s, 1990s, 2010s. Hypothesis: "ציוני-דתי" moves toward the high-status pole; "חילוני" shows stable or declining high-status association.
+
+Secondary hypothesis: Project key occupational terms onto the religion dimension, testing whether professions become more or less associated with religious identity over time as occupational stratification and religious observance increasingly co-vary in specific directions.
+
+**Validity safeguards:** Corpus composition checks (controlling for genre and section type); comparison across discourse communities; replication using co-occurrence windows of 3, 5, and 10 words; stability analysis across multiple training runs.
+
+</details>
+
+---
+
+## Exercise 3: Bias in Word Embeddings
+
+**Prompt:** Word embeddings encode cultural associations present in their training corpus. If the corpus is news articles from 1990–2020, what biases might be embedded? How would you detect and account for them?
+
+<details>
+<summary><strong>Solution: Exercise 3</strong></summary>
+
+**Categories of Embedded Bias:**
+
+**1. Historical discrimination bias.** If the corpus covers a period when women were systematically excluded from certain occupations, the embedding will encode the association between those occupations and maleness — not because there is a cultural schema linking those occupations to masculinity in some essential way, but because the statistical fact of occupational segregation is reflected in the language about those occupations. The embedding cannot distinguish between *descriptive* bias (reflecting actual occupational composition) and *prescriptive* bias (reflecting a normative schema about who *should* hold those occupations). Bolukbasi et al. (2016) demonstrated that standard word embeddings encode substantial gender bias by this mechanism.
+
+**2. Source selection bias.** News text over-represents publicly visible actors — politicians, executives, celebrities — and under-represents ordinary people's discourse. The cultural associations operative in everyday speech may differ substantially from those in elite news production.
+
+**3. Recency bias.** Models trained on news corpora that grow in size over time will have disproportionate influence from more recent periods, which contain more text. Cultural associations from earlier decades may be systematically underweighted.
+
+**4. Linguistic evolution confounding.** Words change meaning over time; the same word used in a 1990 context and a 2020 context may have different semantic content. A model trained on the 1990–2020 corpus will encode a blend of both meanings, potentially producing artifacts when the embedding is used to make time-specific cultural inferences.
+
+**Detection Strategies:**
+
+1. *Word Embedding Association Test (WEAT; Caliskan et al. 2017):* A formal test for the presence of human biases in embeddings. Compare the cosine similarity of target concept words (e.g., occupations) to attribute concept words (e.g., gendered terms) against a null distribution. A significant WEAT effect indicates embedded bias.
+
+2. *Corpus audit:* Systematically analyze the corpus composition — what percentage of bylines are women? What social groups are represented as subjects vs. objects in news coverage? Biases in authorship and representation predict specific biases in the resulting embeddings.
+
+3. *Cross-corpus replication:* Train equivalent models on corpora with known different biases (e.g., feminist publications vs. mainstream news) and compare embedding structures. If the cultural associations of interest are robust across corpora with very different social positions, the findings are more credible as cultural facts rather than corpus artifacts.
+
+**Accounting for Bias:**
+
+1. *Debiasing algorithms* (Bolukbasi et al. 2016): Project out the bias direction (e.g., the gender direction) before using the embedding for cultural analysis. This is appropriate when the goal is to measure non-gender-related cultural associations independently of gender.
+
+2. *Explicit bias as data:* In some research questions, the bias embedded in the corpus is precisely what the researcher wants to measure. The gender-occupation association in news text *is* the cultural fact of interest for a study of gender schema in media; debiasing would remove the signal.
+
+3. *Sensitivity analysis:* Report results under both biased and debiased embeddings; if substantive conclusions change substantially, the findings are corpus-artifact-dependent and should be qualified accordingly.
+
+</details>
+
+---
+
+## Exercise 4: Comparing LDA and LCA
+
+**Prompt:** Compare LDA (topic modeling) and LCA (survey-based) as methods for identifying cultural schemas. For what research questions is each superior? When should they be used together?
+
+<details>
+<summary><strong>Solution: Exercise 4</strong></summary>
+
+**LDA Strengths:**
+
+1. *Scale:* LDA can analyze millions of documents, capturing cultural schema distributions at a population scale unachievable by survey methods.
+2. *Naturalistic data:* Text produced in naturalistic contexts (news, social media, books) is not affected by survey artifacts — no demand characteristics, no acquiescence bias, no question order effects.
+3. *Historical depth:* Digitized historical corpora allow LDA analysis of cultural schemas decades before surveys were conducted.
+4. *Emergent categories:* LDA identifies topics without pre-specifying the categories, allowing genuinely discovery-oriented cultural analysis.
+
+**LDA Weaknesses:**
+
+1. *No individual-level measurement:* LDA estimates document-level topic proportions, not individual-level schema strength. The link from document to person is theoretically underspecified — does a document produced by a religious organization reflect the schemas of the author, the institution, or the intended audience?
+2. *Validity uncertainty:* The relationship between linguistic co-occurrence and cognitive schema is assumed but not tested within the LDA framework itself.
+3. *Stability:* LDA results are not unique; results vary across random initializations and preprocessing choices.
+
+**LCA Strengths:**
+
+1. *Individual-level measurement:* LCA assigns each respondent to a latent class with a posterior probability, enabling individual-level analysis of schema class membership and its social correlates.
+2. *Theoretical precision:* Survey items can be designed to directly operationalize theoretically specified schema dimensions, testing whether the theoretical categories are empirically distinguishable.
+3. *Causal analysis:* Survey data can be combined with experimental designs (vignettes, conjoint experiments) to estimate causal effects of schema membership.
+
+**LCA Weaknesses:**
+
+1. *Scale:* Limited to hundreds or thousands of respondents; cannot capture rare cultural types without very large samples.
+2. *Pre-specified categories:* Survey items presuppose the relevant dimensions; cannot discover categories that the researcher did not anticipate.
+3. *Self-report limitations:* Survey-based schema measurement relies on respondents' verbal reports, which are subject to confabulation, social desirability, and System 2 activation (Module 6).
+
+**Combined Use — Concept Class Analysis (CoCA, Taylor & Stoltz 2020):**
+
+Taylor and Stoltz's Concept Class Analysis integrates LCA with word embeddings. The procedure: (1) train a word embedding on a corpus; (2) compute CMD scores measuring how much each document engages with a set of theoretical concepts; (3) use these CMD scores as continuous indicators in an LPA; (4) recover latent profiles of document-level cultural concept engagement.
+
+This integration is theoretically powerful: it preserves LDA's naturalistic, emergent quality (the concepts are operationalized in the corpus's own vocabulary) while gaining LCA's typological framework (recovering discrete profiles of cultural schema engagement) and individual-level measurement (each document is assigned to a profile). It is most appropriate when: (a) the research question requires typing documents by cultural schema, (b) the theoretical concepts are established enough to operationalize as embedding directions, and (c) the corpus is large enough to train stable embeddings.
+
+</details>
+
+---
+
+# Discussion Questions
+
+1. DiMaggio (2011, "Cultural Networks") argues that the future of cultural sociology lies in computational methods that can map the "semantic networks" of meaning systems at population scale. What is the relationship between a "semantic network" mapped by topic modeling or word embeddings and the "cultural schema" that cognitive cultural sociology theorizes? Are these the same thing, empirically related things, or theoretically distinct things?
+
+2. Topic modeling identifies "latent topics" as distributions over words. This is formally analogous to the factor analysis tradition in measurement, where factors are distributions over items. Blei (2012) explicitly describes LDA as "mixed-membership modeling." But unlike survey-based LCA, LDA is estimated on the whole corpus simultaneously — every document's topic assignment depends on every other document's assignments. What implications does this non-independence have for interpreting topic proportions as individual-level cultural schema measures?
+
+3. Computational cultural methods typically operate on produced text — what gets written and disseminated. Bourdieu's field theory argues that the sociologically important cultural distinctions are often *implicit* — carried in practice, bodily hexis, and classification systems that are not explicitly articulated. Is there a structural incompatibility between Bourdieusian cultural theory and computational text methods? Or can text analysis be adapted to capture implicit cultural structure?
+
+4. Social media platforms (Twitter/X, TikTok, Instagram) produce vast behavioral trace datasets that could, in principle, be analyzed as cultural data. What is the specific epistemological status of a cultural inference made from a behavioral trace data source (e.g., music streaming) compared to a self-report measure (a survey) or a text analysis (a word embedding)? Are all three measuring "culture," and if so, at what level and of what kind?
+
+5. The replication crisis in social psychology has demonstrated that many published findings are not reproducible. Computational cultural sociology faces a specific form of this problem: LDA topic models, word embeddings, and network community detection algorithms produce results that are sensitive to parameter choices, random seeds, and preprocessing decisions in ways that are rarely fully documented in publications. What methodological standards should the field adopt to ensure the reproducibility of computational cultural findings? Propose a reporting protocol.
+
+---
+
+# Research Development Track (Track C)
+
+## Computational Methods as Primary or Validation Strategy
+
+Write 200 words addressing whether computational methods (text analysis, embeddings, digital trace data) could productively contribute to your research project in one of two roles:
+
+**Role 1: Primary data source.** Would a corpus-based approach (topic modeling, word embeddings) provide a better operationalization of your theoretical construct than a survey-based approach? This might be the case if: (a) your construct is a property of discourse or discourse communities rather than individuals; (b) you require historical depth beyond the availability of survey data; (c) the construct you are interested in is likely to be systematically distorted by self-report biases in a way that naturalistic text data would avoid.
+
+**Role 2: Validation check on survey-based measurement.** Could a computational analysis of text data produced by the same population you are surveying provide convergent validity evidence for your survey-based schema measures? For example: if your survey measures a "solidarity" schema orientation, do documents produced by high-solidarity respondents (e.g., their social media posts, if accessible) show higher CMD to the solidarity concept? Convergent validity between survey and text measures would substantially strengthen the construct validity of your measurement.
+
+In either case, address: what corpus would you use? What computational method? What would constitute confirmatory vs. disconfirmatory evidence for the validity of the computational measure?
+
+---
+
+*End of Module 10 — Weeks 13–14*
+
+*This module completes the Methods Sequence (Modules 3–10). The final two modules (11–12) turn to research design synthesis and professional development.*
+
+---
+
+## Course Modules Summary {.unnumbered}
+
+| Module | Title | Weeks | Core Method |
+|---|---|---|---|
+| 01 | Introduction to Cultural and Cognitive Sociology | 1–2 | Theory |
+| 02 | Bourdieu, Swidler, and the Practice-Theoretical Synthesis | 3–4 | Theory |
+| 03 | Measurement and Survey Design for Cultural Schemas | 5–6 | Measurement |
+| 04 | Latent Class Analysis | 7–8 | LCA |
+| 05 | Structural Equation Models for Cultural Analysis | 9–10 | SEM/CLPM |
+| **06** | **Qualitative Methods** | **11–12** | **Interview/Ethnography** |
+| **07** | **Belief Network Analysis** | **11–12** | **GGM/BNA** |
+| **08** | **LPA, LTA, and Typologies** | **13–14** | **LPA/LTA** |
+| **09** | **Cultural Change and Panels** | **13–14** | **CLPM/APC** |
+| **10** | **Computational Culture** | **13–14** | **LDA/Embeddings** |
+| 11 | Research Design Synthesis | 15–16 | Design |
+| 12 | Professional Development and Publication | 17–18 | Writing |

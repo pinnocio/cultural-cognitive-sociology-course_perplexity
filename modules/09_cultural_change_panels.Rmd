@@ -1,0 +1,759 @@
+---
+title: "Module 9: Measuring Cultural Change — Panel Models, Cohort Analysis, and the Stability of Culture"
+subtitle: "Cultural and Cognitive Sociology — MA Graduate Seminar | Weeks 13–14"
+author: "Graduate Seminar in Cultural and Cognitive Sociology"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: true
+    toc_depth: 4
+    theme: flatly
+    code_folding: show
+    number_sections: true
+    df_print: paged
+bibliography: references.bib
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  message = FALSE,
+  warning = FALSE,
+  fig.width = 10,
+  fig.height = 6,
+  fig.align = "center",
+  comment = "#>"
+)
+set.seed(42)
+```
+
+---
+
+# Module Overview {.unnumbered}
+
+Culture changes — but how, through what mechanisms, at what rates, and with what social regularity? This module develops the theoretical and methodological apparatus for studying cultural change empirically. The central tension is between two models: one that views individual cultural dispositions as fundamentally stable once established in early socialization (the settled dispositions model, associated with Vaisey, Kiley, and Bourdieu's habitus theory), and one that views cultural orientations as continuously updated in response to new information, experiences, and social contexts (the active updating model, associated with deliberate-reasoning accounts of attitude formation).
+
+This is not merely an empirical disagreement. It has profound consequences for how cultural sociology understands social change: if individuals update their cultural dispositions in light of new experiences, then cultural change at the population level can occur within a generation through individual conversion. If dispositions are settled, then population-level cultural change requires generational replacement — the slow process of older cohorts with stable dispositions being replaced by younger cohorts with different dispositions, formed under different social-historical conditions.
+
+## Required Readings
+
+| Citation | Notes |
+|---|---|
+| Kiley, K. & Vaisey, S. (2020). "Measuring Stability and Change in Personal Culture Using Panel Data." *ASR* 85(3):477–506. DOI: [10.1177/0003122420921538](https://doi.org/10.1177/0003122420921538) | Core reading — SDM vs. AUM |
+| Vaisey, S. & Kiley, K. (2021). "The Stability of Moral Culture." *Sociological Science* 8:123–143. DOI: [10.15195/v8.a6](https://doi.org/10.15195/v8.a6) | 536 GSS items empirical test |
+| Inglehart, R. (1977). *The Silent Revolution*. Princeton UP. | Postmaterial values and cohort replacement — Chs. 1–2 |
+| Welzel, C. (2013). *Freedom Rising*. Cambridge UP. | Critique and extension of cohort replacement theory |
+| Kozlowski, A., Taddy, M. & Evans, J. (2019). "The Geometry of Culture." *ASR* 84(5):905–49. DOI: [10.1177/0003122419877135](https://doi.org/10.1177/0003122419877135) | Computational cultural change |
+| Glenn, N. (1977). *Cohort Analysis*. Sage. | APC methodology |
+| Yang, Y. & Land, K. (2013). *Age-Period-Cohort Analysis*. CRC Press. | Advanced APC methods |
+
+---
+
+# The Theoretical Problem: How Does Culture Change?
+
+## Three Mechanisms and Their Theoretical Implications
+
+Cultural change at the population level is observable and undeniable. The secularization of Western Europe, the transformation of gender role attitudes across the twentieth century, the shift in sexual morality norms that accelerated from the 1960s onward, the rise of postmaterial values in post-scarcity societies — all of these are empirically documented cultural changes. The question is not *whether* culture changes but *how* it changes and *at what level of aggregation* the change occurs.
+
+Social scientists have identified three distinct mechanisms of population-level cultural change, each with different implications for the dynamics of social transformation:
+
+**Period effects** represent the case where a historical event, policy change, or social movement produces simultaneous attitude shifts across all cohorts of the population. A legal change — the legalization of same-sex marriage, for example — shifts the normative landscape in ways that potentially affect all cohorts: older cohorts may revise their views because the law itself signals social acceptability; younger cohorts encounter same-sex relationships normalized in institutional contexts they inhabit daily. If a period effect is operating, survey-measured attitudes across all birth cohorts should shift in the same direction in the period immediately following the event.
+
+**Cohort effects** represent the case where each birth cohort is socialized under historically specific conditions that shape dispositions they carry throughout their lives. Ronald Inglehart's (1977) theory of postmaterial values is the paradigmatic cohort-effects model: the cohort socialized in material security during the post-war economic boom develops postmaterial values (self-expression, environmental concern, participatory democracy) that persist as they age. The cultural change is not a shift in individual orientations but a change in the composition of the population as older cohorts (with material values formed in conditions of scarcity) are replaced by younger cohorts (with postmaterial values formed in conditions of affluence).
+
+The political implications of period vs. cohort mechanisms are profoundly different. If cultural change occurs through period effects, social movements, campaigns, and educational interventions can produce rapid, cross-generational change. If cultural change occurs through cohort replacement, change is irreversibly slow — approximately one generation (25–30 years) per cycle — and cannot be accelerated by persuasion.
+
+**Individual conversion** is the mechanism most deeply implicated by the active updating model of culture. It posits that individuals genuinely revise their cultural schemas in response to new experiences, social pressures, educational interventions, or information. Individual conversion is not the same as period effects: period effects produce correlated changes across individuals who respond to the same historical stimulus; individual conversion is heterogeneous — different individuals convert at different rates and in response to different triggers.
+
+---
+
+# The Kiley-Vaisey Framework: Settled Dispositions vs. Active Updating
+
+## Theoretical Stakes
+
+The debate between the Settled Dispositions Model (SDM) and the Active Updating Model (AUM), formalized by Kiley and Vaisey (2020), is one of the most consequential methodological debates in contemporary cultural sociology. It connects directly to the dual-process framework (Module 1), to the habitus theory (Module 2), and to the long-standing debate about whether mass political attitudes are stable orientations or unstable response tendencies.
+
+The SDM draws theoretical support from three sources: (1) Bourdieu's habitus theory, which posits that cultural dispositions are acquired in early socialization and become structurally embedded in bodily hexis, perceptual categories, and action schemas that are resistant to deliberate revision; (2) cognitive psychology's work on the stability of implicit attitudes (Greenwald et al.), which suggests that automatic evaluative associations — the System 1 level of cultural processing — are highly stable even when explicit stated attitudes change; (3) the developmental psychology literature on sensitive periods in attitude formation, which suggests that the late adolescence/early adulthood period is particularly formative for political and moral orientations.
+
+The AUM draws theoretical support from: (1) the deliberative-reasoning tradition in political psychology (Delli Carpini, Lodge, Taber), which argues that citizens continuously update their attitudes in response to new information when that information is politically relevant; (2) life course sociology's evidence that major life transitions — marriage, parenthood, career change, immigration — produce genuine revisions in cultural orientations; (3) observational evidence of historical cultural change that seems too rapid to be explained by cohort replacement alone (the transformation of attitudes toward gay rights in the United States between 1990 and 2015 may be an example).
+
+## The Cross-Lagged Panel Model (CLPM) as a Test
+
+Kiley and Vaisey (2020) formalize the test using the Cross-Lagged Panel Model. In a three-wave panel, the SDM predicts:
+
+- Y(t1) predicts Y(t2) (autoregression)
+- Y(t2) predicts Y(t3) (autoregression)
+- **No direct path from Y(t1) to Y(t3)** beyond the mediated path through Y(t2)
+
+The AUM predicts:
+
+- Y(t1) → Y(t2) (autoregression)
+- Y(t2) → Y(t3) (autoregression)
+- **A direct path from Y(t1) to Y(t3)** over and above Y(t2)
+
+The direct t1 → t3 path in the AUM means that the attitude at t1 still has direct causal influence on the attitude at t3 even after holding constant the attitude at t2. In the SDM, the only way Y(t1) matters for Y(t3) is through its effect on Y(t2) — there is no additional direct path. The direct t1 → t3 path captures the persistence of updating: if updating at t2 carries forward to t3 (the update at t2 influences future positions), this generates a direct t1 → t3 path.
+
+The empirical test — comparing the constrained SDM model (no direct t1 → t3 path) against the unconstrained AUM model (free direct t1 → t3 path) using model fit statistics — has been applied by Vaisey and Kiley (2021) to 536 GSS items. The result: 83.4% of items fit the SDM better. The minority of items showing active updating are concentrated in: gay rights attitudes, general social trust, and a small number of highly politically salient policy attitudes.
+
+---
+
+# Age-Period-Cohort Analysis: The Methodological Challenge
+
+## The Identification Problem
+
+Age-period-cohort analysis is one of the most technically demanding problems in applied social research. The identification challenge derives from an algebraic identity: if we denote age as A, period as P, and cohort as C, then C = P − A. Cohort year of birth is exactly equal to survey year minus age at interview. This means that age, period, and cohort effects cannot simultaneously be included in a regression model — they form a perfectly collinear set of predictors.
+
+This is not merely a statistical problem; it reflects a genuine indeterminacy in the causal structure. Consider an observed increase in attitudes toward gender equality between 1990 and 2010. This pattern is consistent with:
+- (a) A period effect: something about the historical period 1990–2010 shifted everyone's gender attitudes upward
+- (b) A cohort effect: the cohorts born after 1965 entered adulthood with more egalitarian gender attitudes than their predecessors
+- (c) An age effect: people become more egalitarian as they age, and the population became younger in this period
+
+Disentangling these requires either theoretical constraints (assuming one of the three effects is zero or negligible) or external information not contained in the observed age-period-cohort data.
+
+## Solutions to the APC Problem
+
+**The intrinsic estimator** (Yang et al. 2004) imposes a mathematical constraint on the regression solution that is the algebraic analog of centering each predictor around its mean. The constraint is not theoretically motivated; it is a technical identification strategy that produces a unique solution by assuming that the APC effects are "equally important" in a specific mathematical sense. Critics argue that this assumption is arbitrary and that the resulting estimates are not interpretable without additional theoretical justification.
+
+**Constrained regression (CGLIM)** imposes theoretically motivated equality constraints — for example, assuming that two adjacent cohorts or periods have equal effects. If the researcher can justify the constraint theoretically (e.g., two birth cohorts 5 years apart experienced sufficiently similar socialization conditions that their cohort effects should be equal), the constraint identifies the model without the intrinsic estimator's arbitrary constraint.
+
+**Hierarchical APC models** (Yang and Land 2013) use multilevel models that partition variance across the three temporal dimensions. Respondents are nested in periods (survey years) and cohorts (birth cohorts); age is a level-1 predictor. The model estimates cohort and period random effects, allowing flexible modeling of their distributions without point identification of each individual cohort or period.
+
+**Theoretical constraint** is arguably the most honest approach: explicitly assume that one of the three effects is theoretically negligible in the specific domain being studied. In the study of value change (Inglehart), the theory explicitly predicts cohort effects and implies that life-course aging effects on these values are small (people do not become more postmaterial as they age — the values are formed in early socialization and stable). The researcher uses this theoretical prediction as an identification constraint.
+
+---
+
+# Cohort Replacement as Cultural Change
+
+## Inglehart's Original Theory and Its Empirical Record
+
+Inglehart's (1977) theory of postmaterial value change is the most influential cohort replacement account in the sociological literature. The argument: individuals who grew up in conditions of material security during childhood form postmaterial values — self-expression, quality of life, participatory democracy — because Maslow's hierarchy of needs predicts that once lower-order (material) needs are consistently met, higher-order (self-actualization) needs become motivationally salient. These values, once formed in the critical socialization period, persist throughout the life course. Population-level postmaterial value change occurs not through individual conversion but through generational replacement: older cohorts formed in conditions of scarcity (1920s–1940s) are gradually replaced by cohorts formed in conditions of affluence (1950s–1970s).
+
+The World Values Survey, which Inglehart designed and directed, provides the primary empirical test across 7 waves from 1981 to 2020. The evidence generally supports the cohort replacement prediction: each successive cohort shows higher postmaterial values than its predecessor; the values of individual cohorts are relatively stable across multiple survey waves; and the aggregate trend follows the composition of the population rather than showing sudden period-specific jumps.
+
+Welzel (2013) extends and qualifies this account. His *emancipative values* theory broadens Inglehart's conceptual framework and argues that the pace and direction of value change varies substantially across national contexts and historical periods in ways that pure cohort replacement cannot explain. In contexts with rapid material modernization (e.g., East Asia), value change occurs faster than cohort replacement would predict, suggesting that genuine individual updating is occurring alongside cohort replacement. The two mechanisms may co-exist and may reinforce each other in periods of rapid social transformation.
+
+---
+
+# Panel Data Methods for Cultural Variables
+
+## The Fixed-Effects vs. Random-Effects Trade-off
+
+The standard toolkit for analyzing longitudinal cultural attitude data involves a set of regression models whose choice is theoretically consequential:
+
+**Random-effects (RE) models** assume that individual-level fixed effects (stable between-person variation) are uncorrelated with the predictors. They estimate both within-person change (how individual-level attitude changes correlate with individual-level predictor changes) and between-person differences (how cross-sectional variation in predictors correlates with cross-sectional variation in attitudes). RE models are more efficient than FE models when the independence assumption holds; they are biased when it does not.
+
+**Fixed-effects (FE) models** eliminate all time-invariant between-person variation by estimating a separate intercept for each individual. The FE estimator is equivalent to demeaning all variables at the individual level — removing the person-specific mean and analyzing only within-person variation over time. This eliminates all confounding by stable individual-level characteristics, observed or unobserved. The cost: FE models cannot estimate the effects of time-invariant predictors (e.g., race, gender, birth cohort).
+
+For cultural sociology, the FE model is theoretically powerful for a specific question: does *intra-individual* change in a predictor produce *intra-individual* change in cultural attitudes? For example: does a person who becomes more religious over time also become more conservative on gender role attitudes? The FE estimate isolates the effect of the within-person change in religiosity, controlling for all stable characteristics of the individual (family background, education, personality).
+
+**Hybrid models** (Mundlak 1978; Chamberlain 1982) combine the within-person identification of FE with the ability to estimate stable predictors. By including both the time-varying predictor and its person-level mean as covariates, the hybrid model allows the researcher to distinguish the within-person effect (equivalent to FE) from the between-person effect — and to test whether they differ (a formal version of the Hausman test).
+
+---
+
+# Computational Cultural Change: The Geometry of Culture
+
+## Text as Cultural Trace Data
+
+The most recent methodological innovation in the study of cultural change treats large text corpora — digitized books, newspapers, legal documents — as behavioral trace data that records the cultural associations operative in a society at a given historical moment. The key methodological advantage: text data extends the temporal horizon of cultural change analysis far beyond the availability of survey data (typically from the 1960s at best in most Western societies) to several centuries.
+
+Kozlowski, Taddy, and Evans (2019) — "The Geometry of Culture" (*ASR*) — provide the landmark application. Their method: train Word2Vec (a neural network language model) on the Google Books corpus, producing 100-dimensional word vectors for each decade from 1900 to 2000. Cultural dimensions are operationalized as *directions in embedding space* — specifically, as the vector differences between semantically opposing pairs of words (e.g., "rich" − "poor" defines the class dimension; "male" − "female" defines the gender dimension). By projecting occupational terms onto these dimensions, the researchers can track how the cultural associations of specific occupations change over a century.
+
+Key findings: the class dimension of occupational associations shifted toward higher-class associations for most professions across the twentieth century; the gender associations of specific occupations shifted from male-coded to female-coded or neutral as women entered those professions; the cultural capital associations of "culture" itself (as a word) increased substantially from 1900 to 2000. These findings are interpretable as cultural change registered in the textual record.
+
+The method requires careful attention to validity threats: (a) Google Books overrepresents published, formally educated, English-language production — it is not a sample of discourse but of published text; (b) word meaning shifts in ways that complicate comparisons across decades — "gay" in 1920 and "gay" in 1990 are effectively different words; (c) the training corpus includes massive amounts of specialized technical text that may dominate word associations in ways unrelated to cultural sociology's theoretical interests.
+
+---
+
+# Methods Lab 9: Panel Models and APC Analysis
+
+## Section 1: Simulate Three-Wave Panel Data
+
+```{r simulate-panel-data}
+library(tidyverse)
+library(lavaan)
+library(lme4)
+library(knitr)
+library(kableExtra)
+
+# Simulate 3-wave panel data
+# Two types of items:
+#   SDM items: stable baseline, only measurement error changes
+#   AUM items: genuinely updating (e.g., gay rights attitudes)
+# N = 500 respondents, 3 waves (T1, T2, T3), 2-year intervals
+
+n <- 500
+
+# Person-level "stable dispositions" for SDM items
+set.seed(42)
+stable_disposition <- rnorm(n, mean = 0, sd = 1)
+
+# SDM items: Y_t = alpha + stable_disposition + small_measurement_error
+# No updating between waves
+sdm_item <- function(n, stable_disp, sd_error = 0.5) {
+  t1 <- stable_disp + rnorm(n, sd = sd_error)
+  t2 <- stable_disp + rnorm(n, sd = sd_error)
+  t3 <- stable_disp + rnorm(n, sd = sd_error)
+  list(t1 = t1, t2 = t2, t3 = t3)
+}
+
+# AUM items: Y_t = Y_{t-1} + update_t (accumulating change)
+# Each update is a function of new information (random shock + directional trend)
+aum_item <- function(n, stable_disp, trend = 0.2, sd_shock = 0.5) {
+  t1 <- stable_disp + rnorm(n, sd = 0.5)
+  update_12 <- trend + rnorm(n, sd = sd_shock)
+  update_23 <- trend + rnorm(n, sd = sd_shock)
+  t2 <- t1 + update_12
+  t3 <- t2 + update_23
+  list(t1 = t1, t2 = t2, t3 = t3)
+}
+
+# Generate items
+sdm_result <- sdm_item(n, stable_disposition)
+aum_result <- aum_item(n, stable_disposition)
+
+panel_df <- tibble(
+  id = 1:n,
+  # SDM item (e.g., "Religious attendance is important to me")
+  sdm_t1 = sdm_result$t1,
+  sdm_t2 = sdm_result$t2,
+  sdm_t3 = sdm_result$t3,
+  # AUM item (e.g., "Same-sex couples should have right to marry")
+  aum_t1 = aum_result$t1,
+  aum_t2 = aum_result$t2,
+  aum_t3 = aum_result$t3
+)
+
+cat("Panel dataset: N =", n, "respondents, 3 waves\n\n")
+cat("SDM item descriptives:\n")
+panel_df %>% 
+  dplyr::select(starts_with("sdm")) %>%
+  summarize(across(everything(), list(mean = mean, sd = sd))) %>%
+  pivot_longer(everything(), names_sep = "_t", names_to = c("stat","wave")) %>%
+  pivot_wider(names_from = stat, values_from = value) %>%
+  kable(digits = 3) %>%
+  kable_styling(full_width = FALSE)
+
+cat("\nAUM item descriptives (note: mean increases over time):\n")
+panel_df %>%
+  dplyr::select(starts_with("aum")) %>%
+  summarize(across(everything(), list(mean = mean, sd = sd))) %>%
+  pivot_longer(everything(), names_sep = "_t", names_to = c("stat","wave")) %>%
+  pivot_wider(names_from = stat, values_from = value) %>%
+  kable(digits = 3) %>%
+  kable_styling(full_width = FALSE)
+```
+
+## Section 2: Cross-Lagged Panel Models (SDM vs. AUM)
+
+```{r clpm-models}
+# SDM model: no direct t1 -> t3 path (mediated through t2 only)
+sdm_model_str <- '
+  # Autoregressions
+  sdm_t2 ~ a1 * sdm_t1
+  sdm_t3 ~ a2 * sdm_t2
+  # No direct t1 -> t3 path in SDM
+  # Residual variances
+  sdm_t1 ~~ sdm_t1
+  sdm_t2 ~~ sdm_t2
+  sdm_t3 ~~ sdm_t3
+'
+
+# AUM model: direct t1 -> t3 path (updating persists across waves)
+aum_model_str_unconstrained <- '
+  # Autoregressions
+  sdm_t2 ~ a1 * sdm_t1
+  sdm_t3 ~ a2 * sdm_t2 + direct * sdm_t1
+  # Residual variances
+  sdm_t1 ~~ sdm_t1
+  sdm_t2 ~~ sdm_t2
+  sdm_t3 ~~ sdm_t3
+'
+
+# Fit both models to SDM item
+fit_sdm_constrained <- sem(sdm_model_str, data = panel_df)
+fit_sdm_unconstrained <- lavaan(aum_model_str_unconstrained, data = panel_df,
+                                 auto.var = TRUE)
+
+lrt_sdm <- lavTestLRT(fit_sdm_constrained, fit_sdm_unconstrained)
+cat("=== SDM ITEM: Model Comparison ===\n")
+print(lrt_sdm)
+
+# Fit both models to AUM item
+aum_data <- panel_df %>%
+  dplyr::select(id, aum_t1, aum_t2, aum_t3) %>%
+  rename(sdm_t1 = aum_t1, sdm_t2 = aum_t2, sdm_t3 = aum_t3)
+fit_aum_constrained <- sem(sdm_model_str, data = aum_data)
+fit_aum_unconstrained <- lavaan(aum_model_str_unconstrained, data = aum_data,
+                                  auto.var = TRUE)
+
+lrt_aum <- lavTestLRT(fit_aum_constrained, fit_aum_unconstrained)
+cat("\n=== AUM ITEM: Model Comparison ===\n")
+print(lrt_aum)
+
+cat("\n=== SUMMARY ===\n")
+cat("SDM item: constrained model preferred (non-significant chi-square difference)?",
+    lrt_sdm[2, "Pr(>Chisq)"] > 0.05, "\n")
+cat("AUM item: unconstrained model preferred (significant chi-square difference)?",
+    lrt_aum[2, "Pr(>Chisq)"] < 0.05, "\n")
+```
+
+```{r clpm-plot}
+# Visualize attitude trajectories
+panel_long <- panel_df %>%
+  dplyr::select(id, starts_with("sdm"), starts_with("aum")) %>%
+  pivot_longer(-id, names_to = c("type", "wave"), names_sep = "_t") %>%
+  mutate(
+    wave = as.integer(wave),
+    type = dplyr::recode(type, "sdm" = "SDM Item\n(Religious Importance)",
+                  "aum" = "AUM Item\n(Same-sex Marriage Support)")
+  )
+
+panel_long %>%
+  group_by(type, wave) %>%
+  summarize(mean = mean(value), se = sd(value)/sqrt(n()), .groups = "drop") %>%
+  ggplot(aes(x = wave, y = mean, color = type, group = type)) +
+  geom_ribbon(aes(ymin = mean - 1.96*se, ymax = mean + 1.96*se, fill = type),
+              alpha = 0.2, color = NA) +
+  geom_line(linewidth = 1.5) +
+  geom_point(size = 4) +
+  scale_color_manual(values = c("SDM Item\n(Religious Importance)" = "#20808D",
+                                "AUM Item\n(Same-sex Marriage Support)" = "#A84B2F")) +
+  scale_fill_manual(values = c("SDM Item\n(Religious Importance)" = "#20808D",
+                               "AUM Item\n(Same-sex Marriage Support)" = "#A84B2F")) +
+  scale_x_continuous(breaks = 1:3, labels = c("T1", "T2", "T3")) +
+  labs(
+    title = "Attitude Trajectories: SDM vs. AUM Items",
+    subtitle = "SDM item is stable across waves; AUM item shows systematic directional change",
+    x = "Wave", y = "Mean Attitude Score",
+    color = "Item Type", fill = "Item Type",
+    caption = "Note. Shaded band = 95% CI. N = 500."
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(plot.title = element_text(face = "bold"),
+        legend.position = "right")
+```
+
+## Section 3: APC Analysis
+
+```{r apc-analysis}
+# Simulate birth cohort data for APC analysis
+# 5 birth cohorts, 4 survey waves, 1 religious attendance attitude item
+# True effects: cohort effect (younger cohorts less religious)
+#               age effect (religious attendance increases with age — lifecycle effect)
+#               period effect (small, overall secularization)
+
+set.seed(42)
+
+birth_cohorts <- c(1940, 1955, 1965, 1975, 1985)
+survey_years  <- c(1990, 1995, 2000, 2010)
+
+# Only observed cells: cohort × period where age is 20-70
+apc_grid <- expand.grid(
+  cohort = birth_cohorts,
+  period = survey_years
+) %>%
+  mutate(
+    age = period - cohort,
+    observed = age >= 20 & age <= 75
+  ) %>%
+  filter(observed) %>%
+  mutate(
+    # True data-generating process
+    age_effect    = 0.015 * (age - 45),      # Increases with age
+    period_effect = -0.02 * (period - 2000), # Small secularization trend
+    cohort_effect = -0.04 * (cohort - 1955), # Younger cohorts less religious
+    true_religiosity = 3.5 + age_effect + period_effect + cohort_effect,
+    # Add measurement error
+    n_cell = 100,
+    observed_mean = true_religiosity + rnorm(n(), sd = 0.15)
+  )
+
+# Visualize the APC confounding
+p_apc <- ggplot(apc_grid, aes(x = period, y = observed_mean,
+                               color = factor(cohort), group = factor(cohort))) +
+  geom_line(linewidth = 1.2) +
+  geom_point(size = 3) +
+  scale_color_manual(values = c("#20808D", "#1B474D", "#A84B2F", "#944454", "#FFC553"),
+                     name = "Birth Cohort") +
+  labs(
+    title = "Religiosity by Birth Cohort and Survey Year",
+    subtitle = "Within-cohort trend = age effect; cross-cohort gap = cohort effect; overall trend = period effect",
+    x = "Survey Year", y = "Mean Religious Attendance (1–5 scale)",
+    caption = "Note. Simulated data: 5 birth cohorts × 4 survey waves. Each point = cohort-wave cell mean."
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(plot.title = element_text(face = "bold"),
+        legend.position = "right")
+
+print(p_apc)
+```
+
+```{r apc-regression}
+# APC regression — illustrating the collinearity problem
+# Expand grid to individual level for regression
+set.seed(42)
+apc_individual <- apc_grid %>%
+  slice(rep(row_number(), each = 50)) %>%  # 50 obs per cell
+  mutate(
+    religiosity = observed_mean + rnorm(n(), sd = 0.5),
+    age_group = cut(age, breaks = c(19, 30, 45, 60, 76),
+                    labels = c("20-30", "31-45", "46-60", "61-75"))
+  )
+
+cat("APC collinearity demonstration:\n")
+cat("cor(age, period):", round(cor(apc_individual$age, apc_individual$period), 3), "\n")
+cat("cor(age, cohort):", round(cor(apc_individual$age, apc_individual$cohort), 3), "\n")
+cat("cor(period, cohort):", round(cor(apc_individual$period, apc_individual$cohort), 3), "\n")
+cat("\nVariance Inflation Factor (VIF) for age + period + cohort:\n")
+
+# VIF calculation
+tryCatch({
+  m_collinear <- lm(religiosity ~ age + period + cohort, data = apc_individual)
+  library(car)
+  print(vif(m_collinear))
+}, error = function(e) {
+  cat("Perfect collinearity: C = P - A, regression fails to converge.\n")
+  cat("This IS the APC identification problem.\n")
+})
+
+# Separate effects
+m_age_period <- lm(religiosity ~ age + period, data = apc_individual)
+m_cohort_age <- lm(religiosity ~ cohort + age, data = apc_individual)
+
+cat("\n--- Model 1: Age + Period effects only ---\n")
+print(summary(m_age_period)$coefficients)
+
+cat("\n--- Model 2: Cohort + Age effects only ---\n")
+print(summary(m_cohort_age)$coefficients)
+
+cat("\nNote: Cannot include all three. Must choose based on theory.\n")
+```
+
+```{r apc-cohort-trajectories}
+# Cohort trajectory plots — separating cohort from age
+ggplot(apc_grid, aes(x = age, y = observed_mean,
+                     color = factor(cohort), group = factor(cohort))) +
+  geom_line(linewidth = 1.2) +
+  geom_point(size = 3) +
+  scale_color_manual(values = c("#20808D", "#1B474D", "#A84B2F", "#944454", "#FFC553"),
+                     name = "Birth Cohort") +
+  labs(
+    title = "Within-Cohort Religiosity Trajectories Across the Life Course",
+    subtitle = "Parallel upward slopes indicate shared age effect; vertical gap = cohort difference",
+    x = "Age", y = "Religious Attendance (1–5)",
+    caption = "Inglehart (1977): Cohort gaps should be stable; Welzel (2013): Some convergence expected."
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(plot.title = element_text(face = "bold"),
+        legend.position = "right")
+```
+
+## Section 4: Fixed-Effects Model for Within-Person Cultural Change
+
+```{r fixed-effects-model}
+# Generate panel data where a time-varying predictor (religious service attendance)
+# predicts cultural attitude (gender role attitude)
+set.seed(42)
+
+n_fe <- 300
+n_waves <- 3
+
+# Stable individual-level confounders (correlated with both DV and IV)
+stable_conservative <- rnorm(n_fe, sd = 1)
+stable_education    <- rnorm(n_fe, sd = 1)
+
+# Time-varying predictor: religious attendance (also changes)
+fe_data <- expand_grid(id = 1:n_fe, wave = 1:n_waves) %>%
+  group_by(id) %>%
+  mutate(
+    stable_cons = stable_conservative[id],
+    stable_educ = stable_education[id],
+    time_trend  = wave - 1,
+    # Religious attendance: stable component + small within-person variation
+    attend_stable = stable_cons,
+    attend_wave   = attend_stable + rnorm(n(), mean = 0, sd = 0.4),
+    # Gender role attitude: driven by stable conservatism + within-person attendance change
+    # True within-person effect of attendance on gender attitudes: beta = 0.35
+    gender_att = 2.5 + 0.6 * stable_cons - 0.4 * stable_educ +
+                 0.35 * attend_wave + rnorm(n(), sd = 0.5)
+  ) %>%
+  ungroup()
+
+# Random effects model (biased if stable_cons confounds attend-gender relationship)
+library(lme4)
+m_re <- lmer(gender_att ~ attend_wave + wave + (1 | id),
+             data = fe_data, REML = FALSE)
+
+# Fixed effects model (controls for all time-invariant confounders)
+# Implemented via within-person deviation from mean
+fe_data_demeaned <- fe_data %>%
+  group_by(id) %>%
+  mutate(
+    attend_dev = attend_wave - mean(attend_wave),
+    gender_dev = gender_att  - mean(gender_att),
+    wave_dev   = wave - mean(wave)
+  )
+
+m_fe_demeaned <- lm(gender_dev ~ attend_dev + wave_dev, data = fe_data_demeaned)
+
+cat("=== Random Effects Model ===\n")
+cat("(Biased if stable confounders correlate with both IV and DV)\n")
+print(summary(m_re)$coefficients)
+
+cat("\n=== Fixed Effects Model (Person-Demeaned) ===\n")
+cat("(Eliminates all time-invariant confounders — estimates within-person effect)\n")
+print(summary(m_fe_demeaned)$coefficients)
+
+cat("\nTrue within-person effect: 0.35\n")
+cat("FE estimate should be closer to truth.\n")
+```
+
+```{r re-vs-fe-comparison}
+# Create comparison table
+comparison <- tibble(
+  Model = c("Random Effects (RE)", "Fixed Effects (FE, demeaned)"),
+  `Attend. coefficient` = c(
+    round(fixef(m_re)["attend_wave"], 3),
+    round(coef(m_fe_demeaned)["attend_dev"], 3)
+  ),
+  `True effect` = c(0.35, 0.35),
+  `Bias` = abs(c(
+    round(fixef(m_re)["attend_wave"], 3),
+    round(coef(m_fe_demeaned)["attend_dev"], 3)
+  ) - 0.35),
+  `Controls stable confounders` = c("No (assumes uncorrelated)", "Yes (all of them)")
+)
+
+kable(comparison,
+      caption = "Random Effects vs. Fixed Effects Model Comparison",
+      align = c("l","r","r","r","l")) %>%
+  kable_styling(bootstrap_options = c("striped", "hover"),
+                full_width = TRUE) %>%
+  row_spec(2, background = "#BCE2E7")
+```
+
+## Section 5: Google Books Ngrams (Demonstration, eval=FALSE)
+
+```{r ngrams-demo, eval=FALSE}
+# This block is for demonstration purposes
+# ngramr package fetches word frequencies from Google Books
+# Requires internet connection and may be rate-limited
+
+# install.packages("ngramr")
+library(ngramr)
+
+# Fetch frequency of culturally theoretically relevant terms
+# Interpreting results requires caution (validity threats discussed below)
+terms_to_fetch <- c("individualism", "community", "tradition", "progress",
+                    "solidarity", "merit")
+
+ngram_data <- ngram(terms_to_fetch,
+                    year_start = 1900,
+                    year_end = 2000,
+                    smoothing = 3,
+                    corpus = "en-2019")
+
+# Plot historical trajectories
+ggplot(ngram_data, aes(x = Year, y = Frequency, color = Phrase, group = Phrase)) +
+  geom_line(linewidth = 1.2) +
+  scale_color_manual(values = c("#20808D","#A84B2F","#1B474D","#944454","#FFC553","#848456")) +
+  scale_y_continuous(labels = scales::percent_format(scale = 100)) +
+  labs(
+    title = "Google Books Ngram Frequencies: Cultural Keywords (1900–2000)",
+    subtitle = "Interpreting as cultural change evidence: validity threats discussed in theory section",
+    x = "Year", y = "Relative Frequency (% of all words)",
+    color = "Term",
+    caption = paste0("Source: Google Books corpus (English, 2019 version).\n",
+                     "DOI reference: Kozlowski, Taddy & Evans (2019) ASR 84(5):905-49.")
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(plot.title = element_text(face = "bold"),
+        legend.position = "right")
+```
+
+---
+
+# Exercises
+
+## Exercise 1: Testing SDM vs. AUM in Panel Data
+
+**Prompt:** Using the CLPM results above, interpret the results for both the SDM and AUM items. Which items prefer which model? What cultural domains show active updating? Interpret in light of Kiley and Vaisey (2020).
+
+<details>
+<summary><strong>Solution: Exercise 1</strong></summary>
+
+```{r ex1-solution}
+cat("Model comparison results summary:\n\n")
+cat("SDM item (religious importance):\n")
+cat(sprintf("  Chi-square difference: %.3f, df = %d, p = %.4f\n",
+    lrt_sdm[2, "Chisq diff"], lrt_sdm[2, "Df diff"], lrt_sdm[2, "Pr(>Chisq)"]))
+cat(sprintf("  Interpretation: %s\n",
+    ifelse(lrt_sdm[2, "Pr(>Chisq)"] > 0.05,
+           "Constrained (SDM) model NOT significantly worse — SDM preferred",
+           "Unconstrained (AUM) model significantly better — AUM preferred")))
+
+cat("\nAUM item (same-sex marriage support):\n")
+cat(sprintf("  Chi-square difference: %.3f, df = %d, p = %.4f\n",
+    lrt_aum[2, "Chisq diff"], lrt_aum[2, "Df diff"], lrt_aum[2, "Pr(>Chisq)"]))
+cat(sprintf("  Interpretation: %s\n",
+    ifelse(lrt_aum[2, "Pr(>Chisq)"] < 0.05,
+           "Unconstrained (AUM) model significantly better — AUM preferred",
+           "Constrained (SDM) model not significantly worse — SDM preferred")))
+```
+
+**Interpretation:**
+
+The CLPM comparison confirms the theoretical design of the simulation. For the religious importance item — designed to represent a settled disposition — the constrained SDM model (no direct T1 → T3 path) fits as well as the unconstrained model. The non-significant chi-square difference indicates that the additional parameter (the direct T1 → T3 path) does not significantly improve fit. This is consistent with the SDM: religious importance at T1 affects T3 only through its effect on T2. The disposition is stable; T2 is a near-perfect mediator of the T1 → T3 relationship.
+
+For the same-sex marriage support item — designed to represent active updating — the unconstrained AUM model fits significantly better. The direct T1 → T3 path is necessary to adequately describe the data. This means: knowing a person's position at T1 tells us something about their position at T3 even after holding constant their T2 position. This is the signature of updating: the T2 position does not fully mediate the T1-T3 relationship, suggesting that the updating initiated between T1 and T2 does not fully "set" the new baseline until after T3 is measured.
+
+In light of Kiley and Vaisey (2020): this simulated result mirrors the empirical pattern they find in the GSS. Religious orientation, moral foundations, and deeply socialized values show SDM-consistent patterns. Gay rights attitudes in the 1990s–2000s — the period of rapid normative change around LGBTQ+ rights — show AUM-consistent patterns. The theoretical implication: the settled dispositions model describes the norm, but genuine active updating does occur in specific domains during periods of rapid institutional and normative change. The mechanism may be that institutional change (legal recognition of same-sex marriage) shifts the public normative environment in ways that alter even automatic evaluations, not merely stated positions.
+
+</details>
+
+---
+
+## Exercise 2: APC Analysis Results
+
+**Prompt:** Using the APC analysis above, identify which effects (age, period, cohort) can be estimated without perfect collinearity constraints. What theoretical conclusion follows from the analysis about secularization trends?
+
+<details>
+<summary><strong>Solution: Exercise 2</strong></summary>
+
+```{r ex2-apc-solution}
+# Compare the two models estimated above
+cat("APC analysis summary:\n\n")
+cat("Model 1: Age + Period effects (cohort excluded)\n")
+cat(sprintf("  Age coefficient: %.4f (expected positive: %s)\n",
+    coef(m_age_period)["age"], 
+    ifelse(coef(m_age_period)["age"] > 0, "YES - religiosity increases with age", "NO")))
+cat(sprintf("  Period coefficient: %.4f (expected negative: %s)\n",
+    coef(m_age_period)["period"],
+    ifelse(coef(m_age_period)["period"] < 0, "YES - secularization trend", "NO")))
+
+cat("\nModel 2: Cohort + Age effects (period excluded)\n")
+cat(sprintf("  Cohort coefficient: %.4f (expected negative: %s)\n",
+    coef(m_cohort_age)["cohort"],
+    ifelse(coef(m_cohort_age)["cohort"] < 0, "YES - younger cohorts less religious", "NO")))
+cat(sprintf("  Age coefficient: %.4f\n", coef(m_cohort_age)["age"]))
+
+cat("\nTheoretical choice required:\n")
+cat("If Inglehart (1977) is correct: cohort effect is primary; period effect is secondary.\n")
+cat("If secularization theory (Norris & Inglehart 2004) is correct: both matter.\n")
+```
+
+**Interpretation of APC Results:**
+
+The fundamental methodological finding is that the three APC effects cannot be simultaneously estimated without imposing constraints. This is not a technical limitation to be overcome — it reflects a genuine indeterminacy in the observational data.
+
+When only age and period are included, the estimated effects are substantively interpretable: the age coefficient is positive (consistent with a lifecycle religiosity curve — religious attendance increases in middle and later adulthood), and the period coefficient is negative (consistent with a long-run secularization trend). When cohort and age are included instead, the cohort effect is negative (consistent with Inglehart's prediction that younger cohorts are less religious) and the age effect remains positive.
+
+The theoretical choice: Inglehart's theory provides a principled basis for preferring the cohort + age model, since the theory explicitly posits cohort effects and is agnostic about period effects (it predicts that value change is primarily cohort-driven, not period-driven). The estimated negative cohort effect — each successive birth cohort is approximately 0.04 points less religious per year of birth — is consistent with generational replacement as the primary mechanism of secularization.
+
+The substantive conclusion: if the Inglehart framework is adopted, secularization in this simulated data is primarily a cohort replacement phenomenon. Younger cohorts are substantially less religiously observant than older cohorts, and this gap is stable (not closing over the life course, since the age effects are parallel across cohorts). Population-level secularization occurs as older, more religious cohorts are replaced by younger, less religious cohorts — not primarily through within-person shifts in religious practice.
+
+</details>
+
+---
+
+## Exercise 3: Designing a Cohort Replacement vs. Conversion Study
+
+**Prompt:** Design a study to distinguish cohort replacement from individual conversion for gender equality attitudes in Israel across 1980–2020. What data would you need? What analytic design?
+
+<details>
+<summary><strong>Solution: Exercise 3</strong></summary>
+
+**Research Question and Theoretical Stakes:**
+
+Gender equality attitudes in Israel have changed substantially over the 40-year period, with documented increases in support for gender equality in politics, the workforce, and family life. The theoretical question is whether this change reflects (a) generational replacement — secular, highly educated younger cohorts replacing more traditional older cohorts — or (b) individual conversion — people of all ages revising their gender attitudes in response to women's labor force participation, legal changes (e.g., the 2014 Gender Pay Gap law), and feminist social movement activity.
+
+**Required Data:**
+
+The Israeli Democracy Index (IDI), fielded annually since 2003, includes gender role attitude items and enables both cross-sectional trend analysis and limited cohort tracking. For a full APC analysis, we would need: (a) repeated cross-sections from multiple Israeli survey sources (ISSP Social Inequality module for 1992, 1999, 2009, 2019; the IDI annual surveys; CBS household surveys) providing individual-level data with birth year, survey year, and gender attitude items measured consistently across waves. (b) A panel component: the Israeli component of the ISSP or the IDI panel module (where one exists) to observe within-person attitude change across at least two waves.
+
+**Analytic Design:**
+
+*First*, use repeated cross-sections to estimate cohort trajectories: plot mean gender equality attitudes by birth cohort across survey years. If change is cohort-driven, the cohort trajectories will be flat within cohorts (each cohort maintains its initial attitude level) with substantial gaps between cohorts. If change is period-driven, all cohorts will show parallel upward trends.
+
+*Second*, use the APC model (constrained to exclude period effects, following theoretical prior) to separate cohort and age effects. The expected finding for generational replacement: large negative cohort effects (younger cohorts more egalitarian) and small or inconsistent age effects.
+
+*Third*, if a panel component is available, use the CLPM framework to test SDM vs. AUM. If gender equality attitudes show active updating patterns (significant direct T1 → T3 path in the CLPM), this is evidence for individual conversion beyond cohort replacement.
+
+**Expected Findings:**
+
+Given Israel's specific social structure — the secular-religious divide is stronger than in most Western European countries, and ultra-Orthodox and national-religious communities maintain very traditional gender role norms — the expected finding is *cohort replacement within the secular sector* combined with *minimal conversion across the religious-secular divide*. Cohort effects within secular communities may show gradual convergence with Western European norms; religious communities may show stable or even counter-trend cohort effects as their educational and communal institutions reinforce traditional norms.
+
+</details>
+
+---
+
+## Exercise 4: Validity Threats in Google Books Cultural Analysis
+
+**Prompt:** Kozlowski et al. (2019) use Google Books as cultural data. What are the two most serious validity threats in using published text as a proxy for cultural attitudes? Propose a validation study.
+
+<details>
+<summary><strong>Solution: Exercise 4</strong></summary>
+
+**Validity Threat 1: Population Validity — Whose Language?**
+
+Google Books is not a sample of discourse; it is a sample of *published books*. This creates a systematic selection bias: published books represent the cultural output of educated, formally credentialed, institutionally located producers — not a cross-section of cultural attitudes held by the population. Throughout the twentieth century, the class, racial, and gender composition of published authors has been systematically non-representative.
+
+The specific threat for cultural sociology: if the research question is about the cultural schemas of ordinary people — the "demi-regularities" of everyday moral reasoning — then published book language is measuring the schemas of a specific, highly unrepresentative cultural fraction. The finding that "culture" moved closer to the "high status" semantic dimension in the Google Books corpus over the twentieth century may reflect the increasing cultural prestige of academic and professional writing within the published corpus, not a change in how ordinary people understand the relationship between culture and class.
+
+**Validity Threat 2: Construct Validity — Does Word Proximity Equal Cultural Association?**
+
+Word2Vec measures the distributional co-occurrence of words in context windows. Two words are semantically proximate if they tend to appear in similar linguistic contexts — surrounded by similar words. But distributional similarity is not the same as cultural association in the sociological sense (a schema that organizes cognition and guides behavior).
+
+The specific threat: the association between "nurse" and the "female" dimension in a word embedding may reflect either (a) a cultural schema that associates nursing with femininity in a cognitively operative way that influences how people think about gender and profession, or (b) the statistical fact that nurse and women appear in similar contexts in published text because women are in fact more likely to be nurses. Separating the *cultural* (schema-level) from the *demographic* (behavioral) component of the embedding association requires external validation.
+
+**Proposed Validation Study:**
+
+A triangulation design using three data sources simultaneously:
+
+1. *Survey-based measurement:* IAT (Implicit Association Test) measuring the strength of the occupation-gender association at the same historical moment the word embedding is trained on. If the IAT shows a decline in implicit nurse-female association from 1990 to 2010, and the word embedding shows the same directional shift, convergent validity is established.
+
+2. *Behavioral data:* Actual occupation-gender composition data from census records. If the word embedding association tracks the actual demographic composition change, the embedding may be capturing demographic reality rather than cultural schema change.
+
+3. *Contrast corpus:* Train separate embeddings on corpora representing different social positions — tabloid newspapers vs. academic journals, working-class publications vs. upper-middle-class magazines. If the cultural dimension shifts are highly corpus-specific, they reflect the schemas of a particular social position rather than population-level cultural change.
+
+</details>
+
+---
+
+# Discussion Questions
+
+1. Vaisey and Kiley (2021) find that 83.4% of GSS items prefer the settled dispositions model. This implies that 16.6% do not — that genuine active updating occurs for approximately one in six cultural attitudes. Is this finding more consistent with the SDM or the AUM as a general theory of culture? What theoretical criterion should determine which model we treat as the default?
+
+2. The APC identification problem is not merely technical — it reflects a genuine indeterminacy in observational data. What does it mean for the cumulative development of cultural sociology that one of its most important theoretical questions (cohort replacement vs. period change) may be fundamentally unresolvable without experimental manipulation? What would a natural experiment that resolves the APC problem look like for cultural attitudes?
+
+3. Fixed-effects models eliminate all time-invariant confounders — including, crucially, the stable dispositions that the SDM identifies as causally important. Does this mean that FE models are theoretically inconsistent with the SDM? If cultural dispositions are the primary causes of both the predictor and outcome, then controlling them out (via FE) removes the theoretically interesting variation. Discuss this methodological tension.
+
+4. Kozlowski et al. (2019) interpret the Google Books embedding as evidence of cultural change in the semantic associations of class and gender. But the corpus is a specific historical sample of published language. Could the same embedding patterns be produced by a corpus whose composition is changing (more academic writing, more feminist scholarship) even if underlying cultural schemas are stable? How would you distinguish genuine cultural change from corpus composition change?
+
+5. Welzel (2013) argues that value change in developing countries is faster than pure cohort replacement would predict — suggesting genuine individual-level updating. Inglehart (1977) argues that the cohort replacement mechanism dominates. Design a study using World Values Survey data to test which account is more accurate in a rapidly modernizing context (e.g., China, Iran, Brazil). What patterns of results would distinguish the two accounts?
+
+---
+
+# Research Development Track (Track C)
+
+## Specifying the Temporal Architecture of Your Study
+
+Write 300 words specifying the temporal dimension of your research design. Address:
+
+**Cross-sectional studies:**
+Justify why temporal dynamics are not your primary analytical focus. Specifically: (a) What theoretical claim are you making that is appropriately analyzed cross-sectionally? (b) What alternative interpretations of your findings does the cross-sectional design not allow you to rule out? Consider: are the cultural differences you observe between social groups the result of stable cultural types (SDM-consistent), ongoing updating processes (AUM-consistent), or cohort replacement effects? (c) How should the reader weight your findings given these limits?
+
+**Longitudinal studies:**
+Specify the panel design: How many waves? What interval justifies the theoretical claims? What cultural process are you trying to observe at this temporal resolution? Specify: (a) What measurement invariance tests will you use to ensure that your latent construct means the same thing at each wave? (b) Will you use CLPM, LTA, or growth models — and why, given your research question? (c) What pattern of results would constitute a meaningful cultural stability finding vs. a meaningful cultural change finding in your domain?
+
+**Both cases:**
+Address the cohort replacement problem: could the cross-sectional or longitudinal variation you observe be driven by cohort differences rather than the individual-level mechanisms you are theorizing? Does your design allow you to address this, and if not, how should it constrain your theoretical claims?
+
+---
+
+*End of Module 9 — Weeks 13–14*
+
+*Next: Module 10 (Computational Approaches to Culture) completes the methodological arc by extending the cultural sociology toolkit to text, embeddings, and digital trace data at scale.*

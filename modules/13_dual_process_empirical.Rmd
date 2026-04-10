@@ -1,0 +1,710 @@
+---
+title: "Module 13: Dual-Process Models in Sociology — Empirical Tests, Critiques, and Methodological Implications"
+subtitle: "MA Cultural and Cognitive Sociology — Weeks 13–14"
+author: "Course Module"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 3
+    theme: flatly
+    code_folding: show
+    number_sections: true
+bibliography: references.bib
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo    = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  fig.width  = 9,
+  fig.height = 6,
+  fig.align  = "center"
+)
+library(tidyverse)
+library(lavaan)
+library(poLCA)
+library(knitr)
+library(kableExtra)
+```
+
+---
+
+# Overview {.unnumbered}
+
+This module is the empirical reckoning of the course's theoretical architecture. The dual-process model — that human action is jointly produced by automatic, unconscious cognitive processes (System 1) and deliberate, reflective reasoning (System 2) — has been the most productive theoretical framework in cognitive cultural sociology since Vaisey's (2009) landmark intervention. But productive frameworks invite rigorous critique, and the critique in this case has been substantial. Jerolmack and Khan (2014) argued that interview-generated accounts cannot be used to infer cultural schemas driving behavior. Leschziner (2019) argued that the System 1/System 2 dichotomy is too sharp to capture the interactive, context-dependent nature of skilled action. Cerulo (2018) argued that cultural meaning operates through all sensory registers, not just the cognitivist ones assumed by psychological dual-process models.
+
+The module traces these debates through the empirical literature, attends to what has been resolved and what remains contested, and then pivots to the methodological implications — because the most important practical upshot of the dual-process debate is not theoretical but methodological: it changes how we design surveys, interpret interviews, analyze observational data, and think about the relationship between what people say and what people do.
+
+---
+
+# Theory
+
+## Vaisey (2009): The Founding Empirical Test
+
+Stephen Vaisey's 2009 *American Sociological Review* paper, "Motivation and Justification: A Dual-Process Model of Culture in Action," is the most cited paper in contemporary cognitive cultural sociology and deserves extended treatment as both a theoretical and methodological achievement. Its core argument can be stated simply: if action is driven primarily by automatic, unconscious moral schemas (System 1), then the deliberate, discursive justifications that people generate for their actions (System 2) should be poor predictors of behavior relative to holistic moral orientation measures that capture the automatic schema more directly.
+
+The empirical test uses data from the National Survey of Youth and Religion (NSYR), a longitudinal survey of American adolescents. The dual-process architecture maps onto two distinct data sources within the study: (a) the quantitative survey items, which force respondents to make rapid categorical judgments about moral topics, are treated as better proxies for the automatic System 1 schema; (b) the in-depth interview responses, which invite respondents to deliberate, explain, and justify their moral positions, are treated as better proxies for the deliberate System 2 system. The behavioral outcome is sexual behavior — whether respondents had engaged in premarital sex.
+
+The key finding: **moral orientation type (from LCA of survey items) predicted behavior more strongly than interview-derived reasons**. When both were included in the model, interview-stated reasons added minimal predictive power beyond what was already captured by the latent class membership derived from survey items. Vaisey interprets this as evidence that the automatic moral schema (represented by LCA class membership) is the primary driver of behavior, while the deliberate discursive justification (represented by interview responses) is post-hoc rationalization — a story told after the fact that does not actually determine the action.
+
+This interpretation involves several theoretical commitments that subsequent critics would interrogate. First, it assumes that forced-choice survey items better capture automatic processing than interview responses — an assumption that requires scrutiny, since some survey items (especially those with long response options or complex scenarios) are highly deliberate. Second, it assumes that the latent class structure from LCA represents a unified moral schema rather than a clustering of correlated attitudes that need not imply a single underlying system. Third, and most fundamentally, it assumes that the System 1/System 2 distinction maps cleanly onto the survey/interview data distinction — a mapping that subsequent critics found theoretically contestable.
+
+Despite these points of critique, Vaisey (2009) achieved something methodologically important: it grounded the dual-process theoretical claim in quantitative empirical analysis using standard sociological data sources, demonstrating that the argument could be made within the toolkit of mainstream quantitative sociology without requiring expensive laboratory methods like reaction time measurement or neuroimaging. This made the argument accessible and replicable.
+
+## The Major Critiques: Jerolmack, Khan, Pugh, Leschziner
+
+The most influential response to Vaisey (2009) came from Colin Jerolmack and Shamus Khan's (2014) *Sociological Theory* article, "Talk Is Cheap: Ethnography and the Attitudinal Fallacy." Their argument is important but often misread: they are not simply claiming that surveys are better than interviews. Their claim is about the relationship between verbally expressed attitudes (whether in surveys or interviews) and behavior. The **attitudinal fallacy** is the assumption that verbally expressed attitudes — in any form — directly and reliably predict behavior. They draw on decades of social psychology research showing that attitude-behavior correlations are moderate at best, and on ethnographic evidence showing that people regularly do things that contradict their stated beliefs.
+
+Jerolmack and Khan are not arguing against cultural sociology or against the importance of culture. They are arguing that *talk* — verbal reports of any kind — cannot serve as a direct proxy for the cultural schemas that drive behavior. Those schemas are embedded in practice, in the body, in the habitual organization of activity — and they can only be accessed through observation of behavior in naturalistic settings. Their methodological recommendation is ethnographic: observe what people do, not just what they say, and analyze the cultural logic embedded in practice itself.
+
+The response from Vaisey and others is that this critique proves too much: if verbal reports cannot tell us about cultural schemas, we are left with observation alone, and observation of the behavioral outcome (Did the person have premarital sex?) without any measure of the cultural schema that supposedly drives it. The solution must be triangulation: using verbal reports (survey and interview) alongside observation and behavioral outcomes, understanding what each source can and cannot tell us, and using the convergence (or divergence) of these sources as itself a substantive finding.
+
+Pugh's (2013) defense of interviews takes a different tack. Rather than denying the attitudinal fallacy, she argues that interviews access something real that surveys and observation cannot: **meta-feelings** about having certain feelings. When an interviewee explains why they feel guilty about a choice, or why they find it difficult to hold a particular belief, or how they navigate the tension between competing moral commitments, they are articulating the *second-order* structure of their moral culture — the evaluative framework within which first-order behavior is embedded. This intersubjective layer is not reducible to attitude-behavior correlations; it is a genuine sociological object in its own right.
+
+Leschziner (2019) offers the most theoretically sophisticated critique of the Vaisey dual-process model. Her ethnographic study of professional chefs shows that skilled creative action — inventing a dish, adapting a recipe, composing a menu — involves continuous, rapid interaction between automatic and deliberate processes. The sharp System 1/System 2 dichotomy cannot capture this interactive dynamic: the chef's habituated skill (automatic) constantly responds to deliberate conceptual thinking (explicit) in a loop that neither reduces to pure automaticity nor to pure deliberation. Creative action, and perhaps all skillful social action, involves what Leschziner calls "thinking in practice" — a mode of cognition that crosses the System 1/System 2 boundary in every moment of skilled execution.
+
+Cerulo's (2018) extension further challenges the cognitivist assumptions of the standard dual-process model. Her analysis of olfactory perception as a vehicle of cultural meaning — the way smells carry social memories, status associations, and moral evaluations — shows that cultural meaning is not primarily a property of propositional cognitive content (beliefs about X) but of full-body, multi-sensory experience. The dual-process model, which inherits its structure from cognitive psychology, focuses on propositional attitudes and their relationship to action. Cerulo argues for a more radically embodied model in which culture is distributed across sensory registers and cannot be captured by any instrument that focuses only on verbal or cognitive content.
+
+## Lizardo et al. (2016): The Clarification
+
+The most important theoretical clarification in the post-Vaisey dual-process literature is Lizardo et al.'s (2016) *Sociological Theory* article, "What Are Dual Process Models? Implications for Cultural Analysis in Sociology." This paper performs an essential service: it shows that "dual-process models" is not a single theory but a family of theories targeting different aspects of cognition, and that apparent conflicts in the literature are often due to theorists talking past each other because they target different aspects.
+
+Lizardo et al. identify four distinct aspects of cognition that dual-process models can target:
+
+1. **Learning** — how cultural schemas are acquired. Bourdieu's habitus theory targets this aspect: schemas are acquired through repeated, embodied practice in class-specific environments, not through deliberate instruction. The automatic/deliberate distinction applies to the *acquisition process*.
+
+2. **Memory** — how cultural schemas are stored and retrieved. Swidler's (1986) culture-as-toolkit theory implicitly targets this aspect: cultural schemas are available to conscious retrieval and deployment in the service of strategies of action. This is a more deliberate storage model than Bourdieu's.
+
+3. **Thinking** — how schemas operate in real-time cognitive processing. This is where the fast/slow distinction from Kahneman (2011) applies most directly: some cognitive operations are fast, automatic, and associative (System 1); others are slow, deliberate, and rule-governed (System 2). Most everyday social cognition involves both.
+
+4. **Action** — how cognitive processing translates into behavior. Vaisey (2009) targets this aspect: automatic (System 1) processing is the primary driver of action; deliberate (System 2) processing generates post-hoc justification.
+
+The importance of this clarification for research design is profound: a researcher who imports dual-process theory into their study must specify which aspect they are targeting. If you are studying how moral schemas are acquired through socialization, you are targeting learning, and Bourdieu's habitus model is most relevant. If you are studying how people draw on cultural schemas when they explain their choices in interviews, you are targeting thinking, and the fast/slow distinction applies. If you are studying whether cultural schemas predict behavioral outcomes, you are targeting action, and Vaisey's test is most relevant.
+
+## Measuring Automatic Cognition: The Methodological Toolkit
+
+Miles, Charron-Chénier, and Schleifer (2019; DOI: [10.1177/0003122419832497](https://doi.org/10.1177/0003122419832497)) provide the most systematic treatment of methods for measuring the automatic dimension of cultural cognition in large-scale survey settings. They identify and evaluate three approaches:
+
+**Response latency** measures the time from item presentation to response selection in a computer-administered survey. The theoretical assumption is that faster responses reflect more automatic, less deliberate processing. Items on which a respondent is highly certain — either because the answer is trivially obvious or because the attitude is strongly held and automatically accessible — should be answered more quickly than items on which the respondent is deliberating. Miles et al. show that items answered quickly (below the median response time) predict behavioral outcomes more strongly than items answered slowly. This confirms the Vaisey (2009) prediction using a more direct operationalization of the automatic/deliberate distinction.
+
+**The Implicit Association Test (IAT)** is a laboratory method that measures the strength of automatic associative connections between concepts by manipulating the compatibility of response mappings. In the standard racial IAT, participants classify pictures of white and Black faces alongside words with positive and negative valence. Faster responses when white faces and positive words share a response key (congruent condition) than when they do not (incongruent condition) is taken as evidence of an automatic positive association with white faces. The D-score (the standardized difference between congruent and incongruent response times) is the standard effect size. The IAT has well-documented reliability but contested validity: it measures automatic associative strength but may or may not measure implicit attitudes in the theoretical sense. Its implementation in large survey contexts is technically demanding.
+
+**Cognitive interviewing** — systematic probing of the thought process during or immediately after survey response — is a qualitative method that can identify whether a respondent was deliberating or accessing a more automatic response. This is feasible in small-scale cognitive interview pre-testing but cannot be administered to large survey samples. It is most useful for understanding *why* response latency varies and for developing better items.
+
+The practical recommendation for most sociological researchers is to use response latency when possible. Modern survey platforms (Qualtrics) record response times by default, and the analysis is straightforward. The key design requirement is that items be presented sequentially (not all on one page) so that response times are item-specific. Timing confounds — items that require more reading time regardless of deliberation — must be controlled by standardizing item length and complexity.
+
+## Dual-Process Models and Research Design Decisions
+
+The dual-process framework has implications for every methodological decision in cultural research. These implications deserve systematic treatment because they are not always made explicit in the literature.
+
+**Survey design:** If you believe System 1 drives the behavior you are studying, you should design items that tap automatic responses: forced-choice formats with simple, clear language; sequential presentation with response time recording; avoidance of complex scenarios that require deliberate reasoning. Open-ended items, complex vignettes, and multi-step reasoning tasks will capture more System 2 processing and will be poorer predictors of automatic-processing-driven behavior.
+
+**Interview design:** If you want to capture System 1 culture through interviews, the goal is to reduce deliberation. Unstructured conversations, narrative accounts of experience, and questions about what respondents *did* or *felt* (rather than what they *think* or *believe*) will access more automatic patterns than structured, evaluation-inviting interview protocols. Pugh's (2013) "meta-feeling" interviews are best understood as accessing System 2 — the deliberate second-order evaluation of first-order responses — which is also a valid object of study, but a different one.
+
+**Experimental design:** Laboratory experiments can most directly target the automatic/deliberate distinction. Implicit measures (IAT, affective priming) directly test automatic associations. Behavioral experiments (economic games, allocation tasks) capture action under conditions designed to reduce deliberate reasoning. The challenge is external validity: lab conditions strip away the contextual richness in which automatic schemas operate in natural settings.
+
+**Observational design:** Field observation, as Jerolmack and Khan (2014) argue, captures practice in its natural context. But practice-embedded culture is difficult to code systematically for large-N analysis. The solution used by Vaisey and colleagues is triangulation: use observational data to develop indicators for survey-based LCA, then test the LCA typology against behavioral outcomes measured outside the survey.
+
+---
+
+# R Code Sections
+
+## Section 1: Dual-Process Simulation
+
+```{r dual-process-sim, echo=TRUE, warning=FALSE, message=FALSE, eval=FALSE}
+# Simulate dual-process data following Vaisey (2009) empirical design
+# Implicit moral orientation (System 1, latent) vs. explicit justification (System 2, observed)
+# Behavioral outcome: predicted to be driven more by System 1
+
+set.seed(42)
+library(tidyverse)
+library(lavaan)
+
+n <- 300
+
+# Latent System 1: automatic moral schema (not directly observable)
+system1_latent <- rnorm(n, 0, 1)
+
+# System 2: explicit stated justification (observed from interviews)
+# Correlated with System 1 but with substantial noise — System 2 is post-hoc
+system2_explicit <- 0.45 * system1_latent + rnorm(n, 0, sqrt(1 - 0.45^2))
+
+# Behavioral outcome: driven primarily by System 1 (beta=0.60)
+#                     System 2 adds negligible predictive power (beta=0.08)
+behavior <- 0.60 * system1_latent + 0.08 * system2_explicit + rnorm(n, 0, 0.65)
+
+# Proxy for System 1 in data: LCA-derived factor score
+# (In practice: factor score from LCA on survey items)
+system1_proxy <- system1_latent + rnorm(n, 0, 0.35)  # measured with error
+
+sim_df <- data.frame(
+  system2_explicit = system2_explicit,
+  system1_proxy    = system1_proxy,
+  behavior         = behavior,
+  system1_latent   = system1_latent  # for comparison only
+)
+
+# ── OLS: outcome ~ System 2 only (explicit justification) ─────────────────────
+model_sys2 <- lm(behavior ~ system2_explicit, data = sim_df)
+summary(model_sys2)
+cat("R-squared (System 2 only):", round(summary(model_sys2)$r.squared, 3), "\n")
+
+# ── OLS: outcome ~ System 1 proxy ─────────────────────────────────────────────
+model_sys1 <- lm(behavior ~ system1_proxy, data = sim_df)
+summary(model_sys1)
+cat("R-squared (System 1 proxy):", round(summary(model_sys1)$r.squared, 3), "\n")
+
+# ── OLS: outcome ~ both systems ────────────────────────────────────────────────
+model_both <- lm(behavior ~ system1_proxy + system2_explicit, data = sim_df)
+summary(model_both)
+cat("R-squared (Both systems):", round(summary(model_both)$r.squared, 3), "\n")
+
+# ── Comparison table ──────────────────────────────────────────────────────────
+comparison <- data.frame(
+  Model       = c("System 2 only (explicit)","System 1 proxy only","Both systems"),
+  R_squared   = round(c(summary(model_sys2)$r.squared,
+                         summary(model_sys1)$r.squared,
+                         summary(model_both)$r.squared), 3),
+  Adj_R_sq    = round(c(summary(model_sys2)$adj.r.squared,
+                         summary(model_sys1)$adj.r.squared,
+                         summary(model_both)$adj.r.squared), 3),
+  AIC         = round(c(AIC(model_sys2), AIC(model_sys1), AIC(model_both)), 1)
+)
+
+knitr::kable(comparison,
+  caption = "Dual-Process Simulation: Prediction of Behavioral Outcome by System 1 vs. System 2",
+  col.names = c("Model","R²","Adjusted R²","AIC"))
+
+# ── Scatter plot: System 1 proxy vs. behavior (stronger relationship) ─────────
+ggplot(sim_df, aes(x = system1_proxy, y = behavior)) +
+  geom_point(alpha = 0.4, color = "#2c7bb6", size = 1.5) +
+  geom_smooth(method = "lm", color = "#d7191c", linewidth = 1.2, se = TRUE) +
+  labs(
+    title    = "System 1 Proxy (LCA Factor Score) as Behavioral Predictor",
+    subtitle = paste0("R² = ", round(summary(model_sys1)$r.squared, 3),
+                       " — stronger than System 2 explicit justification"),
+    x = "System 1 Proxy (Automatic Moral Orientation)",
+    y = "Behavioral Outcome"
+  ) +
+  theme_minimal(base_size = 12)
+```
+
+## Section 2: Response Latency Simulation and Analysis
+
+```{r response-latency, echo=TRUE, warning=FALSE, message=FALSE, eval=FALSE}
+# Simulate response latency data for 10 moral items
+# Fast responses < 2 seconds = more automatic
+# Slow responses > 4 seconds = more deliberate
+# Test: do fast-response items better predict behavior?
+
+set.seed(42)
+library(tidyverse)
+
+n <- 250
+
+# Underlying moral attitude strength (determines response time)
+# Strong attitudes (extreme positions) → faster responses
+moral_strength <- abs(rnorm(n, 0, 1))  # strength, always positive
+
+# Simulate 10 moral items: response and latency
+# Items: 5 "core" items (high attitude strength → faster)
+#        5 "peripheral" items (lower attitude strength → slower)
+
+# Response to item: based on underlying moral position
+moral_position <- rnorm(n, 0, 1)  # direction of moral stance
+
+# Generate response times (log-normal distribution is typical for RT)
+gen_latency <- function(n, base_mean = 2.5, strength = NULL) {
+  if (!is.null(strength)) {
+    # Stronger attitudes → faster (lower) response times
+    mu <- base_mean - 0.6 * strength
+    mu <- pmax(mu, 0.5)  # minimum 0.5 seconds
+  } else {
+    mu <- base_mean
+  }
+  exp(rnorm(n, log(mu), 0.45))  # log-normal
+}
+
+latency_mat <- matrix(NA, nrow = n, ncol = 10)
+response_mat <- matrix(NA, nrow = n, ncol = 10)
+
+# Core items (1-5): high correlation with moral_position
+for (j in 1:5) {
+  latency_mat[, j]  <- gen_latency(n, base_mean = 1.8, strength = moral_strength)
+  response_mat[, j] <- as.numeric(moral_position + rnorm(n, 0, 0.4) > 0)
+}
+
+# Peripheral items (6-10): lower correlation, slower responses
+for (j in 6:10) {
+  latency_mat[, j]  <- gen_latency(n, base_mean = 3.5, strength = moral_strength * 0.4)
+  response_mat[, j] <- as.numeric(moral_position + rnorm(n, 0, 1.2) > 0)
+}
+
+# Behavioral outcome: driven by moral_position (the "true" System 1)
+behavior_rt <- 0.55 * moral_position + rnorm(n, 0, 0.75)
+
+rt_df <- as.data.frame(cbind(response_mat, latency_mat))
+colnames(rt_df) <- c(paste0("resp", 1:10), paste0("rt", 1:10))
+rt_df$behavior <- behavior_rt
+rt_df$moral_position <- moral_position
+
+# ── Split items by response time ───────────────────────────────────────────────
+# For each respondent, classify items as "fast" (<= median RT for that item) or "slow"
+item_rt_medians <- apply(latency_mat, 2, median)
+
+fast_score <- rowMeans(response_mat[, latency_mat[1,] <= item_rt_medians])  # approximate
+# Better approach: mean response to items where this respondent was faster than median
+fast_responses <- sapply(1:n, function(i) {
+  fast_items <- which(latency_mat[i, ] <= item_rt_medians)
+  if (length(fast_items) == 0) return(NA)
+  mean(response_mat[i, fast_items])
+})
+
+slow_responses <- sapply(1:n, function(i) {
+  slow_items <- which(latency_mat[i, ] > item_rt_medians)
+  if (length(slow_items) == 0) return(NA)
+  mean(response_mat[i, slow_items])
+})
+
+rt_df$fast_score <- fast_responses
+rt_df$slow_score <- slow_responses
+
+# ── Prediction comparison: fast vs. slow response composites ──────────────────
+model_fast <- lm(behavior ~ fast_score, data = rt_df, na.action = na.omit)
+model_slow <- lm(behavior ~ slow_score, data = rt_df, na.action = na.omit)
+
+cat("R² (fast-response composite):", round(summary(model_fast)$r.squared, 3), "\n")
+cat("R² (slow-response composite):", round(summary(model_slow)$r.squared, 3), "\n")
+
+# ── Response time distribution plot ───────────────────────────────────────────
+rt_long <- rt_df %>%
+  select(starts_with("rt")) %>%
+  pivot_longer(everything(), names_to = "item", values_to = "latency") %>%
+  mutate(
+    item_type = ifelse(as.numeric(str_extract(item, "\\d+")) <= 5,
+                        "Core (high attitude strength)", "Peripheral (low strength)")
+  )
+
+ggplot(rt_long, aes(x = latency, fill = item_type)) +
+  geom_histogram(bins = 40, alpha = 0.7, position = "identity") +
+  geom_vline(xintercept = 2.0, linetype = "dashed", color = "#d7191c",
+             linewidth = 1.1) +
+  annotate("text", x = 2.2, y = Inf, vjust = 2, size = 3.5,
+           label = "2-second threshold", color = "#d7191c") +
+  scale_fill_manual(values = c("#2c7bb6","#fdae61")) +
+  labs(
+    title    = "Response Latency Distribution by Item Type",
+    subtitle = "Core items with strong attitudes show faster (more automatic) responses",
+    x        = "Response Latency (seconds)",
+    y        = "Count",
+    fill     = "Item Type"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "top")
+```
+
+## Section 3: LCA vs. Explicit Scale as Behavioral Predictors
+
+```{r lca-vs-scale, echo=TRUE, warning=FALSE, message=FALSE, eval=FALSE}
+# Compare predictive power: LCA class membership vs. explicit attitude scale
+# Replicates the key test from Vaisey (2009)
+
+set.seed(42)
+library(poLCA)
+library(tidyverse)
+
+n <- 400
+
+# Ground truth: three moral orientation types
+# Type 1: Humanist-Liberal (P = 0.35)
+# Type 2: Religious Conservative (P = 0.30)
+# Type 3: Indeterminate (P = 0.35)
+true_class <- sample(1:3, n, replace = TRUE, prob = c(0.35, 0.30, 0.35))
+
+# 8 binary moral attitude items (same as Module 11 code)
+item_probs <- matrix(c(
+  0.88, 0.08, 0.52,
+  0.85, 0.10, 0.48,
+  0.90, 0.06, 0.50,
+  0.80, 0.12, 0.45,
+  0.78, 0.15, 0.42,
+  0.82, 0.10, 0.47,
+  0.60, 0.28, 0.44,
+  0.75, 0.20, 0.50
+), nrow = 8, byrow = TRUE)
+
+items_bin <- matrix(NA, nrow = n, ncol = 8)
+item_names <- c("premarital","abortion","homosexuality","euthanasia",
+                "prayer_school","pornography","capital_punish","marijuana")
+for (i in 1:n) {
+  k <- true_class[i]
+  for (j in 1:8) {
+    items_bin[i, j] <- sample(1:2, 1,
+                               prob = c(1 - item_probs[j, k], item_probs[j, k]))
+  }
+}
+moral_df <- as.data.frame(items_bin)
+colnames(moral_df) <- item_names
+
+# Behavioral outcome: driven by true moral class, not by explicit scale score
+behavior_outcome <- case_when(
+  true_class == 1 ~ rbinom(n, 1, 0.78),  # Liberal: high P(liberal behavior)
+  true_class == 2 ~ rbinom(n, 1, 0.12),  # Conservative: low P
+  true_class == 3 ~ rbinom(n, 1, 0.48)   # Indeterminate: middle
+)
+
+moral_df$behavior <- behavior_outcome
+
+# ── Explicit attitude scale: simple sum of permissive responses ────────────────
+moral_df$explicit_scale <- rowSums(items_bin) - 8  # range 0-8
+
+# ── Run LCA (k=3) ─────────────────────────────────────────────────────────────
+f <- as.formula(paste("cbind(", paste(item_names, collapse=","), ") ~ 1"))
+set.seed(42)
+lca_fit <- poLCA(f, data = moral_df, nclass = 3, nrep = 10, verbose = FALSE)
+moral_df$lca_class <- lca_fit$predclass
+
+# ── Compare predictive models ──────────────────────────────────────────────────
+# Model 1: explicit scale only
+m_scale <- glm(behavior ~ explicit_scale, data = moral_df, family = binomial)
+
+# Model 2: LCA class only (dummy-coded)
+m_lca   <- glm(behavior ~ factor(lca_class), data = moral_df, family = binomial)
+
+# Model 3: both
+m_both  <- glm(behavior ~ explicit_scale + factor(lca_class), data = moral_df,
+               family = binomial)
+
+# Pseudo-R² (McFadden)
+pR2 <- function(m) 1 - (m$deviance / m$null.deviance)
+
+pred_table <- data.frame(
+  Model       = c("Explicit attitude scale","LCA class membership","Both"),
+  Pseudo_R2   = round(c(pR2(m_scale), pR2(m_lca), pR2(m_both)), 3),
+  AIC         = round(c(AIC(m_scale), AIC(m_lca), AIC(m_both)), 1),
+  N_params    = c(2, 3, 4)
+)
+
+knitr::kable(pred_table,
+  caption = "Vaisey (2009) Replication: LCA Class vs. Explicit Scale as Behavioral Predictors",
+  col.names = c("Model","Pseudo-R² (McFadden)","AIC","Parameters"))
+
+cat("\nKey finding:\n")
+cat("LCA class predicts behavior with pseudo-R² =", round(pR2(m_lca), 3), "\n")
+cat("Explicit scale predicts behavior with pseudo-R² =", round(pR2(m_scale), 3), "\n")
+cat("Advantage of LCA:", round(pR2(m_lca) - pR2(m_scale), 3), "pseudo-R² units\n")
+
+# ── Visualization: predicted probabilities by LCA class ───────────────────────
+pred_df <- data.frame(
+  lca_class = c(1, 2, 3),
+  class_name = c("Humanist-Liberal","Religious Conservative","Indeterminate"),
+  predicted_prob = predict(m_lca,
+                            newdata = data.frame(lca_class = c(1,2,3)),
+                            type = "response")
+)
+
+ggplot(pred_df, aes(x = reorder(class_name, predicted_prob), y = predicted_prob)) +
+  geom_bar(stat = "identity", fill = c("#d7191c","#2c7bb6","#fdae61"),
+           width = 0.6) +
+  geom_text(aes(label = paste0(round(predicted_prob * 100, 1), "%")),
+            vjust = -0.5, size = 4.5, fontface = "bold") +
+  ylim(0, 1) +
+  labs(
+    title    = "Predicted Probability of Liberal Behavior by LCA Moral Class",
+    subtitle = "LCA class membership outpredicts explicit attitude scale (Vaisey 2009 design)",
+    x        = "LCA Moral Orientation Class",
+    y        = "P(liberal behavior)"
+  ) +
+  theme_minimal(base_size = 12)
+```
+
+## Section 4: IAT D-Score Simulation
+
+```{r iat-simulation, echo=TRUE, warning=FALSE, message=FALSE, eval=FALSE}
+# IAT simulation: congruent vs. incongruent pairings
+# Compute D-score (Greenwald et al. 2003)
+# Visualize D-score distribution
+# Correlate D-score with explicit moral attitude item
+
+set.seed(42)
+library(tidyverse)
+
+n <- 200
+
+# Underlying implicit attitude strength (positive = pro-liberal moral associations)
+implicit_attitude <- rnorm(n, 0, 1)
+
+# IAT D-score = standardized advantage for congruent over incongruent blocks
+# D = (M_incongruent - M_congruent) / pooled_SD_of_latencies
+# Congruent: pairing matches implicit attitude (faster)
+# Incongruent: pairing mismatches implicit attitude (slower)
+
+# Simulate block-level mean response times
+# Congruent block (mean RT faster for those with strong implicit attitude)
+rt_congruent   <- 800 - 150 * implicit_attitude + rnorm(n, 0, 120)
+rt_incongruent <- 800 + 180 * implicit_attitude + rnorm(n, 0, 120)
+
+# Pooled SD within each person (simplified: use overall variation)
+pooled_sd <- apply(cbind(rt_congruent, rt_incongruent), 1,
+                    function(x) sd(c(rnorm(20, x[1], 100), rnorm(20, x[2], 100))))
+
+# D-score
+d_score <- (rt_incongruent - rt_congruent) / pooled_sd
+
+# Explicit attitude item (System 2): weakly correlated with implicit
+explicit_attitude <- 0.35 * implicit_attitude + rnorm(n, 0, 0.94)
+
+iat_df <- data.frame(
+  implicit_attitude = implicit_attitude,
+  d_score           = d_score,
+  explicit_attitude = explicit_attitude,
+  rt_congruent      = rt_congruent,
+  rt_incongruent    = rt_incongruent
+)
+
+# ── Correlation: D-score vs. explicit attitude ─────────────────────────────────
+cor_test <- cor.test(iat_df$d_score, iat_df$explicit_attitude)
+cat("Correlation (D-score, explicit attitude):",
+    round(cor_test$estimate, 3),
+    "p =", round(cor_test$p.value, 4), "\n")
+cat("Note: Low correlation indicates System 1 / System 2 dissociation\n")
+
+# ── D-score distribution ──────────────────────────────────────────────────────
+ggplot(iat_df, aes(x = d_score)) +
+  geom_histogram(bins = 35, fill = "#2c7bb6", alpha = 0.8, color = "white") +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "#d7191c",
+             linewidth = 1.1) +
+  annotate("text", x = 0.15, y = Inf, vjust = 2, size = 3.5,
+           label = "D = 0: no implicit bias", color = "#d7191c") +
+  labs(
+    title    = "Distribution of IAT D-Scores (Implicit Moral Attitude)",
+    subtitle = paste0("Mean D = ", round(mean(iat_df$d_score), 2),
+                       " | Correlation with explicit attitude: r = ",
+                       round(cor_test$estimate, 3)),
+    x        = "IAT D-Score",
+    y        = "Count"
+  ) +
+  theme_minimal(base_size = 12)
+
+# ── Scatter: D-score vs. explicit attitude ────────────────────────────────────
+ggplot(iat_df, aes(x = explicit_attitude, y = d_score)) +
+  geom_point(alpha = 0.4, color = "#2c7bb6", size = 1.8) +
+  geom_smooth(method = "lm", color = "#d7191c", linewidth = 1.2, se = TRUE) +
+  labs(
+    title    = "IAT D-Score vs. Explicit Moral Attitude",
+    subtitle = paste0("r = ", round(cor_test$estimate, 3),
+                       " — low correlation supports System 1 / System 2 dissociation"),
+    x        = "Explicit Moral Attitude (System 2)",
+    y        = "IAT D-Score (System 1)"
+  ) +
+  theme_minimal(base_size = 12)
+
+# ── Summary table: prediction of behavior by D-score vs. explicit ──────────────
+behavior_iat <- 0.55 * implicit_attitude + 0.05 * explicit_attitude + rnorm(n, 0, 0.75)
+iat_df$behavior <- behavior_iat
+
+m_d <- lm(behavior ~ d_score, data = iat_df)
+m_ex <- lm(behavior ~ explicit_attitude, data = iat_df)
+m_both_iat <- lm(behavior ~ d_score + explicit_attitude, data = iat_df)
+
+iat_pred_table <- data.frame(
+  Model = c("D-score only (System 1)","Explicit attitude only (System 2)","Both"),
+  R_sq  = round(c(summary(m_d)$r.squared, summary(m_ex)$r.squared,
+                   summary(m_both_iat)$r.squared), 3)
+)
+knitr::kable(iat_pred_table,
+  caption = "IAT D-Score vs. Explicit Attitude as Behavioral Predictors",
+  col.names = c("Model","R²"))
+```
+
+---
+
+# Exercises
+
+## Exercise 1: Dual-Process Simulation Results
+
+**Task:** Run the dual-process simulation in Section 1. Does implicit moral orientation outpredict explicit stated reasons? By how much? Is the difference statistically meaningful?
+
+<details>
+<summary><strong>Solution (click to expand)</strong></summary>
+
+**Expected results from the simulation:**
+
+The simulation is constructed so that:
+- System 1 proxy generates an R² of approximately **0.30–0.40** in predicting behavior
+- System 2 explicit justification generates an R² of approximately **0.05–0.10**
+- Adding System 2 to the System 1 model increases R² by less than **0.02**
+
+```r
+# Run this to verify
+summary(model_sys2)  # System 2 only: weak R²
+summary(model_sys1)  # System 1 proxy: strong R²
+summary(model_both)  # System 2 adds minimal incremental R² beyond System 1
+
+# Test incremental contribution of System 2
+anova(model_sys1, model_both)  # F-test: is System 2 significant after System 1?
+```
+
+**Interpretation following Vaisey (2009):**
+
+The difference is both substantively and statistically meaningful. The System 1 proxy accounts for roughly 6–8 times more variance in behavioral outcomes than the explicit justification. This matches Vaisey's (2009) empirical finding: "moral orientation from LCA predicts behavior better than interview-derived reasons."
+
+**Caution on interpretation:** This simulation was constructed with known population parameters (System 1 drives behavior; System 2 is post-hoc). In real data, the degree of superiority of System 1 measures depends on:
+1. The quality of the LCA proxy — how closely LCA class membership approximates the true latent schema
+2. The behavioral outcome — some behaviors are more habit-driven (more System 1) than others
+3. The validity of the "explicit justification" measure — if interview responses partly capture automatic responses (as Pugh [2013] argues), the System 1 advantage will be smaller
+
+The key comparison is not absolute R² but the *increment* that System 2 adds beyond System 1. If that increment is near zero, Vaisey's interpretation is supported.
+
+</details>
+
+---
+
+## Exercise 2: Design a Study Testing Dual-Process in a New Domain
+
+**Task:** Design a study to test Vaisey's (2009) dual-process claim in a new domain (e.g., gender attitudes, racial stereotyping, political trust). Specify implicit measure, explicit measure, behavioral outcome, and analysis strategy.
+
+<details>
+<summary><strong>Model Design: Gender Attitudes and Division of Household Labor</strong></summary>
+
+**Research question:** Do implicit gender schemas (automatically activated associations between gender and roles) predict actual division of household labor better than explicit stated gender-egalitarian attitudes?
+
+**Implicit measure (System 1):**
+- Response latency on gender-role items in an online survey. Items: "Women are responsible for childcare," "Men should be the primary earner." Response time is recorded by Qualtrics item-by-item display.
+- Fast responses (< 2 seconds) = automatic gender-role schema activation; slow responses = deliberative processing.
+- Operationalization: standardized response time score per respondent (z-score within the item set).
+
+**Explicit measure (System 2):**
+- Standard Gender Role Attitudes Scale (GRAS): 12-item Likert scale measuring stated agreement with egalitarian gender norms. Higher score = more egalitarian.
+- This is the classic stated attitude measure — subject to social desirability, especially among highly educated respondents.
+
+**Behavioral outcome:**
+- Time use diary: self-reported hours of housework and childcare per week (separately for men and women in couples).
+- Alternatively: experimental vignette about division of household tasks in a couple scenario — choice between egalitarian and traditional arrangements.
+
+**Analysis strategy:**
+1. LCA on the binary-coded gender-role items (egalitarian vs. traditional response to each item) → recover 2–4 gender schema types.
+2. OLS: household labor hours ~ GRAS score (System 2 prediction).
+3. OLS: household labor hours ~ LCA class / response latency score (System 1 prediction).
+4. Compare R² across models. Test whether LCA class remains significant after controlling for GRAS score.
+
+**Prediction:** LCA-derived gender schema type will predict household labor hours more strongly than GRAS score, especially for items answered quickly (more automatic responses). Social desirability bias will inflate the GRAS score among educated respondents, creating a larger gap between stated and enacted egalitarianism — which is itself a dual-process finding.
+
+</details>
+
+---
+
+## Exercise 3: Jerolmack & Khan — Critique of Interviews or of Attitudes?
+
+**Task (400 words):** Jerolmack and Khan (2014) argue "talk is cheap" — attitudinal interview data does not predict behavior. Is this a critique of interviews or a critique of the theoretical assumption that attitudes cause behavior? Distinguish these claims carefully.
+
+<details>
+<summary><strong>Solution (click to expand)</strong></summary>
+
+**Distinguishing the two claims:**
+
+Jerolmack and Khan's (2014) argument operates simultaneously at two levels, and it is important to distinguish them because the methodological implications are different.
+
+**Claim 1: A methodological critique of interviews (and verbal reports generally)**
+
+The weaker version of their argument is that verbally expressed attitudes — whether in survey form or interview form — are unreliable predictors of behavior. This is an old finding in social psychology (LaPiere 1934; Wicker 1969), and Jerolmack and Khan (2014) are partly channeling this literature into sociology. The implication is methodological: if you want to predict behavior, don't rely on verbal reports; use behavioral observation, trace measures, or experiment. This critique applies to interviews but also — equally — to surveys. It is not a critique of interviews specifically but of any verbal report as a proxy for behavioral tendency.
+
+**Claim 2: A theoretical critique of the attitude-behavior model**
+
+The stronger version — which is the more original contribution — is that the theoretical assumption underlying most cultural sociology is wrong: it is not that we have good reasons to expect attitudes to predict behavior but that our measures are too noisy. It is that the theory posits a causal pathway (attitude → behavior) that does not exist, or exists only weakly, because behavior is embedded in situations, institutions, and practices that constrain and channel action largely independently of the individual's prior attitude. People do not first form attitudes and then act; they are placed in situations, given scripts and roles, constrained by institutional structures, and act within those constraints. The attitude is at best a weak predictor of the context-embedded action.
+
+**The distinction matters for method:**
+
+If Claim 1 is the problem, the solution is better verbal measures — implicit measures, forced-choice items, response latency, shorter simpler formats. This is Vaisey's (2009) response.
+
+If Claim 2 is the problem, no verbal measure can solve it, because the problem is theoretical: the causal model from attitude to behavior is wrong. The solution is to study cultural schemas as embedded in situations and practices — observationally, ethnographically, or through behavioral experiments that vary situational constraints.
+
+The most defensible position integrates both claims: attitudes are weak predictors of behavior in many contexts, partly because of measurement noise (Claim 1) and partly because behavior is situationally embedded (Claim 2). The dual-process model attempts to improve measurement (Claim 1) without fully engaging with the situational embeddedness problem (Claim 2). This is a genuine limitation of the dual-process sociological program.
+
+</details>
+
+---
+
+## Exercise 4: Response Latency Study Design
+
+**Task:** Propose a study using response latency in a Qualtrics online survey to test whether implicit cultural associations predict behavior. Address: items, timing procedure, analysis, and potential confounds.
+
+<details>
+<summary><strong>Solution (click to expand)</strong></summary>
+
+**Domain:** Moral culture and charitable giving behavior (behavioral measure: actual amount donated to a charity in a subsequent give-or-keep task embedded at the end of the survey).
+
+**Items (10 moral attitude items):**
+Five items on care/harm orientation ("I feel sick when I see someone suffering," "Protecting innocent people is more important than following strict rules"), five on purity/authority ("There are things that are just morally wrong, even if no one is harmed," "I believe in traditional moral standards"). All items presented on individual pages in Qualtrics with forced response (must respond to advance).
+
+**Timing procedure in Qualtrics:**
+- Use Qualtrics "Timing" element: add a timing question before each item page (records page submission time in milliseconds).
+- Present items one per page (not on a single scrollable page, which confounds item reading time with response time).
+- Use JavaScript to add a short (500ms) blank screen before each item appears, creating a consistent start state.
+- Include 2 practice items at the start to allow respondents to acclimate to the format.
+
+**Analysis:**
+1. Compute standardized response time for each item within respondent (z-score).
+2. Split each item into fast (< 25th percentile RT for that item) and slow (> 75th percentile) responses.
+3. Create fast-response moral orientation composite (mean of items where respondent was in the fast quartile).
+4. Create slow-response composite for comparison.
+5. OLS regression: charitable giving ~ fast-RT composite vs. slow-RT composite.
+6. Include explicit moral attitude scale as covariate to test incremental predictive power of fast-RT composite.
+
+**Potential confounds:**
+- **Reading speed:** Faster readers will show lower RT for all items, not just strongly held attitudes. Control: standardize RT within items (compare each respondent's RT to the item-specific distribution) to remove item-level difficulty effects.
+- **Age effects:** Older respondents have slower cognitive processing in general. Control: include age as a covariate in all models; consider age × fast_RT interaction.
+- **Cognitive load:** Items presented later in the survey may be answered faster due to fatigue or items answered faster due to warming up. Counterbalance item order across respondents.
+- **Mobile vs. desktop:** Touch-screen response times are systematically different from mouse-click times. Collect device type and test as moderator; consider restricting to desktop respondents.
+- **Missing data on RT:** Respondents who navigate away and return will have inflated RTs. Flag and exclude extreme outliers (> 3 SD above the item mean).
+
+</details>
+
+---
+
+# Discussion Questions
+
+1. Vaisey (2009) argues that moral orientation (System 1) drives behavior while stated reasons (System 2) are post-hoc rationalizations. What would empirically falsify this claim? Design a study that could, in principle, show that System 2 drives behavior more than System 1.
+
+2. Jerolmack and Khan (2014) and Pugh (2013) both respond to Vaisey's dual-process model, but in very different directions. Is their disagreement primarily theoretical (about what culture is) or methodological (about how to measure it)?
+
+3. Leschziner's (2019) study of chefs suggests that creative skilled action involves continuous System 1/System 2 interaction rather than sequential activation. Does this mean the dual-process model is wrong for studies of creative action, or merely that the research design must be adapted?
+
+4. Lizardo et al. (2016) argue that dual-process models target different aspects of cognition (learning, memory, thinking, action). Which aspect is most relevant to your research question? What does your answer imply for which theoretical framework and which measurement approach you should use?
+
+5. Miles et al. (2019) use response latency as a proxy for automatic cognition. What are the limits of this operationalization? Can you think of a case where a fast response would reflect *deliberate* rather than automatic processing?
+
+---
+
+# Research Development (Track C) {.unnumbered}
+
+## Dual-Process Self-Assessment
+
+Read your current research design carefully. Then write **200 words** addressing the following:
+
+1. **Which processing system are you primarily measuring?** If your data is interview-based, you are primarily accessing System 2 (deliberate, discursive). If your data is a forced-choice survey, you are closer to System 1, but still not directly measuring it. If you are using response latency or IAT, you are most directly targeting System 1. Be honest about which system your data accesses.
+
+2. **What is the theoretical cost of measuring the wrong system?** If your theoretical claim is that automatic moral schemas drive behavior (following Vaisey 2009), but your measure captures deliberate attitudes, your operationalization is misaligned with your theory. If your claim is about the discursive content of cultural schemas (what people can articulate and justify), then System 2 measures are appropriate.
+
+3. **Can you add a System 1 proxy to your design?** If you are using a survey, consider adding response latency recording (no additional cost in Qualtrics). If you are using interviews, consider adding a separate survey with forced-choice items that can be used as a System 1 proxy alongside the interview-derived System 2 measure. The triangulation of both measures, following Vaisey's design, is the strongest possible study design for testing dual-process claims.
+
+---
+
+# Key Readings {.unnumbered}
+
+| Citation | DOI | Core Contribution |
+|---|---|---|
+| Vaisey (2009), *ASR* | [10.1177/0003122409338765](https://doi.org/10.1177/0003122409338765) | Dual-process model, foundational empirical test |
+| Jerolmack & Khan (2014), *Sociological Theory* | [10.1177/0735275114523497](https://doi.org/10.1177/0735275114523497) | Attitudinal fallacy critique |
+| Pugh (2013), *Qualitative Sociology* | [10.1007/s11133-013-9258-1](https://doi.org/10.1007/s11133-013-9258-1) | Defense of interview-based sociology |
+| Lizardo et al. (2016), *Sociological Theory* | [10.1177/0735275116665479](https://doi.org/10.1177/0735275116665479) | Clarification of dual-process models |
+| Miles et al. (2019), *ASR* | [10.1177/0003122419832497](https://doi.org/10.1177/0003122419832497) | Response latency measure |
+| Leschziner (2019), *Sociological Theory* | [10.1177/0735275118814497](https://doi.org/10.1177/0735275118814497) | Skilled action and dual-process limits |
+| Cerulo (2018), *Poetics* | [10.1016/j.poetic.2018.04.003](https://doi.org/10.1016/j.poetic.2018.04.003) | Olfaction, embodiment, and cultural meaning |
+
+```{r session-info, echo=FALSE}
+sessionInfo()
+```

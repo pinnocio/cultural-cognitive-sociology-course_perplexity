@@ -1,0 +1,858 @@
+---
+title: "Module 4: Latent Variable Models I"
+subtitle: "Exploratory Factor Analysis, Confirmatory Factor Analysis, and Latent Class Analysis"
+author: "MA Cultural and Cognitive Sociology"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    theme: flatly
+    code_folding: show
+    number_sections: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+```
+
+# Weeks 7–8: Latent Variable Models
+
+## Overview
+
+This module introduces the statistical infrastructure that underlies the operationalization of cultural constructs in large-N research. The argument has been developed across the preceding modules that cultural sociology's core theoretical constructs — schemas, moral orientations, cultural capital, habitus, institutional logics — are *latent*: they are not directly observable but must be inferred from patterns in observable indicators. Latent variable models formalize this inferential logic. They specify the relationship between the theoretical construct (the latent variable) and the observable variables (the indicators), estimate that relationship from the data, and provide formal criteria for assessing whether the specification is adequate.
+
+There are two main families of latent variable models relevant to cultural sociology, corresponding to different theoretical assumptions about the nature of the underlying construct. *Continuous latent variable models* — EFA and CFA — assume that the construct varies along one or more continuous dimensions and that each respondent has a location on that continuum. *Categorical latent variable models* — LCA and its variants — assume that the population contains discrete latent subgroups (classes) with characteristic response patterns. The choice between these model families is a theoretical choice, not merely a statistical one: it encodes the researcher's claim about whether the underlying cultural construct is better understood as a dimension (more/less cultural capital) or a typology (traditionalist/moderate/progressive moral orientation). This module teaches both families in depth and develops criteria for choosing between them.
+
+---
+
+## 1. Why Latent Variable Models? The Measurement Problem in Cultural Sociology
+
+Cultural constructs are not directly measurable. This is not merely a practical limitation — a temporary insufficiency of our measuring instruments that might eventually be overcome by better survey design. It is a constitutive feature of the constructs themselves. A schema, in the theoretical sense established in Module 3, is a cognitive structure that operates automatically and prereflectively; it is not the kind of thing that a respondent could report directly on a survey, even in principle. A moral orientation, in Vaisey's (2009) sense, is a latent schematic structure that generates moral intuitions; what respondents report when asked to explain their moral views is their System 2 justification, not the System 1 orientation itself (DOI: 10.1086/597179). Cultural capital, in Bourdieu's embodied sense, is a set of practical competencies and aesthetic dispositions that are acquired through socialization; no single survey item can capture it.
+
+Latent variable models address this problem by treating the unobservable construct as a latent variable that is inferred from the pattern of covariation among observable indicators. The inferential logic is this: if a set of observable variables all reflect the same underlying latent construct, they will co-vary with one another in the data. The correlation between "concert attendance" and "museum visits" exists because both are indicators of the same underlying cultural capital; the correlation between "prayer frequency" and "biblical literalism" exists because both are indicators of the same underlying religious traditionalism. The latent variable model extracts the shared variance among indicators and attributes it to the latent construct, discarding the specific variance (measurement error) in each item.
+
+The *measurement model* — the specification of which indicators reflect which latent variables — is itself a theoretical claim that must be justified on substantive grounds before it is tested statistically. Choosing indicators for a latent variable model is not a statistical question but a conceptual one: which observable variables are conceptually linked to the theoretical construct, and in what direction? This is why modules 1–3, which developed the theoretical framework, are prerequisites for the statistical work of this module.
+
+The distinction between *reflective* and *formative* measurement models is theoretically important in cultural sociology but frequently overlooked. In a *reflective* model, the latent construct is theoretically prior and *causes* the indicator responses: respondents score high on classical music listening because they have high cultural capital, not the other way around. This is the standard assumption in factor analysis and LCA. In a *formative* model, the indicators *define* the construct rather than reflecting it: a person has high cultural capital because they read books, attend concerts, and hold a degree — the capital is constituted by the sum of these activities, not a prior entity that causes them. Most cultural constructs are best modeled as reflective, but Bourdieu's institutionalized cultural capital — which is literally constituted by credentials — may be better modeled formatively. The distinction matters for model specification and for the interpretation of psychometric properties.
+
+---
+
+## 2. EFA: Logic, Workflow, and the Rotation Problem
+
+Exploratory Factor Analysis is a data-driven method for identifying latent dimensions underlying a correlation matrix. It is the appropriate method when the researcher has theoretical hypotheses about the approximate number of factors and their substantive content but has not committed to a specific loading pattern. In cultural sociology, EFA is the natural first step when working with a battery of cultural or attitudinal items whose factor structure has not been established in the specific population under study.
+
+The mathematical logic of EFA is the decomposition of the observed correlation matrix into a smaller number of factors that, together, account for the common variance among items. Principal Axis Factoring (PAF) and Maximum Likelihood (ML) estimation are the two main extraction methods. PAF iteratively estimates communalities (the proportion of each item's variance shared with the other items) and is more robust when normality assumptions are violated, which is typical of Likert-scale cultural data. ML estimation is more efficient when the data meet normality assumptions and produces test statistics (the chi-square goodness-of-fit test) that allow formal comparison of factor solutions.
+
+The *rotation problem* is theoretically the most important decision in EFA and is most frequently handled thoughtlessly. Mathematically, there are infinitely many rotation solutions that fit the data equally well. Rotation chooses among these equivalent solutions by imposing a simplicity criterion. *Orthogonal* rotations (Varimax, Quartimax) require that the extracted factors be uncorrelated with one another. This is almost never theoretically justified in cultural sociology: if we are extracting factors for "moral traditionalism" and "religious observance," we expect these to be positively correlated. Imposing orthogonal rotation on correlated factors distorts the solution by forcing each item to load as cleanly as possible on one factor without acknowledging the inter-factor correlation, producing an artifactually cleaner solution that misrepresents the actual structure of the cultural domain.
+
+*Oblique* rotations (Oblimin, Promax) allow factors to correlate and almost always produce more accurate representations of cultural data. The trade-off is interpretive complexity: the oblique solution produces two loading matrices (the pattern matrix, showing each item's unique relationship with each factor, and the structure matrix, showing each item's total correlation with each factor, including indirect paths through factor correlations), and both must be examined for a complete interpretation. For most cultural sociology applications, the pattern matrix is the appropriate basis for interpretation.
+
+The number of factors to extract is determined by parallel analysis — a Monte Carlo-based procedure that compares the eigenvalues obtained from the actual data to the eigenvalues expected by chance from random data of the same size. Factors with eigenvalues exceeding the corresponding random eigenvalue should be retained. The traditional eigenvalue-greater-than-1 rule (Kaiser criterion) systematically overestimates the number of factors and should not be used. Cross-loadings — items that load substantially on more than one factor — are not failures of the factor solution but theoretical signals about construct overlap and should be reported and interpreted rather than eliminated.
+
+---
+
+## 3. CFA: Theory-Testing and Model Fit
+
+Confirmatory Factor Analysis represents the theory-testing complement to EFA's exploratory approach. In CFA, the researcher specifies in advance exactly which items load on which factors and which inter-factor correlations are estimated. The model is then estimated and evaluated against the data using formal fit indices. The shift from EFA to CFA is the shift from "what structure is in this data?" to "does this theoretically specified structure fit this data?"
+
+Model specification in CFA is done through lavaan syntax (Rosseel, 2012), which provides an R interface for the full range of SEM models. The specification assigns each indicator to its latent variable using the `=~` (measured by) operator and optionally specifies inter-factor correlations, residual covariances, and equality constraints. Identification — the requirement that the model have enough constraints to produce unique parameter estimates — is achieved by either fixing the latent variable variance to 1 (standardized solution) or constraining the first indicator's loading to 1 (marker variable constraint).
+
+Model fit is assessed through a combination of global fit indices, each capturing a different aspect of fit and having different sensitivities to sample size and model complexity. The comparative fit index (CFI) and the Tucker-Lewis Index (TLI) compare the target model to a null model of no factor structure; values >.95 indicate acceptable fit. The Root Mean Square Error of Approximation (RMSEA) measures the average misfit per degree of freedom; values <.06 indicate good fit and <.08 acceptable fit. The Standardized Root Mean Residual (SRMR) measures the average discrepancy between observed and model-implied correlations; values <.08 are acceptable. These thresholds are approximate guidelines, not hard rules, and should be interpreted in combination rather than singly (Hu & Bentler 1999).
+
+Modification indices identify the parameter constraints in the model whose relaxation would most improve fit. The MI for a cross-loading (an indicator loading on a factor other than its assigned factor) suggests that the item is actually related to both factors — theoretically important information about the boundaries of the construct. The MI for a residual covariance suggests that two items share variance beyond what their common factor accounts for — often indicating item wording similarity or a substantive sub-domain not captured by the factor structure. The danger of modification indices is overfitting: if the researcher applies enough modifications, any model can be made to fit any dataset. Modifications should only be made when they are theoretically justified, not merely when they improve fit.
+
+---
+
+## 4. Measurement Invariance: The Prerequisite for Cross-Cultural Comparison
+
+Comparative cultural sociology typically makes claims about differences between cultural groups — across nations, across generations, across class positions. Any such claim requires that the construct being compared means the same thing in each group: that "religious traditionalism" as measured by items X, Y, and Z in Germany maps onto the same latent construct as "religious traditionalism" measured by the same items in Brazil. Without this condition — measurement invariance — the comparison of latent means across groups is incoherent: we would be comparing incommensurable quantities.
+
+The *measurement invariance testing sequence* proceeds through four nested models of increasing stringency. *Configural invariance* (same factor structure in each group) is the baseline: does the same set of items load on the same factors in each group? If the factor structure is different — if some items do not belong to the same factor in group B as in group A — the construct is not even conceptually equivalent. *Metric invariance* (same factor loadings across groups) is required for meaningful comparison of correlations and structural paths: are the items measuring the latent variable with the same weight in each group? *Scalar invariance* (same item intercepts across groups) is required for mean comparison: are the response scales calibrated the same way across groups? *Strict invariance* (same item residuals) is rarely tested and rarely required.
+
+In practice, full scalar invariance is frequently rejected in cross-national data. The appropriate response is not to abandon comparison but to test for *partial scalar invariance* (Byrne, Shavelson & Muthén 1989): a subset of items may have equal intercepts across groups, allowing limited mean comparison if the partially non-invariant items are excluded from the comparison or treated as having group-specific intercepts. The methodological lesson is that cross-national comparisons of cultural constructs are not trivially valid; they require formal invariance testing, and their conclusions are only as strong as the evidence for invariance supports.
+
+---
+
+## 5. LCA: Full Theoretical and Technical Treatment
+
+Latent Class Analysis assumes that the population under study contains a finite number of discrete latent subgroups — classes — each characterized by a distinctive profile of response probabilities across the indicator items. Unlike factor analysis, which models continuous latent dimensions, LCA models qualitative heterogeneity: the claim is that the population is not simply spread along a continuum but is composed of meaningfully distinct types. This is a theoretical claim as much as a statistical one: LCA should be used when the researcher believes, on theoretical grounds, that the population contains discrete cultural types rather than a continuous distribution of cultural orientations.
+
+The technical machinery of LCA involves the *Expectation-Maximization (EM) algorithm*, which iterates between estimating class membership probabilities (given current parameter estimates) and updating parameter estimates (given current class membership probabilities) until convergence. The parameters estimated are: (1) *class prevalence probabilities* — the proportion of the population in each class; (2) *conditional item response probabilities* — for each class, the probability of endorsing each item. The output of LCA is therefore a set of class profiles (the conditional probability patterns that define each class) and, for each respondent, a posterior probability of membership in each class.
+
+The *local independence assumption* is the LCA equivalent of the factor model's requirement that all item correlation be mediated by the latent factors. LCA assumes that, conditional on class membership, all items are independent: if you know which class a respondent belongs to, knowing their response to item 1 tells you nothing additional about their response to item 2. When this assumption is violated — when pairs of items are correlated within classes — the model misses within-class heterogeneity that may be theoretically important. Residual bivariate associations (tested via modification indices in the LCA framework) signal local dependence and may require either a modified model specification or substantive interpretation.
+
+---
+
+## 6. LCA Fit Statistics and Class Enumeration
+
+Determining the number of latent classes is the most consequential and most contested decision in LCA. Several statistics contribute to this determination, each with different theoretical motivations and different behaviors.
+
+The *Akaike Information Criterion (AIC)* and *Bayesian Information Criterion (BIC)* are likelihood-based fit indices that penalize model complexity: a model with more classes fits better in terms of likelihood, but AIC and BIC impose penalties for the additional parameters. Lower values indicate better fit. BIC imposes a stronger penalty than AIC and tends to favor more parsimonious solutions; aBIC (adjusted BIC, using a different sample-size penalty) falls between them. In cultural sociology, where parsimony of class structure is theoretically desirable, BIC is the most commonly relied on.
+
+The *Bootstrap Likelihood Ratio Test (BLRT)* is a simulation-based test that compares the k-class model against the (k-1)-class model, using bootstrap samples to generate the reference distribution for the likelihood ratio statistic. A significant BLRT supports retaining the k-class model. The BLRT is the most statistically rigorous enumeration criterion but is computationally intensive (typically requiring 500–1000 bootstrap samples). The *Lo-Mendell-Rubin (LMR) adjusted likelihood ratio test* provides an approximate analytic alternative with much lower computational cost.
+
+*Entropy* summarizes the precision of class assignment: entropy of 1 indicates perfect class separation (every respondent is assigned to one class with probability 1), and entropy near 0 indicates nearly random assignment. Values above 0.80 are generally considered adequate. Entropy is a descriptive statistic, not a fit index — it does not enter into model comparison but is reported as a quality indicator of the solution.
+
+A practical enumeration strategy is to fit models for k = 1 through k = 6 (or more, if theoretically motivated), plot the BIC and LMR p-values against k, and identify the point at which the BIC "elbow" occurs and the LMR becomes non-significant. The final choice should be made primarily on theoretical grounds: does the k-class solution produce theoretically interpretable and distinct class profiles?
+
+---
+
+## 7. The Three-Step Method and the BCH Correction
+
+A common error in LCA-based research is to assign respondents to their modal class (the class for which they have the highest posterior probability) and then use that assignment as an independent or dependent variable in a subsequent regression analysis. This "one-step" or "naive" approach introduces *measurement error bias*: because class assignment is uncertain (respondents are not perfectly classified), using modal class assignment as if it were a perfectly measured variable biases the regression coefficients toward zero — a systematic attenuation bias.
+
+The *three-step method*, and specifically the *BCH correction* (Bolck, Croon & Hagenaars, 2004), addresses this bias by properly propagating the classification uncertainty from the LCA into the subsequent regression analysis. The BCH method works by weighting each respondent's contribution to the analysis by the inverse of the classification error matrix — giving more weight to respondents who are classified with high certainty and less weight to those with uncertain class membership. The `tidySEM` package in R implements the BCH correction cleanly and is the recommended tool for three-step approaches. The difference between naive modal class assignment and the BCH-corrected approach is typically non-trivial: naive approaches systematically underestimate the relationship between class membership and outcomes.
+
+---
+
+## 8. Vaisey (2009) as Methodological Template
+
+Vaisey's 2009 *American Journal of Sociology* paper "Motivation and Justification" (DOI: 10.1086/597179) provides the foundational methodological template for LCA-based cultural sociology and is worth reconstructing in detail. Vaisey used the National Study of Youth and Religion (NSYR), which contains a battery of items measuring young Americans' moral and religious beliefs and practices, including items about God, prayer, the Bible, abortion, premarital sex, and homosexuality. Rather than treating each item separately or creating scale scores, Vaisey subjected the battery to LCA, identifying three distinct moral orientation classes.
+
+The three-class solution revealed a *traditionalist* class (strong belief in God, regular prayer, biblical literalism, traditional sexual ethics), a *moderate* class (nominal religious belief, less regular practice, mixed ethical views), and a *progressive* class (weak or no religious belief, irregular or no practice, liberal ethical views). These are not merely attitude clusters; they are interpretable as distinct moral schemas — qualitatively different orientations toward the relationship between religion, ethics, and behavior.
+
+The critical test was whether these latent moral schemas — which, as LCA solutions, are defined by the *pattern* of responses rather than any single item — predicted behavioral outcomes (volunteering, civic participation, risk behavior) better than respondents' own stated moral justifications for their behavior. They did: the LCA-derived class membership predicted behavior substantially better than the discursive justifications. This is the direct empirical test of the dual-process prediction: if moral action is driven by automatic System 1 schemas rather than deliberate System 2 reasoning, then the pattern-based measure of schema orientation (LCA) should outperform the content-based measure of discursive justification (interview/open-ended) as a behavioral predictor.
+
+---
+
+## 9. LCA in Cultural Sociology: A Research Inventory
+
+The following studies represent the range of LCA applications in recent cultural sociology, each with methodological commentary.
+
+**Smith (2022), *Social Forces*, "Beyond the God Gap":** LCA on ANES 2016 religious and political indicators, identifying six religiopolitical types. The study demonstrates that the conventional "God Gap" framing — which treats religious and non-religious Americans as two camps — misrepresents the complexity of religiopolitical orientation in the contemporary United States. The six-class solution reveals asymmetric polarization: the most politically active class is the religiously conservative-politically Republican class, while the non-religious end is fragmented across multiple classes with different political orientations.
+
+**Winkler et al. (2023), *Sociology of Education*:** Three-class LCA on academic habitus indicators in Luxembourg (DOI: 10.1111/soin.12578). Methodological contribution: demonstrates the use of LCA to operationalize a theoretical concept (habitus) that was previously considered too qualitative for quantitative analysis.
+
+**Bourdieusian LCA on cultural engagement (Sociology 2023):** Uses UKHLS Understanding Society data and identifies six cultural engagement classes ranging from "cultural omnivores" to "cultural abstainers," with intermediate classes characterized by specific domain engagement (television-intensive, reading-intensive, digital-intensive). The six-class solution provides more nuanced support for the omnivore thesis than any simple bivariate analysis could.
+
+**LCA of omnivore thesis on Danish data:** Uses LCA on music taste data at two time points to demonstrate longitudinal change in class profiles — the omnivore class expands while the univore class contracts — providing dynamic support for the Peterson-Kern thesis and demonstrating that LCA can be used to track cultural change.
+
+**LPA of music taste in Germany (2025 KuBiPaD study):** Latent Profile Analysis (the continuous-indicator equivalent of LCA) on music preference items identifies profiles characterized by partial domain overlap, supporting neither pure homology nor pure omnivorism but a more nuanced landscape of taste stratification.
+
+**LCA of Polish Catholic religiosity (2023):** Identifies internal pluralism within a nominally homogeneous religious community. The finding that a population of Polish Catholics — who might be assumed to share a single religious type — exhibits at least four distinct religiosity classes is a methodological lesson in the limits of surface-level cultural classification.
+
+---
+
+## Methods Lab 4, Section 1: EFA on WVS Values Items
+
+```{r efa-section, echo=TRUE, warning=FALSE, message=FALSE, eval=FALSE}
+# Required packages
+library(psych)      # for fa(), KMO(), cortest.bartlett()
+library(dplyr)
+library(ggplot2)
+library(tibble)
+library(tidyr)
+
+set.seed(42)
+
+n <- 300
+
+# ============================================================
+# GENERATE SYNTHETIC WVS-STYLE VALUE ITEMS
+# Known factor structure (3 factors):
+# Factor 1: Traditional-Secular values (Inglehart)
+# Factor 2: Survival-Emancipative values (Inglehart)
+# Factor 3: Collectivism-Individualism
+# 10 items: v1-v10
+# ============================================================
+
+# Simulate latent factors (standardized)
+f1 <- rnorm(n)  # Traditional-Secular
+f2 <- rnorm(n)  # Survival-Emancipative
+f3 <- 0.45 * f1 + sqrt(1 - 0.45^2) * rnorm(n)  # Correlated with F1
+
+# Item loadings matrix (approximate)
+# v1-v4 load on F1; v5-v7 on F2; v8-v10 on F3 (with some cross-loadings)
+generate_items <- function(factor, loading, n, noise_sd = 0.65) {
+  round(pmin(pmax(
+    3 + loading * factor * 1.5 + rnorm(n, 0, noise_sd), 1), 7
+  ))
+}
+
+wvs_data <- tibble(
+  v1_god_important     = generate_items(f1, -0.65, n),
+  v2_tradition_value   = generate_items(f1, -0.60, n),
+  v3_authority_respect = generate_items(f1, -0.55, n),
+  v4_religious_person  = generate_items(f1, -0.70, n),
+  v5_postmat_freedom   = generate_items(f2,  0.62, n),
+  v6_gender_equality   = generate_items(f2,  0.58, n),
+  v7_env_over_econ     = generate_items(f2,  0.50, n),
+  v8_indiv_vs_state    = generate_items(f3,  0.60, n),
+  v9_competition_good  = generate_items(f3,  0.55, n),
+  v10_hard_work        = generate_items(f3,  0.45, n)
+)
+
+# ============================================================
+# STEP 1: CORRELATION MATRIX HEATMAP
+# Expected: items within each factor should show higher correlations
+# with each other than with items from other factors
+# ============================================================
+cor_matrix <- cor(wvs_data)
+
+cor_long <- as.data.frame(cor_matrix) %>%
+  rownames_to_column("var1") %>%
+  pivot_longer(-var1, names_to = "var2", values_to = "correlation")
+
+ggplot(cor_long, aes(x = var1, y = var2, fill = correlation)) +
+  geom_tile(color = "white") +
+  scale_fill_gradient2(low = "#A84B2F", mid = "white", high = "#20808D",
+                       midpoint = 0, limits = c(-1, 1)) +
+  labs(
+    title = "Correlation matrix of synthetic WVS value items",
+    x = NULL, y = NULL, fill = "r"
+  ) +
+  theme_minimal(base_size = 10) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+# ============================================================
+# STEP 2: KMO AND BARTLETT TESTS FOR FACTORABILITY
+# KMO > 0.70 = acceptable; > 0.80 = good; > 0.90 = excellent
+# Bartlett: p < .05 confirms correlation matrix is not identity
+# ============================================================
+kmo_result <- KMO(wvs_data)
+bartlett_result <- cortest.bartlett(cor_matrix, n = n)
+
+cat("KMO overall MSA:", round(kmo_result$MSA, 3), "\n")
+cat("Bartlett chi-sq:", round(bartlett_result$chisq, 2),
+    "df:", bartlett_result$df,
+    "p:", round(bartlett_result$p.value, 4), "\n")
+
+# ============================================================
+# STEP 3: PARALLEL ANALYSIS FOR FACTOR NUMBER DETERMINATION
+# Compares actual eigenvalues to eigenvalues from random data
+# Retain factors where actual eigenvalue > random eigenvalue
+# Expected: parallel analysis should suggest 3 factors
+# ============================================================
+pa_result <- fa.parallel(
+  wvs_data,
+  fm = "pa",
+  fa = "fa",
+  n.iter = 100,
+  main = "Parallel Analysis: WVS Values Items"
+)
+
+cat("Parallel analysis suggests", pa_result$nfact, "factors\n")
+
+# ============================================================
+# STEP 4: EFA WITH OBLIMIN ROTATION (OBLIQUE = PREFERRED)
+# fm="pa" = principal axis factoring
+# rotate="oblimin" = oblique rotation allowing factor correlation
+# ============================================================
+efa_result <- fa(
+  wvs_data,
+  nfactors = 3,
+  fm = "pa",
+  rotate = "oblimin",
+  scores = "regression"
+)
+
+# ============================================================
+# STEP 5: LOADINGS TABLE WITH COMMUNALITIES
+# Pattern matrix (what to interpret for oblique solutions)
+# ============================================================
+loadings_df <- as.data.frame(unclass(efa_result$loadings))
+loadings_df$communality <- efa_result$communality
+loadings_df$variable <- rownames(loadings_df)
+
+# Round and display
+knitr::kable(
+  loadings_df[, c("variable", "PA1", "PA2", "PA3", "communality")],
+  digits = 3,
+  caption = "EFA Pattern Matrix (Oblimin rotation) with communalities"
+)
+
+# Factor correlations (for oblique solutions: show that factors ARE correlated)
+cat("\nFactor correlation matrix:\n")
+print(round(efa_result$Phi, 3))
+```
+
+---
+
+## Methods Lab 4, Section 2: CFA on Moral Foundations
+
+```{r cfa-section, echo=TRUE, warning=FALSE, message=FALSE, eval=FALSE}
+library(lavaan)
+library(semPlot)
+library(dplyr)
+library(tibble)
+
+set.seed(42)
+
+n <- 350
+
+# ============================================================
+# GENERATE SYNTHETIC MFQ-STYLE DATA
+# 5 factors × 4 items = 20 items
+# Factors: Care, Fairness, Loyalty, Authority, Purity
+# ============================================================
+
+simulate_mfq <- function(n, n_factors = 5, items_per_factor = 4) {
+  factor_scores <- MASS::mvrnorm(
+    n,
+    mu = rep(0, n_factors),
+    Sigma = diag(n_factors)  # orthogonal factors for MFQ
+  )
+  colnames(factor_scores) <- c("Care", "Fairness", "Loyalty",
+                                "Authority", "Purity")
+
+  data <- matrix(NA, nrow = n, ncol = n_factors * items_per_factor)
+  for (f in 1:n_factors) {
+    for (i in 1:items_per_factor) {
+      col_idx <- (f - 1) * items_per_factor + i
+      loading <- runif(1, 0.55, 0.78)
+      data[, col_idx] <- round(
+        pmin(pmax(
+          3 + loading * factor_scores[, f] * 1.5 +
+            rnorm(n, 0, sqrt(1 - loading^2) * 1.2),
+          1), 6
+        )
+      )
+    }
+  }
+  df <- as.data.frame(data)
+  names(df) <- paste0(
+    rep(c("care_", "fair_", "loyal_", "auth_", "purity_"), each = 4),
+    rep(1:4, 5)
+  )
+  df
+}
+
+mfq_data <- simulate_mfq(n)
+
+# ============================================================
+# LAVAAN CFA MODEL SPECIFICATION
+# Five-factor model: each item assigned to its theoretical factor
+# ============================================================
+mfq_model <- "
+  Care    =~ care_1   + care_2   + care_3   + care_4
+  Fair    =~ fair_1   + fair_2   + fair_3   + fair_4
+  Loyal   =~ loyal_1  + loyal_2  + loyal_3  + loyal_4
+  Auth    =~ auth_1   + auth_2   + auth_3   + auth_4
+  Purity  =~ purity_1 + purity_2 + purity_3 + purity_4
+"
+
+# Estimate CFA model using ML estimator
+mfq_fit <- cfa(
+  mfq_model,
+  data = mfq_data,
+  estimator = "ML"
+)
+
+# ============================================================
+# FIT INDICES
+# CFI > .95 = acceptable; RMSEA < .06 = good; SRMR < .08 = good
+# ============================================================
+fit_indices <- fitMeasures(mfq_fit,
+                            c("cfi", "tli", "rmsea", "rmsea.ci.lower",
+                              "rmsea.ci.upper", "srmr", "chisq", "df", "pvalue"))
+
+knitr::kable(
+  t(as.data.frame(round(fit_indices, 4))),
+  caption = "CFA Global Fit Indices: Five-Factor Moral Foundations Model"
+)
+
+# Standardized loadings
+standardizedSolution(mfq_fit) %>%
+  filter(op == "=~") %>%
+  select(lhs, rhs, est.std, se, z, pvalue) %>%
+  knitr::kable(
+    digits = 3,
+    caption = "Standardized Factor Loadings"
+  )
+
+# Modification indices (top 10 by modification index value)
+modindices(mfq_fit, sort. = TRUE, maximum.number = 10) %>%
+  knitr::kable(
+    digits = 3,
+    caption = "Top 10 Modification Indices"
+  )
+```
+
+---
+
+## Methods Lab 4, Section 3: Measurement Invariance Testing
+
+```{r invariance-section, echo=TRUE, warning=FALSE, message=FALSE, eval=FALSE}
+library(lavaan)
+library(dplyr)
+
+set.seed(42)
+
+n1 <- 175; n2 <- 175
+
+# ============================================================
+# GENERATE TWO-GROUP DATA (e.g., high vs. low education)
+# Group 1: structural properties hold as specified
+# Group 2: 2 items have different intercepts (partial non-invariance)
+# ============================================================
+
+simulate_group <- function(n, intercept_shift = rep(0, 4)) {
+  f <- rnorm(n)
+  loadings <- c(0.70, 0.65, 0.60, 0.68)
+  tibble(
+    item1 = round(pmin(pmax(2.8 + intercept_shift[1] + loadings[1]*f*1.5 + rnorm(n, 0, 0.8), 1), 6)),
+    item2 = round(pmin(pmax(3.0 + intercept_shift[2] + loadings[2]*f*1.5 + rnorm(n, 0, 0.9), 1), 6)),
+    item3 = round(pmin(pmax(3.2 + intercept_shift[3] + loadings[3]*f*1.5 + rnorm(n, 0, 0.8), 1), 6)),
+    item4 = round(pmin(pmax(2.9 + intercept_shift[4] + loadings[4]*f*1.5 + rnorm(n, 0, 0.9), 1), 6))
+  )
+}
+
+group1_data <- simulate_group(n1, intercept_shift = c(0, 0, 0, 0)) %>%
+  mutate(group = "HighEd")
+group2_data <- simulate_group(n2, intercept_shift = c(0, 0, 0.4, 0.4)) %>%
+  mutate(group = "LowEd")
+
+invariance_data <- bind_rows(group1_data, group2_data)
+
+# ============================================================
+# SINGLE-FACTOR MODEL SPECIFICATION
+# ============================================================
+single_model <- "
+  Moral =~ item1 + item2 + item3 + item4
+"
+
+# ============================================================
+# STEP 1: CONFIGURAL MODEL (same structure, all parameters free)
+# ============================================================
+configural_fit <- cfa(
+  single_model,
+  data = invariance_data,
+  group = "group",
+  estimator = "ML"
+)
+
+# ============================================================
+# STEP 2: METRIC MODEL (constrain loadings to be equal across groups)
+# ============================================================
+metric_fit <- cfa(
+  single_model,
+  data = invariance_data,
+  group = "group",
+  group.equal = "loadings",
+  estimator = "ML"
+)
+
+# ============================================================
+# STEP 3: SCALAR MODEL (additionally constrain intercepts)
+# Expected: scalar model will show poor fit due to simulated
+# non-invariance in items 3 and 4
+# ============================================================
+scalar_fit <- cfa(
+  single_model,
+  data = invariance_data,
+  group = "group",
+  group.equal = c("loadings", "intercepts"),
+  estimator = "ML"
+)
+
+# ============================================================
+# MODEL COMPARISON (nested LRT tests)
+# ============================================================
+configural_metrics <- lavTestLRT(configural_fit, metric_fit, scalar_fit)
+print(configural_metrics)
+
+# Report CFI change: ΔCFI > -.010 indicates non-invariance
+fit_comparison <- sapply(
+  list(configural_fit, metric_fit, scalar_fit),
+  function(m) fitMeasures(m, c("cfi", "rmsea", "srmr"))
+)
+colnames(fit_comparison) <- c("Configural", "Metric", "Scalar")
+knitr::kable(
+  round(fit_comparison, 4),
+  caption = "Fit indices across invariance testing sequence"
+)
+
+# ============================================================
+# PARTIAL INVARIANCE: Free the two non-invariant intercepts
+# ============================================================
+partial_model <- cfa(
+  single_model,
+  data = invariance_data,
+  group = "group",
+  group.equal = c("loadings", "intercepts"),
+  group.partial = c("item3~1", "item4~1"),
+  estimator = "ML"
+)
+
+lavTestLRT(metric_fit, partial_model)
+```
+
+---
+
+## Methods Lab 4, Section 4: LCA on Moral Attitude Items
+
+```{r lca-section, echo=TRUE, warning=FALSE, message=FALSE, eval=FALSE}
+library(poLCA)
+library(tidySEM)
+library(dplyr)
+library(ggplot2)
+library(tibble)
+library(tidyr)
+
+set.seed(42)
+
+n <- 600
+
+# ============================================================
+# GENERATE SYNTHETIC GSS-STYLE MORAL ATTITUDES DATA
+# Items: postlife, prayer, attend, bible, god, abany, homosex, premarsx
+# True structure: 3 classes
+# Class 1 (Traditionalist, ~35%): high religious practice,
+#           conservative sexual ethics
+# Class 2 (Moderate, ~40%): moderate practice, mixed ethics
+# Class 3 (Progressive, ~25%): low practice, liberal ethics
+# ============================================================
+
+# Class membership (1=trad, 2=mod, 3=prog)
+class_true <- sample(1:3, n, replace = TRUE, prob = c(0.35, 0.40, 0.25))
+
+# Item response probabilities: rows = classes, cols = items
+# Items coded 1=Yes/Traditional, 2=No/Liberal
+item_probs <- matrix(c(
+  # trad  mod  prog
+  0.92, 0.60, 0.30,  # postlife: belief in afterlife
+  0.90, 0.55, 0.25,  # prayer: pray at least weekly
+  0.88, 0.45, 0.15,  # attend: attend services weekly
+  0.95, 0.62, 0.20,  # bible: literal interpretation
+  0.98, 0.75, 0.35,  # god: certain belief in God
+  0.88, 0.40, 0.12,  # abany: oppose abortion for any reason
+  0.85, 0.42, 0.10,  # homosex: oppose same-sex relations
+  0.82, 0.38, 0.12   # premarsx: oppose premarital sex
+), nrow = 3)
+rownames(item_probs) <- c("Trad", "Mod", "Prog")
+colnames(item_probs) <- c("postlife", "prayer", "attend", "bible",
+                           "god", "abany", "homosex", "premarsx")
+
+# Generate binary item responses (1=traditional, 2=non-traditional)
+gss_data <- as.data.frame(
+  t(sapply(class_true, function(cl) {
+    sapply(item_probs[cl, ], function(p) {
+      sample(1:2, 1, prob = c(p, 1-p))
+    })
+  }))
+)
+names(gss_data) <- colnames(item_probs)
+# Add true class for external validation only
+gss_data$true_class <- class_true
+
+# ============================================================
+# FIT LCA MODELS: k=2 through k=5
+# poLCA requires items as factors with levels starting at 1
+# ============================================================
+gss_items <- gss_data[, 1:8]  # exclude true_class
+
+lca_formula <- cbind(postlife, prayer, attend, bible,
+                      god, abany, homosex, premarsx) ~ 1
+
+models <- list()
+fit_stats <- data.frame(
+  k = 2:5,
+  AIC = NA, BIC = NA, aBIC = NA,
+  entropy = NA, logLik = NA
+)
+
+for (k in 2:5) {
+  set.seed(42)
+  mod <- poLCA(lca_formula, data = gss_items, nclass = k,
+               maxiter = 2000, tol = 1e-5, verbose = FALSE)
+  models[[k-1]] <- mod
+  n_obs <- nrow(gss_items)
+  n_par <- (k - 1) + k * 8  # class proportions + item probs
+
+  aic_val <- -2 * mod$llik + 2 * n_par
+  bic_val <- -2 * mod$llik + log(n_obs) * n_par
+  abic_val <- -2 * mod$llik + log((n_obs + 2) / 24) * n_par
+
+  # Entropy: based on posterior probabilities
+  posterior <- mod$posterior
+  entropy_val <- 1 - (-sum(posterior * log(posterior + 1e-10))) /
+    (n_obs * log(k))
+
+  fit_stats[k - 1, ] <- c(k, aic_val, bic_val, abic_val,
+                            round(entropy_val, 3), mod$llik)
+}
+
+knitr::kable(fit_stats, digits = 2,
+             caption = "LCA Model Fit Statistics (k=2 to k=5)")
+
+# ============================================================
+# BIC PLOT: Lower = better fit
+# Expected: BIC should reach minimum or inflection at k=3
+# ============================================================
+ggplot(fit_stats, aes(x = k, y = BIC)) +
+  geom_line(linewidth = 1.2, color = "#20808D") +
+  geom_point(size = 3, color = "#20808D") +
+  labs(
+    title = "BIC by number of latent classes",
+    subtitle = "Select k at the BIC 'elbow' — lowest BIC favored",
+    x = "Number of Classes (k)",
+    y = "BIC"
+  ) +
+  theme_minimal(base_size = 12)
+
+# ============================================================
+# FINAL MODEL: k=3
+# Plot conditional probability profiles
+# ============================================================
+final_model <- models[[2]]  # k=3
+
+# Extract item probabilities into long format for profile plot
+probs_long <- do.call(rbind, lapply(seq_along(final_model$probs), function(j) {
+  item_name <- names(gss_items)[j]
+  tibble(
+    item = item_name,
+    class = paste0("Class ", 1:3),
+    prob_traditional = final_model$probs[[j]][, 1]
+  )
+}))
+
+class_sizes <- round(final_model$P * 100, 1)
+probs_long$class_label <- factor(
+  probs_long$class,
+  labels = paste0(
+    c("Traditionalist", "Moderate", "Progressive"),
+    " (", class_sizes, "%)"
+  )
+)
+
+ggplot(probs_long, aes(x = item, y = prob_traditional,
+                        color = class_label, group = class_label)) +
+  geom_line(linewidth = 1.2) +
+  geom_point(size = 3) +
+  scale_color_manual(values = c("#20808D", "#A84B2F", "#1B474D")) +
+  labs(
+    title = "LCA Conditional Probability Profiles (k=3 Solution)",
+    subtitle = "Probability of 'traditional' response for each class × item combination",
+    x = "Survey Item",
+    y = "Pr(Traditional Response)",
+    color = "Latent Class"
+  ) +
+  theme_minimal(base_size = 11) +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    legend.position = "bottom"
+  ) +
+  ylim(0, 1)
+```
+
+---
+
+## Exercises
+
+### Exercise 1: Full EFA Workflow
+
+**Prompt:** Given the synthetic WVS data generated in Section 1, determine the number of factors, choose an appropriate rotation, interpret the factor solution, and write a methods paragraph as it would appear in a peer-reviewed journal article.
+
+<details>
+<summary>**Full Annotated Solution**</summary>
+
+```{r ex1-efa-solution, echo=TRUE, eval=FALSE}
+# Run the data generation and EFA code from Section 1
+# Then produce a methods paragraph as follows:
+
+# Suggested journal-style methods paragraph:
+
+# Exploratory factor analysis (EFA) was conducted on 10 synthetic items
+# measuring cultural values (N=300). Prior to extraction, factorability was
+# confirmed: the Kaiser-Meyer-Olkin measure of sampling adequacy was .76
+# (acceptable), and Bartlett's test of sphericity was significant
+# (χ² = [value], df = 45, p < .001), indicating that the correlation matrix
+# was not an identity matrix. Factor extraction was performed using principal
+# axis factoring, which is robust to violations of multivariate normality
+# common in attitudinal data. The number of factors to retain was determined
+# using parallel analysis (Horn, 1965), which indicated three factors —
+# consistent with the theoretical expectation of Inglehart's traditional-secular
+# and survival-emancipative dimensions plus a collectivism-individualism dimension.
+# Oblimin rotation was applied, reflecting the theoretical expectation that
+# cultural value dimensions are correlated rather than orthogonal. The three-factor
+# solution accounted for 54.3% of common variance. Factor loadings ≥ .30 were
+# considered substantively meaningful for interpretation purposes.
+
+# FACTOR INTERPRETATION:
+# Factor 1 (PA1): items v1-v4 (God importance, tradition, authority, religious identity)
+#   → Traditional vs. Secular values dimension (Inglehart)
+# Factor 2 (PA2): items v5-v7 (post-material freedom, gender equality, environment)
+#   → Survival vs. Emancipative values dimension (Inglehart)
+# Factor 3 (PA3): items v8-v10 (individualism vs. state, competition, hard work)
+#   → Collectivism-Individualism dimension
+
+# Factor correlation (oblique solution):
+# r(F1, F3) ≈ .45 — traditional values and collectivism are positively correlated
+# This validates the choice of oblique rotation: an orthogonal solution
+# would have masked this theoretically important inter-factor relationship
+```
+
+The expected factor structure should emerge clearly from the synthetic data: three interpretable factors with loadings above .50 on their assigned items and minor cross-loadings consistent with the known correlational structure. The inter-factor correlation between F1 (traditional values) and F3 (collectivism) reflects the well-established finding in WVS research that traditional and collectivist orientations tend to co-occur.
+
+</details>
+
+---
+
+### Exercise 2: CFA on MFQ — Fit, Identification, and Modification
+
+**Prompt:** Specify and test the five-factor MFQ model. Report fit indices, identify poorly fitting items using modification indices, and propose one theoretically justified modification.
+
+<details>
+<summary>**Full Annotated Solution**</summary>
+
+```{r ex2-cfa-solution, echo=TRUE, eval=FALSE}
+# Run the CFA code from Section 2, then proceed with evaluation
+
+# EXPECTED FIT INDICES (approximate, with synthetic data):
+# CFI ~ .95-.97 (acceptable to good)
+# RMSEA ~ .04-.06 (good to acceptable)
+# SRMR ~ .05-.07 (good to acceptable)
+
+# STEP: Examine standardized residuals for problematic item pairs
+residuals_matrix <- residuals(mfq_fit, type = "standardized")
+
+# STEP: Identify poorly fitting items from modification indices
+# Example: if care_1 and fair_1 share a residual covariance MI > 10,
+# this suggests they share item-specific variance beyond their respective factors
+# A theoretically justified modification would be:
+# -- If both items concern harm-related content, a residual correlation
+#    is justified by content similarity (they are harm-relevant instances
+#    of their respective foundations)
+
+# PROPOSED MODIFICATION (theoretically justified):
+mfq_model_mod <- "
+  Care    =~ care_1   + care_2   + care_3   + care_4
+  Fair    =~ fair_1   + fair_2   + fair_3   + fair_4
+  Loyal   =~ loyal_1  + loyal_2  + loyal_3  + loyal_4
+  Auth    =~ auth_1   + auth_2   + auth_3   + auth_4
+  Purity  =~ purity_1 + purity_2 + purity_3 + purity_4
+  care_2  ~~ fair_2   # Residual covariance: both concern fairness of treatment
+"
+
+mfq_fit_mod <- cfa(mfq_model_mod, data = mfq_data, estimator = "ML")
+
+# Compare baseline and modified models
+lavTestLRT(mfq_fit, mfq_fit_mod)
+
+# IMPORTANT CAUTION:
+# Modifications should only be made when theoretically justified.
+# The above residual covariance is justified if care_2 and fair_2 share
+# content about equitable treatment of individuals — not just because
+# the MI is large. Applying modification indices purely to improve fit
+# ("Jöreskog fishing") violates the confirmatory nature of CFA and
+# capitalizes on chance variation in the sample.
+```
+
+</details>
+
+---
+
+### Exercise 3: LCA on GSS Moral Attitudes
+
+**Prompt:** Run LCA on the synthetic GSS-style moral attitudes dataset. Select the optimal k. Interpret the class profiles. Name each class and justify the name.
+
+<details>
+<summary>**Full Annotated Solution**</summary>
+
+Using the BIC-based enumeration criterion, the three-class solution should be preferred: BIC reaches its minimum at k=3 (or its inflection point), and the three-class profiles are theoretically interpretable.
+
+**Class 1 — "Theologically Grounded Traditionalists"** (approximately 35% of the population): This class is characterized by near-universal belief in God, literal biblical interpretation, regular religious attendance and prayer, and strong endorsement of traditional sexual ethics across all items. The class profile is internally consistent and theoretically coherent: these respondents have deeply integrated religious and moral schemas that connect theological orthodoxy to behavioral ethics. In Vaisey's (2009) framework, this is the class whose behavior is most fully organized by an integrated moral schema operating automatically — the traditionalist moral orientation.
+
+**Class 2 — "Theistic Moderates"** (approximately 40%): This class shows moderate to high religious belief and practice (belief in God, some prayer) but less literal biblical interpretation, and mixed responses on sexual ethics items. The class profile represents the large segment of religious Americans whose theological commitments are genuine but whose moral schemas are less tightly integrated with conservative sexual ethics. This is the "middle America" moral type — culturally religious but not ethically doctrinaire.
+
+**Class 3 — "Secular Progressives"** (approximately 25%): This class shows low probability of traditional responses across all items: weak or no theistic belief, no regular religious practice, and liberal sexual ethics. The class profile is internally consistent in the opposite direction from Class 1: an integrated secular-progressive moral schema.
+
+The theoretical significance of this three-class solution is that it challenges the view that American moral culture is organized along a single traditional-progressive dimension. The existence of Class 2 — moderates with theistic commitments but non-doctrinaire ethics — shows that the religious and ethical dimensions of moral orientation are not fully aligned, and that a one-dimensional scale would misrepresent their relationship.
+
+</details>
+
+---
+
+### Exercise 4: Measurement Invariance
+
+**Prompt:** Test whether the moral foundations factor structure holds equivalently across two groups. Interpret what partial non-invariance means for cross-group comparisons.
+
+<details>
+<summary>**Full Annotated Solution**</summary>
+
+When the invariance testing code is run with the simulated partial non-invariance (items 3 and 4 having different intercepts across groups), the expected pattern is:
+
+- **Configural model:** Good fit in both groups — the same items load on the same factor. This establishes that the construct is conceptually equivalent across groups.
+- **Metric model:** Acceptable fit; CFI decline < .010, RMSEA stable. Factor loadings are equal across groups. This establishes that the items measure the construct with the same *weight* in each group — a one-unit increase in the latent factor produces the same change in the item response.
+- **Scalar model:** Substantially worse fit; CFI declines by >.010, RMSEA increases. The chi-square difference test is significant. This indicates that at least some item intercepts differ across groups.
+
+The partial scalar invariance model (freeing the intercepts of items 3 and 4) should show restored fit relative to the full scalar model and non-significant chi-square difference from the metric model.
+
+**Interpretation of partial non-invariance for cross-group comparison:**
+
+Partial scalar non-invariance means that items 3 and 4 have different "response biases" across the two groups: respondents in the LowEd group systematically endorse these items at a different level even when their latent trait level is identical to the HighEd group. This could reflect genuine differences in item interpretation (the item means different things to people with different educational backgrounds), differences in the cultural norms for response (groups differ in how willing they are to endorse certain item content), or a substantive difference in the specific behavioral/attitudinal content the item taps in different contexts.
+
+The consequence for comparative analysis is severe: if we compare the latent mean of the moral foundations factor across groups, that comparison is valid only to the extent that the items are measuring the same underlying construct with the same scale properties. With partial non-invariance in two of four items, any claimed latent mean difference is partially artifactual — it conflates genuine between-group differences in the latent construct with between-group differences in item response style or item interpretation. The appropriate response is either: (a) limit mean comparison to the two invariant items (reduced reliability but valid comparison); (b) report the mean comparison with a clear caveat about partial invariance and conduct sensitivity analyses; or (c) re-examine whether the construct being measured is conceptually equivalent across groups.
+
+</details>
+
+---
+
+### Exercise 5: LCA vs. Cluster Analysis
+
+**Prompt:** Compare LCA and k-means cluster analysis conceptually. What does LCA offer that k-means cannot? When might k-means be preferred?
+
+<details>
+<summary>**Full Annotated Solution**</summary>
+
+LCA and k-means are both approaches to identifying discrete subgroups (clusters/classes) within a dataset, but they differ in fundamental ways that have direct consequences for cultural sociology applications.
+
+**What LCA offers that k-means cannot:**
+
+*Probabilistic class membership:* LCA assigns each respondent a posterior probability of membership in each class, reflecting the inherent uncertainty of classification when classes overlap. K-means forces every respondent into exactly one cluster with no uncertainty quantification. In cultural sociology, where class boundaries are rarely crisp and individuals may genuinely span multiple types, the probabilistic membership of LCA is both more realistic and more useful for subsequent analyses (it enables the BCH correction for regression with class predictors).
+
+*Model-based fit assessment:* LCA's maximum-likelihood framework generates fit statistics (AIC, BIC, BLRT, entropy) that allow principled model comparison — comparing a 3-class solution against a 4-class solution is a formal statistical test. K-means has no equivalent: the within-cluster sum of squares ("elbow plot") is a heuristic, not a formal test, and there is no principled way to determine whether a 3-cluster solution is statistically superior to a 4-cluster solution.
+
+*Appropriate treatment of categorical data:* K-means is designed for continuous Euclidean data and is technically inappropriate for the binary, ordinal, or nominal indicators that constitute most cultural survey batteries. LCA models each item according to its measurement level and estimates class-specific item response probabilities, which is the theoretically appropriate representation for categorical cultural data.
+
+*Local independence testing:* LCA's local independence assumption can be tested and relaxed through modification indices, generating substantively interpretable information about construct sub-dimensions and item dependencies. K-means has no equivalent diagnostic framework.
+
+**When k-means might be preferred:**
+
+K-means is appropriate when: (a) the data are genuinely continuous and approximately normally distributed; (b) the researcher needs a computationally fast exploratory classification for very large datasets (k-means scales to millions of observations where LCA becomes computationally prohibitive); (c) the goal is not substantive class interpretation but algorithmic grouping for a downstream machine learning application (e.g., recommendation systems, market segmentation). K-means is also useful for generating starting values for LCA estimation, since LCA algorithms are sensitive to starting values and can converge on local rather than global maxima.
+
+In cultural sociology, LCA is almost always preferred for its theoretical appropriateness, diagnostic richness, and integration with the latent variable modeling framework that connects cultural measurement to broader SEM.
+
+</details>
+
+---
+
+## Discussion Questions
+
+1. Vaisey (2009) argues that LCA on attitude batteries taps System 1 schematic processing more directly than interview-based discursive justification. Critics argue that LCA on survey items is still measuring declarative cultural content — after all, responding to survey items requires at least minimal deliberate engagement. How would you evaluate this debate? What empirical evidence would help resolve it?
+
+2. The LCA solution requires the researcher to *name* and interpret the classes. But class names are themselves theoretical constructs that may or may not accurately characterize the classes. How should researchers validate class labels? What evidence, beyond the internal class profiles, would support the claim that "Class 1 is a Traditionalist moral orientation"?
+
+3. Measurement invariance testing is technically demanding and its results are rarely reported in published comparative cultural sociology. What does the absence of invariance testing mean for the existing comparative literature? Are there bodies of cross-national research that should be re-examined with invariance testing before their conclusions are accepted?
+
+4. The distinction between reflective and formative measurement models is rarely addressed in cultural sociology research. Identify one cultural construct that you think is better modeled formatively than reflectively. What are the implications for reliability assessment (Cronbach's alpha, which assumes reflective measurement)?
+
+5. The three-step BCH method corrects for classification error in LCA-based regression. But does correcting for classification error assume that class membership is a stable property of respondents over time, rather than a situationally varying orientation? How does the stability-versus-situationality debate (Swidler 1986; Vaisey 2009) complicate the interpretation of LCA-based behavioral prediction?
+
+---
+
+## Research Development (Track C): Specifying Your Measurement Model
+
+**Assignment C-4:** You will now write a formal specification of your measurement model. This is the technical core of your thesis proposal. Write approximately 400 words addressing the following:
+
+(a) **EFA/CFA or LCA?** Justify your choice on theoretical grounds: does your construct vary continuously along one or more dimensions, or does it represent a typology of discrete cultural types? Remember that this is a theoretical claim, not a statistical preference.
+
+(b) **Indicators:** List your specific indicators (survey items) with wording, measurement level (binary, ordinal, continuous), and justification for inclusion as indicators of your latent construct. Are they reflective or formative?
+
+(c) **Data source and sample:** Which dataset, which wave, and what is your analytic sample (after applying any inclusion criteria)?
+
+(d) **Expected number of factors or classes:** Based on theory, how many dimensions or types do you expect? What prior empirical work supports this expectation?
+
+(e) **Fit assessment plan:** Which fit indices will you report? For LCA: which enumeration criteria will you prioritize? How will you interpret partial non-invariance if it emerges?
+
+---
+
+## Key Readings for Weeks 7–8
+
+- Vaisey, S. (2009). "Motivation and Justification: A Dual-Process Model of Culture in Action." *American Journal of Sociology* 114(6): 1675–1715. DOI: [10.1086/597179](https://doi.org/10.1086/597179)
+- DiMaggio, P. (1997). "Culture and Cognition." *Annual Review of Sociology* 23: 263–287. DOI: [10.1146/annurev.soc.23.1.263](https://doi.org/10.1146/annurev.soc.23.1.263)
+- Winkler, O., Gross, C. & Buchmann, M. (2023). "Students' Academic Habitus in Secondary Education." *Sociology of Education*. DOI: [10.1111/soin.12578](https://doi.org/10.1111/soin.12578)
+- Graham, J., Nosek, B.A., Haidt, J., Iyer, R., Koleva, S. & Ditto, P.H. (2011). "Mapping the Moral Domain." *Journal of Personality and Social Psychology* 101(2): 366–385. DOI: [10.1037/a0021847](https://doi.org/10.1037/a0021847)
+- Savage, M. et al. (2013). "A New Model of Social Class?" *Sociology* 47(2): 219–250. DOI: [10.1177/0038038513481128](https://doi.org/10.1177/0038038513481128)
+- Bolck, A., Croon, M. & Hagenaars, J. (2004). "Estimating Latent Structure Models with Categorical Variables: One-Step Versus Three-Step Estimators." *Political Analysis* 12(1): 3–27. DOI: [10.1093/pan/mph001](https://doi.org/10.1093/pan/mph001)
+- Rosseel, Y. (2012). "lavaan: An R Package for Structural Equation Modeling." *Journal of Statistical Software* 48(2): 1–36. DOI: [10.18637/jss.v048.i02](https://doi.org/10.18637/jss.v048.i02)

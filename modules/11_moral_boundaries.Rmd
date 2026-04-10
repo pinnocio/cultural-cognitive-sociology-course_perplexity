@@ -1,0 +1,824 @@
+---
+title: "Module 11: Moral Boundaries, Symbolic Classification, and the Measurement of Moral Culture"
+subtitle: "MA Cultural and Cognitive Sociology — Weeks 13–14"
+author: "Course Module"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 3
+    theme: flatly
+    code_folding: show
+    number_sections: true
+bibliography: references.bib
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  fig.width = 9,
+  fig.height = 6,
+  fig.align = "center"
+)
+library(tidyverse)
+library(lavaan)
+library(poLCA)
+library(knitr)
+library(kableExtra)
+```
+
+---
+
+# Overview {.unnumbered}
+
+This module addresses one of the most fundamental questions in cultural sociology: how do social groups draw moral boundaries, and how can those boundaries be measured systematically? We move from the theoretical apparatus of symbolic classification — developed through Lamont and Molnár's (2002) boundary framework and Zerubavel's cognitive sociology — to the psychometric operationalization of moral culture through Moral Foundations Theory and Schwartz's values model. The module culminates in a set of latent variable procedures that permit empirical sociology to engage with moral culture at the level of analytical rigor the question demands.
+
+The stakes of this enterprise are not merely methodological. Moral culture — the shared and contested repertoire of evaluative distinctions through which people sort conduct into right and wrong, pure and impure, worthy and unworthy — is a primary mechanism through which social inequality is reproduced and contested. Lamont's (2000) *The Dignity of Working Men* showed that working-class men in France and the United States drew moral boundaries against the professional middle class by emphasizing integrity, solidarity, and care for one's family — values that simultaneously affirm their own worth and contest the terms of evaluation that label them as low-status. Understanding moral culture is, therefore, inseparable from understanding the social distribution of dignity and degradation.
+
+---
+
+# Theory
+
+## Symbolic and Social Boundaries: The Lamont-Molnár Framework
+
+The systematic study of boundaries in social science received its most influential synthesis in Lamont and Molnár's (2002) *Annual Review of Sociology* article, which distinguished two analytically separable but empirically intertwined types: **symbolic boundaries** and **social boundaries**. This distinction is the conceptual foundation of the module and deserves extended treatment.
+
+Symbolic boundaries are, in Lamont and Molnár's definition, "conceptual distinctions made by social actors to categorize objects, people, practices, and even time and space" (2002, p. 168; DOI: [10.1146/annurev.soc.28.110601.141107](https://doi.org/10.1146/annurev.soc.28.110601.141107)). They are the lines drawn in discourse, in ordinary judgment, in the evaluative practices through which people assign worth — to objects, to performances, and to other people. When a middle-class professional describes a colleague as "not really one of us," when a religious conservative calls a political policy "unnatural," when a literary critic dismisses genre fiction as "mere entertainment" — in each case, a symbolic boundary is being drawn. These are acts of classification, and classification is an activity that has both cognitive and social dimensions.
+
+Social boundaries, by contrast, are the "objectified forms of social differences manifested in unequal access to and unequal distribution of resources (material and nonmaterial) and social opportunities" (Lamont & Molnár, 2002, p. 168). These are the doors that open or close based on where you stand in social space: the neighborhood you can afford to live in, the school that will admit you, the employer who will hire you, the club that will accept your membership. Social boundaries are the hard facts of stratification.
+
+The critical theoretical claim in the Lamont-Molnár framework is that symbolic boundaries are **causally antecedent** to social boundaries. Groups draw cultural distinctions — they classify people, practices, and objects as more or less worthy — before those distinctions become institutionalized as differential access to resources. The cultural work of drawing a distinction creates a cognitive and social infrastructure that can then be hardened into institutional form. The racial classification systems of the antebellum South were symbolic boundaries first — a set of distinctions about purity, blood, and civilizational standing — before they became social boundaries encoded in law, property rights, and physical space. The gender distinctions that assign caregiving labor to women were symbolic first — a cultural logic about what women are *for* — before they became the structural fact of the gender wage gap.
+
+This is a genuinely causal claim, and it creates a research program. If symbolic boundaries are causally prior, then we should be able to identify symbolic boundary drawing in discourse and practice, trace the mechanisms through which it becomes institutionalized, and test whether changes in symbolic boundaries precede changes in social boundaries. This program is pursued empirically in literatures on race (Bonilla-Silva), gender (Ridgeway), class (Lamont, Bourdieu), and religion (Edgell, Putnam).
+
+But the analytical challenge is severe. Symbolic boundaries are not simply survey responses. They are embedded in discourse, in the practical logic of ordinary classification, in the taken-for-granted evaluative frameworks that people bring to social situations. How do we measure something so pervasive and so implicit? This challenge motivates the methodological approaches developed later in this module.
+
+## Zerubavel's Cognitive Sociology: Classification, Purity, and Anomaly
+
+The cognitive sociology perspective, developed most systematically by Eviatar Zerubavel, approaches symbolic boundaries from the vantage point of mental classification. For Zerubavel, all social cognition is classification — the partition of the world into categories that define what belongs together and what is separated. Classification systems are simultaneously cognitive (they exist in minds) and social (they are shared across groups, transmitted through socialization, and enforced through social sanction).
+
+The foundational text for understanding the cognitive logic of classification in social context remains Mary Douglas's (1966) *Purity and Danger*. Douglas argued that pollution taboos — the elaborate systems of ritual impurity found in nearly every culture — are not irrational superstitions but rather systematic responses to anomaly: things that cross categorical boundaries. The Levitical prohibition on shellfish makes sense not because shellfish are dangerous but because they violate the classificatory logic that assigns creatures to elements (fish swim in water; land animals walk on land; creatures that walk on the bottom of the sea violate this schema). The anomalous creature triggers disgust and avoidance because it reveals that the categorical system is constructed — it could be otherwise — and constructed systems must be defended against their own arbitrariness.
+
+Zerubavel extends this insight into a general theory of social classification. In *The Fine Line* (1991) and *Social Mindscapes* (1997), he argues that all social minds operate through similar mechanisms: the drawing of sharp distinctions, the cognitive "lumping" of similar things together and "splitting" of dissimilar things apart, and the strong affective response to anything that blurs or crosses a category boundary. Social groups — what Zerubavel calls "thought communities" — share classification systems that are historically variable and cross-culturally diverse. What counts as food (insects are food in Thailand, not in France), what counts as family (lineal descent in much of the West, classificatory kinship in much of the world), what counts as a person (personhood granted at birth in most contemporary contexts, contested at the boundaries of life in abortion and end-of-life debates) — all of these are cognitive-social constructs that vary across thought communities.
+
+The sociological implication is profound: anomaly — the thing that does not fit — is a diagnostic tool. By observing what a group treats as polluting, disgusting, or categorically threatening, we can reconstruct the underlying classificatory schema. This is the methodological approach of interpretive boundary analysis: identify where the system breaks down, and you learn the most about its structure. This connects directly to the measurement enterprise: if moral culture is a classificatory schema, then items about moral violations and impurity concerns reveal the structure of the schema more faithfully than abstract value statements.
+
+## Moral Foundations Theory: Haidt, Graham, and the Structure of Moral Culture
+
+The most influential psychometric model of moral culture in contemporary social science is Moral Foundations Theory (MFT), developed by Jonathan Haidt and Jesse Graham (2007; DOI: [10.1007/s11211-007-0034-z](https://doi.org/10.1007/s11211-007-0034-z)) and operationalized in the Moral Foundations Questionnaire (MFQ; Graham et al., 2011; DOI: [10.1037/a0021847](https://doi.org/10.1037/a0021847)). MFT is worth extended treatment because it is both the primary tool for measuring moral culture in contemporary research and a theoretical statement about the evolutionary and cultural origins of moral diversity.
+
+Haidt and Graham propose that moral culture is organized around a small number of evolved psychological "foundations" — innate but developable sensitivities to specific classes of social events that have been adaptively important across human evolutionary history. The original model identified five foundations; later work added a sixth:
+
+1. **Care/Harm**: Sensitivity to suffering and vulnerability; generates virtues of compassion and care and prohibitions on cruelty.
+2. **Fairness/Reciprocity**: Sensitivity to cheating and reciprocity violations; generates virtues of justice and rights and prohibitions on exploitation.
+3. **Loyalty/Betrayal**: Sensitivity to group membership and treason; generates virtues of patriotism and self-sacrifice for the group and prohibitions on betrayal.
+4. **Authority/Subversion**: Sensitivity to hierarchy and legitimacy; generates virtues of deference and leadership and prohibitions on disrespect for authority.
+5. **Purity/Degradation**: Sensitivity to contamination and disgust; generates virtues of chastity, piety, and cleanliness and prohibitions on vices that are "unnatural" or desecrating.
+6. **Liberty/Oppression**: Sensitivity to domination and restriction of autonomy; generates virtues of freedom and prohibitions on tyranny.
+
+The theoretical payoff of this framework for sociology is considerable. It provides an account of moral *pluralism* — not merely that people differ in their moral views, but that they differ in the *structure* of their moral concern. Liberals (in the contemporary American sense) draw heavily on Care and Fairness and treat these as the foundations of all moral reasoning. Conservatives draw on all five (or six) foundations roughly equally — they care about Care and Fairness, but they also find Loyalty, Authority, and Purity morally relevant. From the liberal vantage point, conservative morality looks irrational (Why does purity matter morally?); from the conservative vantage point, liberal morality looks thin and incomplete (It ignores everything that makes communities hold together).
+
+This empirical asymmetry has been replicated across dozens of studies and is one of the most robust findings in moral psychology. But for sociologists, what is most important is not the psychological universalism of MFT but its sociological distribution: the six foundations are not equally available or salient across all social groups. Moral culture, in the MFT framework, is distributed across the social landscape — varying by education, religious participation, political affiliation, region, and nationality.
+
+The MFQ-30 (Graham et al., 2011) operationalizes these foundations with 30 items: 15 measuring relevance (How relevant is this consideration when deciding whether something is right or wrong?) and 15 measuring judgment (Rate how much you agree or disagree with each statement). The updated MFQ-2 (36 items, 2023) improves on the psychometric properties of the original with better item balance and revised purity items. Both versions are freely available and have been administered in dozens of national contexts.
+
+### Measurement Invariance: The Cross-National Challenge
+
+The most important methodological finding for cross-national use of the MFQ comes from Iurino and Saucier (2020; DOI: [10.1037/pas0000823](https://doi.org/10.1037/pas0000823)). Testing the MFQ across 27 countries, they found that **scalar measurement invariance cannot be established**. The factor structure (configural model) holds reasonably well — people in all 27 countries are responding to the same underlying foundations. Metric invariance (equal factor loadings) holds approximately. But scalar invariance — equal item intercepts across countries, which is required for meaningful comparison of mean scores — fails for most items.
+
+This finding has a major implication that students must internalize: **you cannot directly compare MFQ mean scores across countries**. If Germany scores higher on Purity than Israel, that difference could reflect a genuine cultural difference, a difference in how the word "disgusting" translates, a difference in response style (acquiescence bias), or a difference in which aspects of purity are salient in each context. Without scalar invariance, you cannot disentangle these explanations. The module's Exercise 4 addresses this problem directly.
+
+The partial scalar invariance solution — freeing the intercepts of non-invariant items and retaining invariant items for comparison — is the standard methodological response. Byrne et al. (1989) introduced this approach, and it is now routinely applied in cross-national MFQ research. The theoretical implication is that moral culture is genuinely different across national contexts not just in its content but in its structure — the same item activates different cognitive content in different cultural settings.
+
+## Vaisey and Miles (2014): Importing Moral Psychology into Sociology
+
+The bridge paper that legitimized the use of moral psychological instruments in quantitative cultural sociology is Vaisey and Miles (2014; DOI: [10.1007/s11186-014-9219-6](https://doi.org/10.1007/s11186-014-9219-6)) in *Theory and Society*. Their argument is both methodological and theoretical: sociologists studying moral culture have been reinventing the wheel. Psychologists have already developed validated instruments for measuring moral culture, and sociologists can import them directly.
+
+The two primary instruments they recommend are the MFQ and the Schwartz Basic Values Survey (Schwartz, 1992; Schwartz et al., 2001). These capture different but complementary aspects of moral culture:
+
+- **Schwartz values** (10 values, operationalized with 21–40 items depending on version) measure what people positively endorse as important — what they want life to be organized around: power, achievement, hedonism, stimulation, self-direction, universalism, benevolence, tradition, conformity, security. These are moral *goods* — the positive content of what people value.
+- **MFQ** measures moral *prohibitions* — what people find wrong, impure, or transgressive. The phrasing of MFQ items ("It would bother me if...") captures the aversive moral response, not just a positive preference.
+
+This distinction matters theoretically. Vaisey (2009) argued that moral culture operates more through proscription than through prescription — it is the sense of what one *cannot* do, the visceral wrongness of certain actions, that constrains behavior most effectively. The MFQ captures this proscriptive, affectively charged dimension. Schwartz values capture the prescriptive, aspirational dimension. A complete account of moral culture requires both.
+
+Both instruments can be analyzed in multiple analytic modes. As continuous scales, they permit regression analysis — predicting outcomes from moral orientation scores. As factors, they permit structural equation modeling — testing how moral foundations mediate the relationship between social position and behavior. As categorical typologies, via Latent Class Analysis, they permit the identification of discrete moral culture types that cannot be reduced to scores on continuous dimensions.
+
+## Latent Class Analysis of Moral Orientations
+
+The LCA approach to moral culture, pioneered by Vaisey (2009) in *American Sociological Review*, represents a methodological innovation with substantial theoretical payoff. Rather than treating moral culture as a set of continuous dimensions (high vs. low on Care, high vs. low on Authority), LCA identifies discrete types of moral orientators — people who hang together a particular *configuration* of moral commitments.
+
+Vaisey (2009) applied LCA to eight binary moral attitude items from the General Social Survey and identified three moral types: a **humanist-liberal** type (high Care/Fairness, low Purity/Authority), a **religious conservative** type (high across all foundations, especially Purity/Authority), and an **indeterminate** middle group. Crucially, LCA-derived class membership predicted behavioral outcomes — including sexual behavior and abortion attitudes expressed in behavior — better than continuous scores on the individual items alone. This is the empirical test of the dual-process claim: the typological, more holistic moral orientation predicts action better than atomized item responses.
+
+Smith's (2022) *Social Forces* paper (DOI: [10.1093/sf/soab132](https://doi.org/10.1093/sf/soab132)) extends this approach to the 2016 American National Election Survey, combining religious and political indicators in an LCA that recovers six religiopolitical types. The key empirical finding challenges simple polarization narratives: the secular liberal and religious conservative poles are real but represent minorities of the population. Most Americans fall into four heterogeneous intermediate groups that resist easy classification on a liberal-conservative continuum. The structural fact of polarization as a *population distribution* is more complex than the cultural fact of polarization as a *discourse*. LCA reveals this complexity by recovering the full distributional shape rather than just the mean.
+
+The three-step BCH approach (Bolck, Croon & Hagenaars, 2004) — now the standard for relating LCA class membership to external covariates — allows researchers to use class membership as a predictor or outcome in regression models while correcting for classification error. This is implemented in the R code sections below.
+
+## Boundary Work and Inequality: Lamont's Working Men
+
+The theoretical and empirical application of boundary theory to class inequality is most fully developed in Michele Lamont's (2000) *The Dignity of Working Men: Morality and the Boundaries of Race, Class, and Immigration in France and the United States*. Drawing on in-depth interviews with working-class men in four sites (French and American, white and Black), Lamont shows that these men draw moral boundaries in response to their structural position — not primarily through economic or cultural capital distinctions (which they know they lack relative to the professional middle class) but through *moral* distinctions.
+
+Working-class men in Lamont's study value the straight moral personality: "I work hard, I'm honest, I keep my word, I take care of my family." These values — integrity, reliability, care, and self-reliance — constitute a moral repertoire that serves as a form of symbolic resistance. By claiming moral superiority over middle-class professionals (who are seen as dishonest, pretentious, self-seeking, neglectful of human relationships), working-class men reassert their dignity against a social order that systematically devalues them. The boundary is drawn morally because economic and cultural boundaries would run the wrong way.
+
+This finding has several implications. First, it shows that symbolic boundaries are not merely ideological masks for real material interests — they have genuine motivational force and are experienced as real. The working-class men are not cynically deploying moral discourse; they genuinely hold the values they describe. Second, it shows that moral culture is *class-specific* — the content of the moral repertoire, the specific virtues that are emphasized, differs systematically by class position, and this difference is shaped by the structural conditions of each class. Third, and most importantly for methodology, it shows that moral culture cannot be fully captured by psychometric surveys alone. The richness of Lamont's analysis comes from in-depth interviewing — from understanding the logic through which moral distinctions are drawn, the narrative structure within which they are embedded, the emotional intensity with which they are held.
+
+This creates a methodological tension that runs through the entire course: psychometric instruments like the MFQ and Schwartz values provide systematic, comparable, analyzable data about moral culture, but they necessarily simplify and decontextualize the rich symbolic work through which moral culture actually operates. The solution is not to choose between survey and ethnography, but to understand what each can and cannot tell us.
+
+## Moral Culture and Action: The Empirical Test
+
+Does moral culture predict behavior? This is the hardest test of cultural sociology's claims — if moral culture is causally relevant, it must make a difference to what people actually do, not just to what they say they believe. The empirical record is mixed but increasingly supportive.
+
+Vaisey (2009) provided the foundational test: LCA-derived moral types predicted behavioral outcomes in the National Survey of Youth and Religion better than stated reasons (reasons generated in semi-structured interviews). The moral type membership was derived from the survey data; behavioral outcomes were independently measured. The finding that latent class membership outperforms stated reasons is interpreted as evidence that System 1 (automatic, unconscious moral schema) drives behavior more than System 2 (deliberate, discursive justification). The moral schema — operationalized as a holistic type, not a score on individual items — is functioning as a dispositional driver of action.
+
+Miles, Charron-Chénier, and Schleifer (2019; DOI: [10.1177/0003122419832497](https://doi.org/10.1177/0003122419832497)) extend this test using response latency — the time it takes to respond to moral attitude items in a survey. Faster responses are theoretically associated with more automatic, less deliberate processing. They show that items answered quickly predict behavioral outcomes better than items answered slowly, even after controlling for the content of the response. This provides a more direct measurement of the automatic/deliberate distinction and confirms Vaisey's theoretical claim using a different operationalization.
+
+---
+
+# R Code Sections
+
+## Section 1: CFA of Moral Foundations (5-Factor MFQ Structure)
+
+```{r cfa-mfq-generate, echo=TRUE, warning=FALSE, message=FALSE, eval=FALSE}
+# Generate synthetic MFQ-style data with known 5-factor structure
+# Each factor (Care, Fairness, Loyalty, Authority, Purity) has 4 items
+# Factors are correlated as in empirical MFQ studies
+
+set.seed(42)
+library(lavaan)
+library(tidyverse)
+
+n <- 500
+
+# Population factor structure (oblique, correlated factors)
+# Liberal foundations: Care, Fairness positively correlated
+# Conservative foundations: Loyalty, Authority, Purity positively correlated
+# Between-cluster correlation: ~0.2
+
+# Simulate latent factors
+Sigma_factors <- matrix(c(
+  1.00,  0.55,  0.20,  0.15,  0.10,
+  0.55,  1.00,  0.18,  0.12,  0.08,
+  0.20,  0.18,  1.00,  0.60,  0.55,
+  0.15,  0.12,  0.60,  1.00,  0.58,
+  0.10,  0.08,  0.55,  0.58,  1.00
+), nrow = 5)
+
+library(MASS)
+factors <- mvrnorm(n, mu = rep(0, 5), Sigma = Sigma_factors)
+colnames(factors) <- c("Care", "Fairness", "Loyalty", "Authority", "Purity")
+
+# Generate 4 items per factor (loadings ~0.60–0.75)
+loadings <- c(0.70, 0.65, 0.62, 0.68)
+error_sd  <- sqrt(1 - loadings^2)
+
+items <- matrix(NA, nrow = n, ncol = 20)
+colnames(items) <- c(
+  paste0("care",  1:4),
+  paste0("fair",  1:4),
+  paste0("loyal", 1:4),
+  paste0("auth",  1:4),
+  paste0("pur",   1:4)
+)
+
+for (f in 1:5) {
+  factor_name <- c("Care","Fairness","Loyalty","Authority","Purity")[f]
+  col_start   <- (f - 1) * 4 + 1
+  for (j in 1:4) {
+    col_idx <- col_start + j - 1
+    items[, col_idx] <- loadings[j] * factors[, f] +
+      rnorm(n, 0, error_sd[j])
+    # Rescale to approximate 1–5 Likert-style
+    items[, col_idx] <- round(
+      scales::rescale(items[, col_idx], to = c(1, 5))
+    )
+    items[, col_idx] <- pmin(pmax(items[, col_idx], 1), 5)
+  }
+}
+
+mfq_data <- as.data.frame(items)
+
+# ── 5-Factor CFA Model ────────────────────────────────────────────────────────
+mfq_model_5f <- '
+  Care      =~ care1  + care2  + care3  + care4
+  Fairness  =~ fair1  + fair2  + fair3  + fair4
+  Loyalty   =~ loyal1 + loyal2 + loyal3 + loyal4
+  Authority =~ auth1  + auth2  + auth3  + auth4
+  Purity    =~ pur1   + pur2   + pur3   + pur4
+'
+
+fit_5f <- cfa(mfq_model_5f, data = mfq_data, estimator = "MLR")
+summary(fit_5f, fit.measures = TRUE, standardized = TRUE)
+
+# Key fit indices
+fitmeasures(fit_5f, c("cfi","rmsea","srmr","tli","aic","bic"))
+
+# Modification indices — identify poorly fitting items
+mi_5f <- modificationIndices(fit_5f, sort. = TRUE, maximum.number = 10)
+print(mi_5f)
+
+# ── 2-Factor Alternative: Liberal vs. Conservative Foundations ────────────────
+mfq_model_2f <- '
+  Liberal      =~ care1 + care2 + care3 + care4 +
+                  fair1 + fair2 + fair3 + fair4
+  Conservative =~ loyal1 + loyal2 + loyal3 + loyal4 +
+                  auth1  + auth2  + auth3  + auth4 +
+                  pur1   + pur2   + pur3   + pur4
+'
+
+fit_2f <- cfa(mfq_model_2f, data = mfq_data, estimator = "MLR")
+summary(fit_2f, fit.measures = TRUE, standardized = TRUE)
+
+# Model comparison
+lavTestLRT(fit_2f, fit_5f)
+
+# Comparison table
+fit_compare <- data.frame(
+  Model   = c("2-Factor (Liberal/Conservative)", "5-Factor (Full MFT)"),
+  CFI     = round(c(fitmeasures(fit_2f, "cfi"), fitmeasures(fit_5f, "cfi")), 3),
+  RMSEA   = round(c(fitmeasures(fit_2f, "rmsea"), fitmeasures(fit_5f, "rmsea")), 3),
+  SRMR    = round(c(fitmeasures(fit_2f, "srmr"), fitmeasures(fit_5f, "srmr")), 3),
+  AIC     = round(c(fitmeasures(fit_2f, "aic"), fitmeasures(fit_5f, "aic")), 0)
+)
+
+knitr::kable(fit_compare,
+  caption = "CFA Model Comparison: 2-Factor vs. 5-Factor MFQ Structure",
+  align   = "lrrrr"
+)
+```
+
+## Section 2: Measurement Invariance Across Two Cultural Groups
+
+```{r mi-mfq, echo=TRUE, warning=FALSE, message=FALSE, eval=FALSE}
+# Measurement invariance of MFQ across two groups
+# Group 1: Secular respondents (higher Care/Fairness, lower Purity/Authority)
+# Group 2: Religious respondents (higher Purity/Authority)
+
+set.seed(42)
+library(lavaan)
+library(tidyverse)
+
+n_g <- 250  # per group
+
+sim_group <- function(n, purity_loading = 0.65, purity_intercept = 0) {
+  Care      <- rnorm(n); Fairness <- rnorm(n)
+  Loyalty   <- rnorm(n); Authority <- rnorm(n)
+  Purity    <- rnorm(n)
+  
+  # Group difference: intercepts differ on Purity items
+  data.frame(
+    care1  = 0.70 * Care      + rnorm(n, 0, 0.71),
+    care2  = 0.65 * Care      + rnorm(n, 0, 0.76),
+    fair1  = 0.68 * Fairness  + rnorm(n, 0, 0.73),
+    fair2  = 0.63 * Fairness  + rnorm(n, 0, 0.78),
+    loyal1 = 0.67 * Loyalty   + rnorm(n, 0, 0.74),
+    loyal2 = 0.62 * Loyalty   + rnorm(n, 0, 0.78),
+    auth1  = 0.71 * Authority + rnorm(n, 0, 0.70),
+    auth2  = 0.66 * Authority + rnorm(n, 0, 0.75),
+    pur1   = purity_loading * Purity + rnorm(n, 0, sqrt(1 - purity_loading^2)) + purity_intercept,
+    pur2   = 0.68 * Purity   + rnorm(n, 0, 0.73) + purity_intercept * 0.8,
+    pur3   = 0.60 * Purity   + rnorm(n, 0, 0.80) + purity_intercept * 0.5,
+    pur4   = 0.65 * Purity   + rnorm(n, 0, 0.76)  # invariant item
+  )
+}
+
+secular   <- sim_group(n_g, purity_loading = 0.65, purity_intercept = 0)
+religious <- sim_group(n_g, purity_loading = 0.65, purity_intercept = 1.2)
+
+inv_data <- bind_rows(
+  mutate(secular,   group = "Secular"),
+  mutate(religious, group = "Religious")
+)
+
+# Five-factor model (simplified for invariance testing — 3 items per factor)
+inv_model <- '
+  Care      =~ care1  + care2
+  Fairness  =~ fair1  + fair2
+  Loyalty   =~ loyal1 + loyal2
+  Authority =~ auth1  + auth2
+  Purity    =~ pur1   + pur2  + pur3 + pur4
+'
+
+# Step 1: Configural invariance (same factor structure, all parameters free)
+fit_configural <- cfa(inv_model, data = inv_data, group = "group",
+                       group.equal = "")
+summary(fit_configural, fit.measures = TRUE)
+
+# Step 2: Metric invariance (equal factor loadings across groups)
+fit_metric <- cfa(inv_model, data = inv_data, group = "group",
+                   group.equal = "loadings")
+summary(fit_metric, fit.measures = TRUE)
+
+# Step 3: Scalar invariance (equal loadings AND intercepts)
+fit_scalar <- cfa(inv_model, data = inv_data, group = "group",
+                   group.equal = c("loadings","intercepts"))
+summary(fit_scalar, fit.measures = TRUE)
+
+# Model comparison using likelihood ratio tests
+lavTestLRT(fit_configural, fit_metric)
+lavTestLRT(fit_metric, fit_scalar)
+
+# Partial scalar: free non-invariant Purity intercepts (pur1, pur2, pur3)
+fit_partial <- cfa(inv_model, data = inv_data, group = "group",
+                    group.equal = c("loadings","intercepts"),
+                    group.partial = c("Purity=~pur1","Purity=~pur2",
+                                       "pur1~1","pur2~1","pur3~1"))
+lavTestLRT(fit_metric, fit_partial)
+
+# Summary table
+inv_table <- data.frame(
+  Model   = c("Configural","Metric","Scalar","Partial Scalar"),
+  CFI     = round(c(
+    fitmeasures(fit_configural,"cfi"),
+    fitmeasures(fit_metric,"cfi"),
+    fitmeasures(fit_scalar,"cfi"),
+    fitmeasures(fit_partial,"cfi")), 3),
+  RMSEA   = round(c(
+    fitmeasures(fit_configural,"rmsea"),
+    fitmeasures(fit_metric,"rmsea"),
+    fitmeasures(fit_scalar,"rmsea"),
+    fitmeasures(fit_partial,"rmsea")), 3),
+  ΔCFI    = round(c(NA,
+    fitmeasures(fit_metric,"cfi")     - fitmeasures(fit_configural,"cfi"),
+    fitmeasures(fit_scalar,"cfi")     - fitmeasures(fit_metric,"cfi"),
+    fitmeasures(fit_partial,"cfi")    - fitmeasures(fit_metric,"cfi")), 3)
+)
+
+knitr::kable(inv_table,
+  caption = "Measurement Invariance Sequence: MFQ Purity Across Secular vs. Religious Groups",
+  align   = "lrrr"
+)
+```
+
+## Section 3: Latent Class Analysis of Moral Attitudes
+
+```{r lca-moral, echo=TRUE, warning=FALSE, message=FALSE, eval=FALSE}
+# LCA of moral attitudes following Vaisey (2009) template
+# 8 binary GSS-style moral attitude items
+# Classes range from k=2 to k=5
+
+set.seed(42)
+library(poLCA)
+library(tidyverse)
+
+n <- 600
+
+# Three latent classes in population:
+# Class 1 (Humanist-Liberal, 35%): 
+#   premarital_sex=permissive, abortion=permissive, homosexuality=permissive,
+#   euthanasia=permissive, prayer_school=oppose, pornography=permissive,
+#   capital_punishment=oppose, marijuana=legalize
+# Class 2 (Religious Conservative, 30%):
+#   all restrictive/traditional
+# Class 3 (Indeterminate, 35%):
+#   mixed
+
+gamma_true <- c(0.35, 0.30, 0.35)  # class proportions
+
+# Item probability matrices (prob of response=2, i.e., permissive/liberal)
+rho_true <- matrix(c(
+  # Humanist, Conservative, Indeterminate
+  0.88, 0.08, 0.52,  # premarital_sex
+  0.85, 0.10, 0.48,  # abortion_ok
+  0.90, 0.06, 0.50,  # homosexuality_ok
+  0.80, 0.12, 0.45,  # euthanasia_ok
+  0.78, 0.15, 0.42,  # prayer_school_oppose
+  0.82, 0.10, 0.47,  # pornography_ok
+  0.60, 0.28, 0.44,  # capital_punishment_oppose
+  0.75, 0.20, 0.50   # marijuana_legalize
+), nrow = 8, byrow = TRUE)
+
+# Generate class memberships
+class_assign <- sample(1:3, n, replace = TRUE, prob = gamma_true)
+
+# Generate binary items
+items_bin <- matrix(NA, nrow = n, ncol = 8)
+item_names <- c("premarital","abortion","homosexuality","euthanasia",
+                "prayer_school","pornography","capital_punishment","marijuana")
+
+for (i in 1:n) {
+  k <- class_assign[i]
+  for (j in 1:8) {
+    items_bin[i, j] <- sample(1:2, 1, prob = c(1 - rho_true[j, k], rho_true[j, k]))
+  }
+}
+
+moral_data <- as.data.frame(items_bin)
+colnames(moral_data) <- item_names
+
+# ── Run LCA for k = 2 to k = 5 ───────────────────────────────────────────────
+f <- as.formula(paste("cbind(", paste(item_names, collapse = ","), ") ~ 1"))
+
+lca_fits <- vector("list", 4)
+bic_vals  <- numeric(4)
+aic_vals  <- numeric(4)
+
+for (k in 2:5) {
+  set.seed(42)
+  lca_fits[[k - 1]] <- poLCA(f, data = moral_data, nclass = k,
+                               nrep = 5, verbose = FALSE)
+  bic_vals[k - 1] <- lca_fits[[k - 1]]$bic
+  aic_vals[k - 1] <- lca_fits[[k - 1]]$aic
+}
+
+# BIC plot
+bic_df <- data.frame(K = 2:5, BIC = bic_vals, AIC = aic_vals)
+ggplot(bic_df, aes(x = K)) +
+  geom_line(aes(y = BIC, color = "BIC"), linewidth = 1.2) +
+  geom_point(aes(y = BIC, color = "BIC"), size = 3) +
+  geom_line(aes(y = AIC, color = "AIC"), linewidth = 1.2, linetype = "dashed") +
+  geom_point(aes(y = AIC, color = "AIC"), size = 3) +
+  scale_color_manual(values = c("BIC" = "#2c7bb6", "AIC" = "#d7191c")) +
+  labs(title = "LCA Model Selection: BIC and AIC by Number of Classes",
+       x = "Number of Classes (K)",
+       y = "Information Criterion",
+       color = "Criterion") +
+  theme_minimal(base_size = 13) +
+  theme(legend.position = "top")
+
+# Best model: k=3
+best_lca <- lca_fits[[2]]  # k=3
+
+# ── Conditional probability plot ──────────────────────────────────────────────
+# Extract conditional probabilities for response = 2 (permissive)
+cond_probs <- sapply(best_lca$probs, function(x) x[, 2])
+rownames(cond_probs) <- item_names
+
+cp_df <- as.data.frame(cond_probs) %>%
+  rownames_to_column("item") %>%
+  pivot_longer(-item, names_to = "class", values_to = "prob") %>%
+  mutate(
+    class = recode(class,
+      "class 1" = "Humanist-Liberal",
+      "class 2" = "Religious Conservative",
+      "class 3" = "Indeterminate"
+    ),
+    item = str_replace_all(item, "_", " "),
+    item = str_to_title(item)
+  )
+
+ggplot(cp_df, aes(x = item, y = prob, fill = class)) +
+  geom_bar(stat = "identity", position = "dodge") +
+  coord_flip() +
+  scale_fill_brewer(palette = "Set2") +
+  labs(
+    title    = "LCA Conditional Probabilities: Probability of Permissive Response",
+    subtitle = "K = 3 solution following Vaisey (2009)",
+    x        = NULL,
+    y        = "P(permissive response | class)",
+    fill     = "Latent Class"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "top")
+
+# ── Behavioral prediction: does moral class predict an outcome? ───────────────
+# Simulate a behavioral outcome: cohabitation (0/1)
+set.seed(42)
+cohabitation <- ifelse(class_assign == 1, rbinom(n, 1, 0.72),
+                ifelse(class_assign == 2, rbinom(n, 1, 0.18),
+                       rbinom(n, 1, 0.45)))
+
+moral_data$cohabitation <- cohabitation
+moral_data$lca_class    <- best_lca$predclass
+
+# Logistic regression: behavioral outcome ~ LCA class
+model_lca <- glm(cohabitation ~ factor(lca_class), data = moral_data,
+                  family = binomial)
+summary(model_lca)
+
+# Compare to single-item explicit attitude predictor
+model_item <- glm(cohabitation ~ premarital, data = moral_data, family = binomial)
+
+# Pseudo-R2 comparison
+pseudoR2 <- function(m) 1 - (m$deviance / m$null.deviance)
+cat("Pseudo-R2 (LCA class):", round(pseudoR2(model_lca), 3), "\n")
+cat("Pseudo-R2 (single item):", round(pseudoR2(model_item), 3), "\n")
+```
+
+## Section 4: Schwartz Values Analysis — Circumplex Model
+
+```{r schwartz-values, echo=TRUE, warning=FALSE, message=FALSE, eval=FALSE}
+# Schwartz Basic Values analysis
+# PVQ-21 style: 21 items measuring 10 values
+# EFA with oblimin rotation
+# Circumplex visualization
+
+set.seed(42)
+library(tidyverse)
+library(psych)
+
+n <- 400
+
+# Ten Schwartz values with circumplex structure
+# Organized around two motivational dimensions:
+# Self-Transcendence (Universalism, Benevolence) vs. Self-Enhancement (Power, Achievement)
+# Openness to Change (Stimulation, Self-Direction) vs. Conservation (Conformity, Tradition, Security)
+
+# Simulate 21 items with known 10-value structure
+# Values (abbreviated): PO=Power, AC=Achievement, HE=Hedonism,
+#   ST=Stimulation, SD=Self-Direction, UN=Universalism, BE=Benevolence,
+#   TR=Tradition, CO=Conformity, SE=Security
+
+val_means <- c(2.5, 3.5, 3.8, 3.2, 4.1, 4.5, 4.6, 3.4, 3.6, 4.0)
+val_sds   <- rep(1.0, 10)
+
+# Correlation structure reflecting circumplex adjacency
+# Adjacent values on the circle correlate more strongly
+values_raw <- matrix(rnorm(n * 10), nrow = n)
+# Smooth with circumplex correlation by applying moving average across columns
+for (i in 1:n) {
+  raw_row <- values_raw[i, ]
+  for (v in 1:10) {
+    adj <- c(((v-2) %% 10) + 1, v, (v %% 10) + 1)  # adjacent values
+    values_raw[i, v] <- mean(raw_row[adj]) * 0.7 + raw_row[v] * 0.3
+  }
+}
+values_raw <- scale(values_raw)
+
+# Assign items: 2–3 items per value
+# Item loadings ~0.65
+item_map <- list(
+  PO = 1:2, AC = 3:4, HE = 5:6, ST = 7:8, SD = 9:10,
+  UN = 11:13, BE = 14:15, TR = 16:17, CO = 18:19, SE = 20:21
+)
+
+pvq21 <- matrix(NA, nrow = n, ncol = 21)
+item_idx <- 1
+for (val in names(item_map)) {
+  v_idx <- which(names(item_map) == val)
+  n_items <- length(item_map[[val]])
+  for (ii in 1:n_items) {
+    pvq21[, item_idx] <- 0.65 * values_raw[, v_idx] + rnorm(n, 0, 0.76)
+    pvq21[, item_idx] <- round(scales::rescale(pvq21[, item_idx], to = c(1, 6)))
+    pvq21[, item_idx] <- pmin(pmax(pvq21[, item_idx], 1), 6)
+    item_idx <- item_idx + 1
+  }
+}
+
+pvq_df <- as.data.frame(pvq21)
+colnames(pvq_df) <- paste0("v", 1:21)
+
+# ── EFA with oblimin rotation ────────────────────────────────────────────────
+efa_schwartz <- fa(pvq_df, nfactors = 4, rotate = "oblimin", fm = "ml")
+print(efa_schwartz$loadings, cutoff = 0.30)
+
+# ── Circumplex visualization ──────────────────────────────────────────────────
+# Schwartz theoretical positions on the circle (angles in degrees)
+schwartz_circle <- data.frame(
+  value    = c("Power","Achievement","Hedonism","Stimulation",
+                "Self-Direction","Universalism","Benevolence",
+                "Tradition","Conformity","Security"),
+  angle_deg = seq(0, 324, by = 36),
+  dimension = c("Self-Enhancement","Self-Enhancement","Mixed","Openness",
+                 "Openness","Self-Transcendence","Self-Transcendence",
+                 "Conservation","Conservation","Conservation")
+)
+
+schwartz_circle <- schwartz_circle %>%
+  mutate(
+    angle_rad = angle_deg * pi / 180,
+    x = cos(angle_rad),
+    y = sin(angle_rad)
+  )
+
+ggplot(schwartz_circle, aes(x = x, y = y)) +
+  # Draw the circle
+  annotate("path",
+           x = cos(seq(0, 2*pi, length.out = 100)),
+           y = sin(seq(0, 2*pi, length.out = 100)),
+           color = "grey70", linewidth = 0.8) +
+  geom_point(aes(color = dimension), size = 5) +
+  geom_text(aes(label = value, color = dimension),
+            nudge_y = 0.15, size = 3.5, fontface = "bold") +
+  # Axis labels
+  annotate("segment", x = -1.35, xend = 1.35, y = 0, yend = 0,
+           arrow = arrow(ends = "both", length = unit(0.2,"cm")),
+           color = "grey40", linetype = "dashed") +
+  annotate("segment", x = 0, xend = 0, y = -1.35, yend = 1.35,
+           arrow = arrow(ends = "both", length = unit(0.2,"cm")),
+           color = "grey40", linetype = "dashed") +
+  annotate("text", x = 1.5, y = 0.05, label = "Self-Enhancement", size = 3) +
+  annotate("text", x = -1.5, y = 0.05, label = "Self-Transcendence", size = 3) +
+  annotate("text", x = 0.05, y = 1.5, label = "Openness to Change", size = 3) +
+  annotate("text", x = 0.05, y = -1.5, label = "Conservation", size = 3) +
+  scale_color_brewer(palette = "Set1") +
+  coord_fixed(xlim = c(-1.8, 1.8), ylim = c(-1.8, 1.8)) +
+  labs(
+    title    = "Schwartz Circumplex Model of Basic Human Values",
+    subtitle = "Theoretical positions of 10 values on motivational dimensions",
+    color    = "Motivational Dimension",
+    x = NULL, y = NULL
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    axis.text   = element_blank(),
+    axis.ticks  = element_blank(),
+    panel.grid  = element_blank(),
+    legend.position = "bottom"
+  )
+```
+
+---
+
+# Exercises
+
+## Exercise 1: MFQ CFA — Identifying and Modifying Misfit
+
+**Task:** Run the MFQ CFA code in Section 1. Identify which foundation shows the worst fit based on modification indices. Propose a theoretically justified modification (adding a cross-loading, freeing an error covariance, or dropping an item) and re-run. Interpret the change in model fit.
+
+<details>
+<summary><strong>Solution (click to expand)</strong></summary>
+
+The modification indices from the 5-factor CFA will typically flag items on the **Purity** foundation as showing the worst fit. This is consistent with the empirical MFQ literature: Purity items (disgust-based items about sexual behavior, food, and sacred objects) are the most heterogeneous within their factor and show the highest cross-loadings with Authority items.
+
+**Step 1: Identify worst-fitting items**
+
+```r
+mi_5f <- modificationIndices(fit_5f, sort. = TRUE, maximum.number = 15)
+# Look for: large MI values (>10), theoretically interpretable paths
+# Expected: pur items cross-loading on auth, or pur error covariances
+```
+
+**Step 2: Propose modification**
+
+If `pur2` cross-loads on `Authority`, this is theoretically justified: purity concerns about sacred objects and hierarchy are conceptually adjacent in moral psychology (Haidt 2001). A cross-loading `Authority =~ pur2` captures this overlap.
+
+```r
+mfq_model_5f_mod <- '
+  Care      =~ care1  + care2  + care3  + care4
+  Fairness  =~ fair1  + fair2  + fair3  + fair4
+  Loyalty   =~ loyal1 + loyal2 + loyal3 + loyal4
+  Authority =~ auth1  + auth2  + auth3  + auth4 + pur2  # cross-loading
+  Purity    =~ pur1   + pur2   + pur3   + pur4
+'
+fit_5f_mod <- cfa(mfq_model_5f_mod, data = mfq_data, estimator = "MLR")
+fitmeasures(fit_5f_mod, c("cfi","rmsea","srmr"))
+lavTestLRT(fit_5f, fit_5f_mod)
+```
+
+**Step 3: Interpretation**
+
+If CFI increases by ≥0.01 and RMSEA decreases, the modification improves fit. The theoretical interpretation is that purity concerns about defilement of sacred objects partly overlap with authority concerns about respect for hierarchy. This finding is consistent with Haidt's (2012) *The Righteous Mind* argument that purity and authority are psychologically linked through sanctity concerns.
+
+**Key point:** Modifications must be theory-driven, not purely data-driven. Running modification indices to improve fit without theoretical justification is a form of specification searching that capitalizes on chance.
+
+</details>
+
+---
+
+## Exercise 2: LCA of Moral Attitudes — Class Identification
+
+**Task:** Run the LCA code in Section 3. How many classes does the BIC support? Name your recovered classes using Vaisey's (2009) terminology as a reference. Do your classes differ from his three-type solution? What might explain any differences?
+
+<details>
+<summary><strong>Solution (click to expand)</strong></summary>
+
+**Model selection:** The BIC will typically support k=3 for the synthetic data (by design). In practice, the BIC tends to support more parsimonious solutions than the AIC.
+
+**Naming classes:**
+
+Inspect the conditional probability plot. Classes should map approximately as:
+
+| Your Class | Vaisey (2009) Type | Distinguishing Features |
+|---|---|---|
+| Class 1 | Humanist-Liberal | High P(permissive) on all items, especially abortion and homosexuality |
+| Class 2 | Religious Conservative | Low P(permissive) on all items, especially premarital sex and abortion |
+| Class 3 | Indeterminate | Moderate P(permissive) across items, no distinctive profile |
+
+**If your classes differ:** Possible explanations include:
+1. **Different data context**: Vaisey used 2003 NSYR (adolescents); GSS-based items tap different population distributions.
+2. **Item selection**: Eight GSS items may capture different moral dimensions than NSYR interview-derived classifications.
+3. **Historical change**: Moral culture in 2024 may differ from 2003 in ways that produce different class structures (e.g., greater polarization might sharpen the distinction between Classes 1 and 2, reducing the size of Class 3).
+4. **Model instability**: With k=3, the Indeterminate class can split or merge depending on item coverage.
+
+**BCH three-step extension:**
+
+```r
+# After identifying best LCA (k=3), apply BCH correction
+# For poLCA, extract posterior probabilities and use as weights
+posterior <- best_lca$posterior
+modal_class <- apply(posterior, 1, which.max)
+
+# Relate class to background covariates (generate for illustration)
+set.seed(42)
+age        <- round(rnorm(n, 45, 15))
+education  <- sample(1:4, n, replace = TRUE, prob = c(0.15, 0.30, 0.35, 0.20))
+religiosity <- sample(1:5, n, replace = TRUE)
+
+cov_data <- data.frame(lca_class = modal_class, age, education, religiosity)
+multi_model <- nnet::multinom(factor(lca_class) ~ age + education + religiosity,
+                               data = cov_data)
+summary(multi_model)
+```
+
+Expected result: Class 2 (Religious Conservative) is associated with higher religiosity and lower education; Class 1 (Humanist-Liberal) with higher education; Class 3 is predicted by age and moderate religiosity.
+
+</details>
+
+---
+
+## Exercise 3: Symbolic to Social Boundaries — An Empirical Trace
+
+**Task (500 words, minimum two empirical studies):** Choose one domain — education, work, or religious affiliation — and trace how symbolic boundaries in that domain become institutionalized as social boundaries.
+
+<details>
+<summary><strong>Model Answer: Education (abbreviated)</strong></summary>
+
+**Symbolic to Social: The Case of Educational Credentialism**
+
+Lamont and Molnár (2002) argue that symbolic boundaries precede and enable social boundaries. In the domain of education, this causal sequence is particularly well documented. The symbolic boundary between the "educated" and "uneducated" — between those who possess legitimate cultural knowledge and those who do not — was drawn long before it was institutionalized in the credential system that now determines labor market access.
+
+Collins (1979) in *The Credential Society* provides the foundational empirical argument. The expansion of educational credentialism in the 20th century United States cannot be explained by skill demands alone: many credentialed occupations do not actually require the skills nominally associated with the degree. The credential functions, instead, as a symbolic marker of cultural membership — a signal that the bearer has been socialized into the organizational and cultural norms of the educated professional class. The symbolic boundary (educated/uneducated) becomes a social boundary (credentialed/uncredentialed) through the institutionalization of the degree system in hiring practices, professional associations, and legal requirements.
+
+Rivera (2012, *American Sociological Review*) provides a more recent empirical illustration in elite professional service firms. Her ethnographic study of elite law firms and investment banks shows that hiring committees use a symbolic boundary — "cultural fit" — to select candidates. Cultural fit is operationalized through leisure activities (squash, polo, sailing) and taste preferences (elite cultural consumption) that signal upper-class background. This symbolic boundary (the right kind of person / not the right kind of person) becomes a social boundary through the hiring decision: those on the wrong side of the symbolic line are excluded from elite firms, with compounding effects on career earnings.
+
+The mechanism through which symbolic becomes social is what Lamont and Molnár (2002) call *institutionalization*: repeated boundary drawing in interactions and decisions accumulates into organizational procedures, legal categories, and informal norms that give the boundary material force. The symbolic boundary between college graduate and non-graduate was initially a cultural distinction; it became a social boundary through the institutionalization of employer preferences, credential requirements in professional licensing, and eventually the legal architecture of the employment relationship.
+
+The key implication for research design is that this causal sequence is in principle testable. If symbolic boundaries precede social boundaries, then we should observe: (a) symbolic boundary drawing (in discourse, in interaction, in cultural classification) before (b) institutionalization (in organizational practices, legal requirements, formal criteria) before (c) differential access to resources. Panel data and historical institutional records can in principle trace this sequence — though the temporal and observational challenges are significant.
+
+</details>
+
+---
+
+## Exercise 4: Cross-National MFQ Comparison Under Non-Invariance
+
+**Task:** You want to compare moral culture between Germany and Israel using the MFQ. Iurino and Saucier (2020) found scalar non-invariance across 27 countries. Does this mean comparison is impossible? Propose two strategies for making partial comparisons despite non-invariance.
+
+<details>
+<summary><strong>Solution (click to expand)</strong></summary>
+
+**Scalar non-invariance does not make comparison impossible — it makes uncritical comparison invalid.**
+
+Scalar invariance requires that item intercepts (the average response to an item at a given factor level) are equal across groups. When this fails for MFQ Purity items in the German-Israeli comparison, it means: at the same level of "Purity orientation," a German respondent and an Israeli respondent will give systematically different responses to specific items. This could reflect:
+- Different semantic interpretation of "disgusting" or "unnatural"
+- Different cultural referents activated by the item content
+- Differential acquiescence bias
+- Genuine difference in the content of the Purity foundation itself
+
+**Strategy 1: Partial scalar invariance comparison**
+
+Following Byrne et al. (1989) and Millsap & Kwok (2004), establish which items are invariant (equal intercepts across countries) and which are not. Free the intercepts of non-invariant items and retain the invariant subset for cross-national comparison. For the MFQ, Iurino and Saucier (2020) found that Care/Harm and Fairness items showed better invariance than Purity items across their 27-country sample.
+
+Implementation: Run the metric invariance model, then add intercept constraints item by item, testing each addition with a likelihood ratio test. Items whose addition significantly worsens fit are non-invariant — free their intercepts. Compare Germany and Israel on the latent factor means using only the invariant items.
+
+**Strategy 2: Alignment optimization**
+
+The alignment method (Asparouhov & Muthén, 2014) is designed for large-scale cross-national comparison when full scalar invariance fails. Instead of forcing equal intercepts, alignment optimization finds the combination of country-specific parameters that minimizes the degree of non-invariance across countries. It produces factor mean and variance estimates for each country that are comparable despite non-invariance, with explicit quantification of how much non-invariance exists.
+
+Applied to Germany and Israel: run alignment optimization across both countries (or better, across a broader set of countries with Germany and Israel included). The method produces country-specific factor means that can be compared, along with R² statistics indicating the proportion of variance explained by invariant parameters. Items showing large country-specific non-invariance (low R²) should be flagged and interpreted cautiously.
+
+**Bottom line for the researcher:** With partial scalar invariance, you can compare *some* aspects of moral culture between Germany and Israel — specifically those captured by the invariant items. The comparison is partial, bounded, and must be accompanied by explicit acknowledgment of which foundations can and cannot be compared. This is not a failure of the research design; it is a substantive finding: the moral cultures of these two countries are sufficiently different that the same questions activate different content.
+
+</details>
+
+---
+
+# Discussion Questions
+
+1. Lamont and Molnár (2002) argue that symbolic boundaries are causally antecedent to social boundaries. What would it take to empirically verify this causal claim? What research designs are best suited to this test?
+
+2. Zerubavel argues that classification systems are socialized and historically variable — what counts as an "anomaly" depends on the classificatory schema of the thought community. Does this mean there are no universal moral categories? How does Moral Foundations Theory's claim to evolutionary universalism sit alongside Zerubavel's cultural relativism?
+
+3. Iurino and Saucier (2020) found that scalar measurement invariance cannot be established for the MFQ across 27 countries. Does this finding undermine cross-national moral culture research, or does it itself constitute a substantive finding about the nature of moral culture?
+
+4. Vaisey and Miles (2014) argue that sociologists should import validated instruments from moral psychology rather than reinventing the wheel with custom survey items. What are the advantages of this approach? What might be lost when sociologists adopt psychological instruments designed with different theoretical questions in mind?
+
+5. Lamont (2000) found that working-class men draw moral boundaries as a form of symbolic resistance to middle-class cultural criteria. Does this finding support or challenge Bourdieu's account of cultural reproduction? Does symbolic resistance ultimately reinforce or disrupt social boundaries?
+
+---
+
+# Research Development (Track C) {.unnumbered}
+
+## Instrument Selection Justification
+
+If your research topic involves moral culture, symbolic boundaries, values, or evaluative distinctions, you should now select either the **Moral Foundations Questionnaire** (MFQ-30 or MFQ-2) or the **Schwartz Basic Values Survey** (PVQ-21 or SVS-40) — or both — as your primary measurement instruments.
+
+Write a **300-word justification** addressing the following:
+
+1. **Why this instrument, not another?** Compare the MFQ and Schwartz values instruments on the dimension most relevant to your construct (moral prohibitions vs. moral goods; foundations vs. higher-order values). Which better captures what you theorize to be the active mechanism?
+
+2. **Validity concerns for your population.** If your population is non-Western, non-English-speaking, or demographically unusual relative to the instruments' norming samples, what is the measurement invariance risk? Cite Iurino & Saucier (2020) and propose how you would test for invariance in your context.
+
+3. **Analytic approach.** Will you use your instrument as continuous scales (factor scores), or will you apply LCA to recover discrete moral types? Justify this choice with reference to your research question. If discrete types, specify how you will use the BCH three-step approach to relate class membership to your outcome variables.
+
+4. **The behavioral test.** Following Vaisey (2009), what behavioral outcome do you predict your moral culture measure will predict? Is there a stated-attitude measure in your dataset that you can use to replicate his implicit-vs.-explicit comparison?
+
+---
+
+# Key Readings {.unnumbered}
+
+| Citation | DOI | Core Contribution |
+|---|---|---|
+| Lamont & Molnár (2002), *Annual Review of Sociology* | [10.1146/annurev.soc.28.110601.141107](https://doi.org/10.1146/annurev.soc.28.110601.141107) | Symbolic vs. social boundaries framework |
+| Haidt & Graham (2007), *Social Justice Research* | [10.1007/s11211-007-0034-z](https://doi.org/10.1007/s11211-007-0034-z) | Moral Foundations Theory |
+| Graham et al. (2011), *JPSP* | [10.1037/a0021847](https://doi.org/10.1037/a0021847) | MFQ validation and domain mapping |
+| Vaisey & Miles (2014), *Theory and Society* | [10.1007/s11186-014-9219-6](https://doi.org/10.1007/s11186-014-9219-6) | Importing moral psychology into sociology |
+| Iurino & Saucier (2020), *Psychological Assessment* | [10.1037/pas0000823](https://doi.org/10.1037/pas0000823) | MFQ cross-national measurement invariance |
+| Smith (2022), *Social Forces* | [10.1093/sf/soab132](https://doi.org/10.1093/sf/soab132) | LCA of religiopolitical types |
+| Miles et al. (2019), *ASR* | [10.1177/0003122419832497](https://doi.org/10.1177/0003122419832497) | Response latency and automatic moral cognition |
+| Lamont (2000), *The Dignity of Working Men* | Harvard UP | Boundary work and class inequality |
+
+```{r session-info, echo=FALSE}
+sessionInfo()
+```

@@ -1,0 +1,496 @@
+---
+title: "Module 1: What Is Cultural and Cognitive Sociology?"
+subtitle: "Meaning, Mechanism, and the Problem of Mind"
+author: "MA Cultural and Cognitive Sociology"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    theme: flatly
+    code_folding: show
+    number_sections: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+```
+
+# Weeks 1–2: Foundations
+
+## Overview
+
+This module introduces the dual intellectual lineage that defines cultural and cognitive sociology: the *cultural* tradition, concerned with systems of meaning, classification, and symbolic action; and the *cognitive* tradition, concerned with the mental structures — schemas, scripts, frames — through which social actors perceive and interpret their world. The argument running through these two weeks is that these traditions are not merely complementary but are, in some sense, required by each other. You cannot study culture without a model of how culture gets inside people's heads; you cannot study cognition sociologically without recognizing that cognitive structures are socially produced, socially distributed, and socially consequential. By the end of this module, students should be in a position to articulate, in precise methodological terms, the implications that different theoretical positions have for research design.
+
+---
+
+## 1. The Epistemological Problem: Meaning, Mechanism, and the Autonomy of Culture
+
+The central epistemological debate in cultural sociology has been, at its deepest level, a debate about causality: is culture a cause in its own right, or is it always a dependent variable — a symptom of something else, usually material interest, social structure, or evolutionary psychology? The answer a researcher gives to this question is not merely philosophical. It determines which variables go on which side of the regression equation, what counts as an adequate explanation, and what kind of evidence would count as falsifying a claim.
+
+The "strong program" in cultural sociology, articulated most fully by Jeffrey Alexander and Philip Smith in their programmatic statement of 2003, argues that culture must be treated as an autonomous causal domain — not reducible to interest, not epiphenomenal to structure, but possessing its own internal logic, its own generative grammar, capable of independently shaping action and institution. Alexander and Smith draw on the structural anthropology of Lévi-Strauss, the semiotics of Saussure, and the hermeneutics of Ricoeur to argue that culture operates through binary moral codes — pure/impure, sacred/profane, civil/uncivil — that organize how actors categorize persons, events, and institutions (Alexander & Smith, 2003, *The Meanings of Social Life*, Oxford University Press). The civil sphere analysis developed by Alexander exemplifies this: democratic societies organize their civil domain through a discourse that codes certain actors and institutions as rational, autonomous, and trustworthy (civil) and others as irrational, dependent, and deceptive (anti-civil). These codings are not epiphenomenal to economic interest; they are what make collective action, scandal politics, and social inclusion possible. When Watergate brought down Nixon, it was not because of legal violation per se but because the code had been activated in such a way that Nixon became ritually polluted.
+
+The "weak program," by contrast, treats cultural meanings as products of interest, position, or structure. In Marxist variants, culture is ideology — a mystification of real material relations. In rational-choice variants, culture is merely the medium through which preferences are expressed; preferences themselves are treated as given and typically reducible to material interest. In Weberian institutional sociology, culture is a switchman that determines which track of structural possibilities a society will travel down — but the train is pulled by interest. The crucial difference between strong and weak programs is not about whether culture matters, but about whether it has autonomous causal force or whether its effects are always traceable to something more fundamental.
+
+This debate is not merely philosophical because it has direct methodological implications. If culture is epiphenomenal, then researchers should seek to control for cultural variables and identify the "real" structural or economic drivers beneath them. If culture is causally autonomous, then the task is to model cultural systems on their own terms — to map the internal logic of codes, narratives, and classifications, and then show how that logic independently shapes outcomes. The decision shapes variable selection, model specification, and the standards of theoretical adequacy a researcher applies to their work.
+
+Understanding these stakes is essential background for engaging the theoretical traditions examined in this module, all of which take positions — sometimes explicitly, sometimes implicitly — in this foundational debate.
+
+---
+
+## 2. Swidler (1986): Culture as Toolkit and the Settled/Unsettled Distinction
+
+Ann Swidler's 1986 article "Culture in Action," published in the *American Sociological Review*, is among the most widely cited pieces in the sociology of culture — and among the most frequently misread (Swidler, 1986, DOI: 10.2307/2095521). The piece is typically summarized as proposing a "toolkit" metaphor: rather than treating culture as shared values that motivate behavior, Swidler argues we should understand culture as a repertoire of strategies of action — stories, rituals, worldviews, and practical competencies — from which actors draw to construct their lines of action. This is accurate but partial. The theoretical core of the paper is the argument about *when* culture is causally influential, and it is here that Swidler's contribution has its most decisive methodological implications.
+
+The conventional view of culture — culture as values — faces a devastating empirical objection: the correlation between stated values and actual behavior is, at best, weak. People report valuing equality but reproduce inequality in their daily practices. People endorse democratic principles but support authoritarian leaders in times of crisis. Swidler's response is not to say that culture does not matter, but to reconceptualize what culture is doing. Culture does not supply ends for action; it supplies the *means*. People draw on cultural repertoires to organize and make sense of their practical activity. The question shifts from "what values do people hold?" to "what cultural resources are available to them, and how do they deploy those resources in constructing their strategies of action?"
+
+The settled/unsettled distinction is the analytical key. In periods of social settlement — when institutions are stable, routines are established, and the boundaries of the possible are taken for granted — culture operates largely below the level of conscious articulation. It is habitual, background, practical. People do not invoke explicit ideologies to explain why they greet colleagues in the morning or raise their children in particular ways; they simply do these things, and culture shows up in the regularities of their practice rather than in their avowed beliefs. This is why surveys administered in settled periods often capture not cultural beliefs per se, but attitudinal residue — the traces of cultural practice rather than its generative mechanism.
+
+In periods of social unsettledness — revolution, migration, religious conversion, major institutional disruption — the situation is reversed. Explicit ideologies, utopian visions, and systematic doctrines proliferate and become causally efficacious. People actively and consciously deploy cultural frames to organize their experience of the new and threatening. Survey data and interview material from such periods may capture genuine ideological commitments precisely because ideology has been activated as an active resource rather than lying dormant as habitual practice. Lizardo and Strand (2010) extend and formalize the toolkit argument, showing how the settled/unsettled distinction maps onto different modes of cultural engagement and different kinds of sociological evidence (Lizardo & Strand, 2010, DOI: 10.1016/j.poetic.2009.11.002).
+
+The methodological implication is profound: the epistemic value of any particular data collection instrument depends on the degree of settlement in the population being studied. A survey administered to a settled middle-class population in a stable democracy may tap habitual cultural dispositions that respondents cannot fully articulate. An interview conducted with recent immigrants navigating a new cultural context may capture active ideological work that respondents are consciously performing. Neither instrument is universally superior; each is differentially valid depending on the cultural conditions of the research site. Any research design in cultural sociology must therefore begin with a theory of the degree of cultural settlement in the target population.
+
+---
+
+## 3. Zerubavel (1997): Social Mindscapes and the Socialization of Cognition
+
+Eviatar Zerubavel's *Social Mindscapes* (1997, Harvard University Press, Chapters 1–3) represents the cleanest programmatic statement of cognitive sociology as a discipline distinct from both psychological and classical sociological approaches. Zerubavel's starting point is a simple but radical claim: the way human beings perceive, remember, classify, and attend to the world is not a product of individual psychology alone, nor is it a universal feature of the species. It is, rather, shaped by membership in social groups — thought communities — that socialize their members into particular cognitive habits, categorical systems, and attentional norms.
+
+The concept of *optical socialization* is perhaps the most arresting formulation in the book. When we train our attention on certain features of the visual field and ignore others, we are not simply following the dictates of a biologically programmed perceptual system. We are enacting socially acquired conventions about what is relevant, what is worthy of notice, what is foreground and what is background. A radiologist and a layperson looking at the same X-ray image see, in a meaningful sense, *different things* — not because their retinas function differently, but because their perceptual habits have been shaped by different communities of practice, different professional socialization, different categorical training. The same logic extends to social perception: who we notice, which categories we apply to people, which violations of social order strike us as significant — all of these are cognitively socioalized in ways that vary systematically across cultural groups.
+
+Zerubavel organizes his analysis around four cognitive domains: attention, relevance, classification, and memory. Each is shown to be socially patterned in ways that cannot be reduced to individual psychology. The structure of attention — what we notice and what we ignore — is governed by norms of relevance that are collectively maintained and transmitted. Classification systems — the categorical schemas through which we sort the social world — are neither natural nor purely individual; they are cultural artifacts, maintained by social practice and enforced through sanctions on categorical deviance. Memory is not a passive recording device but an active, socially organized process: what we remember, how we frame the past, what counts as the relevant history of an event — all are shaped by the mnemonic communities to which we belong.
+
+The implications for cultural sociology are substantial. If cognition is socialized, then any theory of cultural influence on behavior must include a model of how cultural categories become cognitive habits. Culture does not merely inform behavior from the outside; it structures the perceptual apparatus through which actors encounter the world. This means that studying culture requires methods capable of reaching the level of cognitive habit — not just stated beliefs or professed values, but the automatic, prereflective structuring of perception and memory that operates beneath deliberate cognition.
+
+---
+
+## 4. DiMaggio (1997): The Cognitive Turn and the Fragmentation of Culture
+
+Paul DiMaggio's 1997 Annual Review article "Culture and Cognition" stands as the canonical synthesis of the cognitive turn in cultural sociology (DiMaggio, 1997, DOI: 10.1146/annurev.soc.23.1.263). The article performs two essential tasks: it maps the landscape of cognitive concepts available to sociologists — schemas, scripts, frames, and classification systems — and it argues for a specific model of how culture relates to cognition that has implications for both theory and measurement.
+
+DiMaggio's central substantive claim is that culture is *fragmented* rather than seamless. Human actors do not carry around a coherent, internally consistent cultural system; they carry multiple, sometimes contradictory cultural schemas that are activated in different contexts. This fragmentation means that it is empirically misleading to treat individuals as "cultural types" who consistently apply a single cultural logic across all domains of life. A person may be strongly egalitarian in their stated political views while reproducing hierarchy in their domestic arrangements; they may activate cosmopolitan cultural schemas in professional settings and parochial schemas in family contexts. Cultural variation, on this account, is not merely variation in which schemas people hold, but variation in *how* schemas are organized, how readily they are activated, and how coherently they are integrated across life domains.
+
+The conceptual vocabulary DiMaggio maps is worth dwelling on. A *schema* is a cognitive structure that organizes information and guides perception and interpretation — inherited from Bartlett (1932) through cognitive science and then sociologized by researchers including Sewell, Bourdieu, and Vaisey. A *script* (derived from Schank & Abelson 1977) is a temporally ordered schema for routine event sequences — the cognitive representation of how a restaurant meal, a job interview, or a medical examination typically unfolds. A *frame* (Goffman 1974) is a situationally deployed interpretive structure that defines what is happening in an interaction and what the appropriate expectations are. Classification systems are the categorical structures through which the social world is divided and organized — the boundary work that sorts persons, practices, and objects into meaningful categories.
+
+DiMaggio's argument is that cultural variation is, at base, variation in the content and organization of these cognitive structures — not primarily variation in consciously held attitudes or values. This has direct methodological implications: if the real site of cultural variation is at the level of automatic, prereflective schematic processing, then attitudinal surveys that ask respondents to reflect on and report their beliefs may not be the most appropriate instruments for capturing cultural differences. The gap between what people do and what they say they believe — so pervasive in the empirical literature — is explained, at least in part, by the fact that behavior is largely governed by schematic processing that actors cannot fully access through introspection.
+
+---
+
+## 5. Vaisey (2009): Dual-Process Theory and the Methodological Implications
+
+Stephen Vaisey's 2009 article in the *American Journal of Sociology* represents a decisive moment in the methodological self-consciousness of cultural sociology (Vaisey, 2009, DOI: 10.1086/597179). Drawing on dual-process theories from social psychology — particularly the distinction between System 1 (automatic, associative, implicit, fast) and System 2 (deliberative, propositional, explicit, slow) processing — Vaisey argues that the standard sociological toolkit for studying cultural motivation is fundamentally misaligned with the cognitive processes it claims to measure.
+
+The core of the argument is simple but devastating in its implications. If cultural schemas operate primarily through automatic, prereflective processes (System 1), then asking people to explain why they acted as they did — the standard interview strategy — does not give us access to those processes. Instead, it gives us access to respondents' post-hoc *justifications* of behavior that was actually generated by System 1 processes. These justifications are produced through deliberate, propositional reasoning (System 2) and need not accurately reflect the schemas that actually drove the behavior. Vaisey puts this forcefully: "People do not act on their values in the way that conventional sociological theory assumes. They act on their cultural schemas, and then, when asked, they tell stories about their values that may or may not accurately represent the actual drivers of their behavior."
+
+Vaisey tests this claim empirically using data from the National Study of Youth and Religion. He employs Latent Class Analysis on a battery of moral attitude items to identify discrete moral orientation classes (traditionalist, moderate, liberal), and then shows that these latent classes predict behavioral outcomes — volunteering, civic participation, risk behavior — better than respondents' stated moral justifications. This is a critical methodological finding: the LCA solution, which captures the *pattern* of responses across items (arguably more reflective of automatic schematic processing), outperforms the discursive justifications (System 2 output) as a predictor of behavior.
+
+The methodological implications are substantial. Interviews, which elicit elaborate narratives and justifications, primarily access System 2 — the discursive, reflective layer of cultural processing. Surveys with forced-choice items, particularly when used to derive latent constructs through LCA, may come closer to tapping System 1 because they do not invite elaborated justification, they capture response patterns that respondents may not be fully aware of, and they are less amenable to impression management. This does not mean interviews are useless — they are invaluable for other purposes, including mapping the universe of available cultural frames and tracking the active ideological work performed in unsettled contexts. But it does mean that researchers who rely solely on interview material to make claims about what "drives" behavior are on methodologically thin ground.
+
+---
+
+## 6. Lizardo (2017): Declarative and Nondeclarative Culture
+
+Omar Lizardo's 2017 article in the *American Sociological Review* proposes what is arguably the most theoretically refined solution to the measurement problem in cultural sociology (Lizardo, 2017, DOI: 10.1177/0003122416675175). Drawing on cognitive neuroscience — specifically the distinction between declarative (explicit, conscious, propositionally accessible) and nondeclarative (implicit, automatic, procedural) memory systems — Lizardo argues that what sociologists call "culture" is not a unitary phenomenon but a heterogeneous category that conflates two fundamentally different types of cognitive content.
+
+Declarative culture consists of explicit beliefs, propositional knowledge, conscious values, and articulable attitudes. It is the cultural content that respondents can report in surveys and interviews. It is stored in episodic and semantic memory, accessible to introspection, and can be communicated through language. Nondeclarative culture, by contrast, consists of embodied skills, implicit associations, practical competencies, and automatic responses. It is stored in procedural and implicit memory systems, operates below the level of conscious access, and cannot be straightforwardly reported — only inferred from behavior, reaction time, or error patterns.
+
+Bourdieu's concept of the *habitus* is, on Lizardo's account, precisely a theory of nondeclarative culture: the habitus consists of the durable, transposable dispositions produced by socialization that generate practices automatically, below the level of deliberate planning. The fact that Bourdieu himself was frustrated by researchers who equated habitus with consciously held attitudes makes perfect theoretical sense on this account — habitus is, by definition, nondeclarative.
+
+Lizardo's argument maps cleanly onto the dual-process framework: nondeclarative culture is the cultural content that drives System 1 processing, while declarative culture is what respondents access through System 2 reflection. But Lizardo goes further, arguing that the two types of cultural content have different causal roles and are acquired through different processes. Nondeclarative culture is acquired through embodied practice and socialization; it is the cultural content that is "in the body" in Bourdieu's sense. Declarative culture is acquired through explicit instruction, communication, and propositional learning; it is the cultural content of ideology, theology, and explicit normative teaching.
+
+The measurement implications are clear: standard surveys primarily measure declarative culture (conscious attitudes and beliefs). Behavioral observation, implicit measures (IAT, response latency), ethnographic participation, and behavioral experiment designs are required to access nondeclarative culture. Any study that claims to be studying habitus or schemas using only survey-reported attitudes is, on this account, making a category error — studying the declarative residue of nondeclarative processes.
+
+---
+
+## Methods Lab 1: Concept Mapping "Schema" Across Traditions
+
+In this lab, we trace how the concept of "schema" is operationalized across three scholarly traditions. The R component uses `tidytext` to count distinctive terms across authors and visualize with `ggplot2`. This establishes the principle that quantitative methods and theoretical analysis are not distinct activities in this course.
+
+```{r lab1-setup, echo=TRUE, warning=FALSE, message=FALSE, eval=FALSE}
+# Load required packages
+library(tidytext)
+library(dplyr)
+library(ggplot2)
+library(stringr)
+library(tibble)
+
+set.seed(42)
+
+# Create a small corpus of representative quotes about "schema"
+# from different theoretical traditions
+schema_quotes <- tibble(
+  author = c(
+    rep("Bartlett_CogSci", 3),
+    rep("Sewell_Structural", 3),
+    rep("DiMaggio_Cultural", 3),
+    rep("Vaisey_DualProcess", 3),
+    rep("Lizardo_Declarative", 3)
+  ),
+  text = c(
+    # Bartlett / cognitive science tradition
+    "Schema refers to an active organisation of past reactions or experiences that must be supposed to be operating in any well-adapted organic response.",
+    "Cognitive schemas organize perception and guide inference automatically without conscious awareness or deliberate activation.",
+    "Memory reconstruction is schema-driven: we fill gaps using prior knowledge structures stored in long-term memory.",
+    # Sewell / structural sociology tradition
+    "Schemas are transposable procedures that can be applied across different social domains and institutional contexts.",
+    "Cultural schemas constitute the virtual side of social structure; resources are the actual side; together they define social practice.",
+    "The transposability of schemas means a disposition learned in one field context can be deployed in a structurally analogous situation.",
+    # DiMaggio / cultural sociology tradition
+    "Cultural schemas are activated automatically in relevant social contexts, producing behavior prior to conscious deliberation.",
+    "Culture is fragmented: people possess multiple schemas that activate in different contexts and may yield contradictory behaviors.",
+    "Variation in behavior across social groups reflects variation in schematic content and activation threshold, not values alone.",
+    # Vaisey / dual-process tradition
+    "Moral schemas operate in the automatic intuitive system and drive behavior before conscious justification is produced.",
+    "Survey-based latent class analysis captures schematic patterns that respondents cannot access through deliberate reflection.",
+    "The discursive justifications actors offer for their behavior are post-hoc rationalizations, not accurate reports of causal schemas.",
+    # Lizardo / declarative-nondeclarative tradition
+    "Nondeclarative cultural schemas are stored in procedural memory and activated outside the reach of introspective access.",
+    "The habitus represents nondeclarative culture in Bourdieu's framework: embodied, automatic, below conscious deliberation.",
+    "Declarative culture consists of propositional knowledge and stated beliefs; nondeclarative culture consists of skills and implicit associations."
+  )
+)
+
+# Tokenize and remove stop words
+data("stop_words")
+
+# Compute term frequency by author
+word_counts <- schema_quotes %>%
+  unnest_tokens(word, text) %>%
+  anti_join(stop_words, by = "word") %>%
+  count(author, word, sort = TRUE) %>%
+  group_by(author) %>%
+  slice_max(n, n = 8) %>%   # top 8 terms per author
+  ungroup()
+
+# Visualization: faceted bar chart of top terms per author
+# Expected output: a 5-panel ggplot where each panel shows the most
+# distinctive vocabulary associated with each theoretical tradition.
+# Bartlett's panel emphasizes "memory", "cognitive", "reconstruction";
+# Sewell's emphasizes "transposable", "structure", "schemas";
+# DiMaggio's emphasizes "fragmented", "automatic", "activated";
+# Vaisey's emphasizes "moral", "latent", "justification";
+# Lizardo's emphasizes "nondeclarative", "procedural", "declarative".
+
+ggplot(word_counts, aes(x = reorder(word, n), y = n, fill = author)) +
+  geom_col(show.legend = FALSE) +
+  facet_wrap(~ author, scales = "free_y") +
+  coord_flip() +
+  labs(
+    title = "Most frequent terms in schema discourse by theoretical tradition",
+    subtitle = "Based on representative quotations; stopwords removed",
+    x = NULL,
+    y = "Term frequency"
+  ) +
+  theme_minimal(base_size = 11) +
+  theme(
+    strip.text = element_text(face = "bold"),
+    panel.grid.minor = element_blank()
+  )
+
+# Summary table of vocabulary diversity by tradition
+word_counts %>%
+  group_by(author) %>%
+  summarise(
+    total_tokens = sum(n),
+    unique_terms = n_distinct(word),
+    top_term = word[which.max(n)],
+    .groups = "drop"
+  ) %>%
+  knitr::kable(
+    caption = "Vocabulary summary: term frequency and diversity by theoretical tradition",
+    col.names = c("Tradition", "Total Term Frequency", "Unique Terms", "Most Frequent Term")
+  )
+```
+
+**Interpretation note:** The expected output should reveal clear terminological differentiation across traditions. Bartlett/cognitive science vocabulary centers on memory, reconstruction, and activation. Sewell/structural vocabulary emphasizes transposability, resources, and structure. DiMaggio/cultural sociology vocabulary highlights fragmentation and automatic activation. Vaisey/dual-process vocabulary is organized around morality, justification, and latent constructs. Lizardo/nondeclarative vocabulary introduces the procedural/declarative distinction most explicitly. These terminological differences are not merely stylistic; they signal genuinely different theoretical claims about what a schema *is* and how it operates.
+
+---
+
+## Methods Lab 1 Continued: Group Schema Activation Patterns
+
+```{r lab1-synthetic-data, echo=TRUE, warning=FALSE, message=FALSE, eval=FALSE}
+library(tibble)
+library(dplyr)
+library(ggplot2)
+
+set.seed(42)
+
+n_per_group <- 100
+
+# Simulate three groups with different schema activation profiles
+# Group A: "Traditionalist" — high schema coherence, low variance
+# Group B: "Pluralist" — moderate, fragmented schemas (DiMaggio's model)
+# Group C: "Reflexive" — high variance, inconsistent activation
+
+schema_data <- bind_rows(
+  tibble(
+    group = "A_Traditionalist",
+    schema_coherence = rnorm(n_per_group, mean = 4.2, sd = 0.5),
+    activation_speed = rnorm(n_per_group, mean = 3.8, sd = 0.6),
+    cross_domain_consistency = rnorm(n_per_group, mean = 4.0, sd = 0.4)
+  ),
+  tibble(
+    group = "B_Pluralist",
+    schema_coherence = rnorm(n_per_group, mean = 2.9, sd = 0.9),
+    activation_speed = rnorm(n_per_group, mean = 3.0, sd = 1.0),
+    cross_domain_consistency = rnorm(n_per_group, mean = 2.5, sd = 1.1)
+  ),
+  tibble(
+    group = "C_Reflexive",
+    schema_coherence = rnorm(n_per_group, mean = 2.1, sd = 1.3),
+    activation_speed = rnorm(n_per_group, mean = 2.5, sd = 1.4),
+    cross_domain_consistency = rnorm(n_per_group, mean = 2.0, sd = 1.5)
+  )
+)
+
+# Reshape to long format for faceted visualization
+library(tidyr)
+
+schema_long <- schema_data %>%
+  pivot_longer(
+    cols = c(schema_coherence, activation_speed, cross_domain_consistency),
+    names_to = "dimension",
+    values_to = "score"
+  )
+
+# Violin plot with overlaid boxplot
+# Expected output: three facets (one per dimension), each showing three
+# group distributions. Group A should show tight, high-value distributions;
+# Group B moderate with some spread; Group C wide, low-center distributions.
+# This pattern is consistent with DiMaggio's fragmentation hypothesis.
+
+ggplot(schema_long, aes(x = group, y = score, fill = group)) +
+  geom_violin(alpha = 0.6, trim = FALSE) +
+  geom_boxplot(width = 0.1, outlier.shape = NA, alpha = 0.8) +
+  facet_wrap(~ dimension, labeller = labeller(
+    dimension = c(
+      "schema_coherence" = "Schema Coherence",
+      "activation_speed" = "Activation Speed",
+      "cross_domain_consistency" = "Cross-Domain Consistency"
+    )
+  )) +
+  labs(
+    title = "Schema activation profiles across three cultural groups",
+    subtitle = "Synthetic data illustrating DiMaggio's cultural fragmentation thesis",
+    x = "Cultural Group",
+    y = "Score (1–5 scale)",
+    fill = "Group"
+  ) +
+  theme_minimal(base_size = 11) +
+  theme(
+    legend.position = "bottom",
+    axis.text.x = element_text(angle = 30, hjust = 1)
+  )
+```
+
+**Interpretation:** Group A exhibits the pattern consistent with Zerubavel's thought community model and Swidler's settled culture: high coherence, fast activation, and strong cross-domain consistency. Group B shows the fragmentation pattern DiMaggio theorizes: moderate on all dimensions with substantial variance, suggesting multiple schemas operating without strong integration. Group C's pattern — low coherence, high variance — is consistent with what Swidler would describe as an unsettled cultural condition: schemas are available but not reliably activated, and cross-domain consistency is weak. The methodological implication is that a single survey instrument administered across these three groups would yield dramatically different measurement properties and require group-specific reliability and validity assessments.
+
+---
+
+## Exercises
+
+### Exercise 1: Swidler and Vaisey — Agreement and Methodological Tension
+
+**Prompt:** Compare Swidler's toolkit model (1986) and Vaisey's dual-process model (2009). Where do the two frameworks agree? Where do they generate methodological tension? Write approximately 400 words.
+
+<details>
+<summary>**Full Annotated Solution**</summary>
+
+Swidler and Vaisey share a foundational critical move: both reject the conventional values-to-action model of cultural causality, in which culture operates by shaping the ends that actors pursue. Swidler argues that culture provides *strategies of action* rather than ultimate values, and that the correlation between stated values and actual behavior is so weak as to undermine the values model as an empirical account. Vaisey agrees, but his critique is more specifically cognitive: the problem is not merely that values do not predict behavior well, but that the cultural structures that *do* drive behavior operate below the level of conscious propositional reasoning and are therefore not well captured by the value-measurement instruments on which the weak correlation finding is based.
+
+The agreement, then, is substantive: both reject a naive social-psychological model of values-to-behavior causation and both push cultural sociology toward a more indirect, structural account of how culture shapes action. Both also share a methodological skepticism about interview data as a route to the cultural "motors" of behavior. Swidler's point about settled culture implies that in stable contexts, the real cultural work is done habitually and pre-reflectively; interviews in such contexts elicit post-hoc accounts of habitual behavior, not real-time descriptions of cultural reasoning. Vaisey's point about System 2 is equivalent: interviews primarily elicit discursive justifications (System 2 output), which need not accurately represent the automatic schematic processing (System 1) that actually drives the behavior being explained.
+
+The methodological tension appears, however, when we examine what each framework implies about the *right* instruments. Swidler's toolkit model, particularly in its attention to unsettled periods, preserves a role for explicit ideology and discursive cultural frames as genuine causal forces — not epiphenomenal to schemas, but themselves efficacious in contexts where active sense-making is required. In these contexts, interview-based qualitative research is not merely a secondary method but the appropriate primary instrument, since the actors themselves are doing ideological work that can be captured in their narratives. Vaisey's dual-process model, by contrast, implies a persistent skepticism about interview data even in unsettled contexts: even when people are actively engaged in cultural reasoning, the schemas driving their behavior remain partially below reflective access, and their narratives remain partially confounded by System 2 post-hoc justification.
+
+The tension is most acute in the design of mixed-methods research. Swidler's framework suggests that interviews are appropriate when studying active ideological work; Vaisey's framework suggests that even these interviews do not give us reliable access to the causal mechanisms. A principled resolution might be that qualitative interview data is best used to map the *space of available cultural frames* rather than to infer individual motivation, while quantitative latent variable methods (LCA, IRT) are better suited to capturing the schematic structures that drive behavior.
+
+</details>
+
+---
+
+### Exercise 2: Visualizing Schema Activation Groups
+
+**Prompt:** Using the synthetic `schema_data` tibble generated in Methods Lab 1, visualize group differences on the three schema dimensions. Write an interpretation paragraph connecting your visualization to the theoretical literature.
+
+```{r ex2-solution-code, echo=TRUE, warning=FALSE, message=FALSE, eval=FALSE}
+# Solution code (also serves as the student's starting point)
+library(tibble)
+library(dplyr)
+library(ggplot2)
+library(tidyr)
+
+set.seed(42)
+
+n_per_group <- 100
+
+schema_data <- bind_rows(
+  tibble(
+    group = "A_Traditionalist",
+    schema_coherence = rnorm(n_per_group, mean = 4.2, sd = 0.5),
+    activation_speed = rnorm(n_per_group, mean = 3.8, sd = 0.6),
+    cross_domain_consistency = rnorm(n_per_group, mean = 4.0, sd = 0.4)
+  ),
+  tibble(
+    group = "B_Pluralist",
+    schema_coherence = rnorm(n_per_group, mean = 2.9, sd = 0.9),
+    activation_speed = rnorm(n_per_group, mean = 3.0, sd = 1.0),
+    cross_domain_consistency = rnorm(n_per_group, mean = 2.5, sd = 1.1)
+  ),
+  tibble(
+    group = "C_Reflexive",
+    schema_coherence = rnorm(n_per_group, mean = 2.1, sd = 1.3),
+    activation_speed = rnorm(n_per_group, mean = 2.5, sd = 1.4),
+    cross_domain_consistency = rnorm(n_per_group, mean = 2.0, sd = 1.5)
+  )
+)
+
+# Compute group means and standard errors for a summary plot
+summary_stats <- schema_data %>%
+  pivot_longer(
+    cols = c(schema_coherence, activation_speed, cross_domain_consistency),
+    names_to = "dimension",
+    values_to = "score"
+  ) %>%
+  group_by(group, dimension) %>%
+  summarise(
+    mean_score = mean(score),
+    se = sd(score) / sqrt(n()),
+    .groups = "drop"
+  )
+
+# Point + error bar plot
+ggplot(summary_stats, aes(x = dimension, y = mean_score,
+                          color = group, group = group)) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 3) +
+  geom_errorbar(aes(ymin = mean_score - 1.96 * se,
+                    ymax = mean_score + 1.96 * se),
+                width = 0.1) +
+  labs(
+    title = "Mean schema activation by group and dimension",
+    subtitle = "Error bars = 95% confidence intervals; synthetic data",
+    x = "Schema Dimension",
+    y = "Mean Score",
+    color = "Group"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(axis.text.x = element_text(angle = 20, hjust = 1))
+```
+
+<details>
+<summary>**Full Annotated Solution**</summary>
+
+The visualization reveals a clear ordering across groups on all three dimensions: Group A consistently scores highest with the narrowest confidence intervals, Group B occupies the middle range with wider intervals indicating greater within-group heterogeneity, and Group C scores lowest with the widest intervals of all.
+
+This pattern maps directly onto the theoretical distinctions developed in this module. Group A's profile is consistent with Zerubavel's account of cognitive socialization within a strongly bounded thought community: members share not only the content of their cultural schemas but the activation patterns and cross-domain application of those schemas, producing low variance and high coherence. This is also the cultural condition that Swidler associates with settled periods: habitual, taken-for-granted, not requiring active articulation.
+
+Group B's profile illustrates DiMaggio's fragmentation thesis. The moderate means across dimensions, combined with substantial within-group variance and low cross-domain consistency, suggest a population where multiple schemas are available and activated inconsistently depending on context. This is the cultural condition that makes schematic research methodologically complex: individuals in this group cannot be easily classified, and any instrument that forces a single cultural type onto them will misrepresent the fragmentation of their actual cultural toolkit (Swidler 1986; DiMaggio 1997).
+
+Group C's pattern — low means, very high variance — is consistent with what Vaisey (2009) would describe as a population whose behavior is not well organized by any stable schematic structure. From a dual-process perspective, these respondents are not operating from a settled System 1 cultural schema; their responses are more deliberate, more variable, and more susceptible to contextual priming effects. This has direct consequences for any statistical model: including Group C in an analysis designed for Group A's schematic consistency would inflate residual variance and attenuate estimated effects.
+
+</details>
+
+---
+
+### Exercise 3: Operationalizing DiMaggio's Cultural Constructs
+
+**Prompt:** For each of DiMaggio's (1997) four cultural constructs — schema, script, frame, and classification — provide: (a) a one-sentence operational definition, (b) one survey item that could measure it, and (c) a justification of your choices.
+
+<details>
+<summary>**Full Annotated Solution**</summary>
+
+**Schema:** A cognitive structure stored in memory that organizes the interpretation of new information in a given domain by assimilating it to prior knowledge patterns.
+
+*Survey item:* "When I meet a new person at work, I immediately form an impression of them based on their appearance and manner before they say anything." (Response: 1 = strongly disagree to 5 = strongly agree)
+
+*Justification:* This item attempts to tap the automatic nature of schematic processing — the pre-deliberate impression formation that DiMaggio associates with schema activation. A high score suggests that the respondent's person-perception schema operates early and automatically. The item is deliberately framed in behavioral terms rather than asking about beliefs to minimize the System 2 distortion that Vaisey identifies. The limitation is that social desirability may suppress endorsement of automatic judgment.
+
+**Script:** A temporally ordered cognitive representation of the expected sequence of events in a routine social situation.
+
+*Survey item:* "In a restaurant, I feel uncomfortable if things happen out of the expected order (e.g., if I am asked to pay before ordering)." (Response: 1 = strongly disagree to 5 = strongly agree)
+
+*Justification:* Script violation produces discomfort precisely because scripts organize expectations about event sequences. Measuring sensitivity to script violation is a proxy for script internalization — the stronger the script, the more jarring its violation. This item is anchored to a concrete situation, reducing abstractness and the cognitive demand that might activate System 2 reflection.
+
+**Frame:** A situationally deployed interpretive structure that defines what is happening in an interaction and what is at stake for the participants.
+
+*Survey item (vignette-based):* "A colleague frequently makes jokes about your work. How would you interpret this situation?" (Options: As friendly banter; As subtle criticism; As an exercise of power; As genuine praise)
+
+*Justification:* Frames are most visible in ambiguous situations that permit multiple interpretations. A forced-choice item that presents an ambiguous scenario and asks for the most natural interpretation operationalizes frame-dependent perception more directly than an abstract attitudinal question. The distribution of responses across options captures variation in the frames that respondents activate spontaneously.
+
+**Classification system:** The culturally organized categorical structure through which persons, objects, or practices are sorted into meaningful types.
+
+*Survey item:* "How naturally do the following pairs belong together? (Rate 1–7) Art museum visit / Classical music concert; Football match / Beer drinking; Organic food / Yoga"
+
+*Justification:* Classification systems manifest in perceptions of cultural proximity and fit — what "goes with" what. Measuring the perceived naturalness of cultural co-occurrence taps the underlying categorical structure. Pairs that are strongly associated in a respondent's cultural classification system will receive high ratings; weak or cross-class associations will receive low ratings. This is conceptually adjacent to the MCA approach Bourdieu used in *Distinction*.
+
+</details>
+
+---
+
+### Exercise 4: Is Optical Socialization Empirically Testable?
+
+**Prompt:** Zerubavel argues that "optical socialization" means we literally see differently depending on our cultural background. Is this claim empirically testable? Propose a research design.
+
+<details>
+<summary>**Full Annotated Solution**</summary>
+
+Zerubavel's claim about optical socialization is empirically testable, and in fact related claims have been tested in psychology and cognitive science under headings including "categorical perception," "expert perception," and "top-down effects on vision." The sociological version of the claim adds the specification that the relevant categorization is not merely acquired through individual practice but is socially transmitted, maintained through collective norms, and varies systematically across cultural groups rather than merely across individuals.
+
+**Proposed Research Design: Eye-Tracking Study of Social Scene Perception**
+
+*Research question:* Do members of different cultural communities exhibit systematically different gaze patterns when viewing ambiguous social scenes, consistent with the hypothesis that optical socialization shapes attentional norms?
+
+*Sample:* A convenience sample of participants from two cultural groups with well-documented differences in attentional norms — for example, comparing Japanese and American participants (relevant to Nisbett et al.'s work on holistic vs. analytic perception) or comparing trained sociologists with non-sociologists as "thought communities" with different norms of sociological perception.
+
+*Stimuli:* A set of photographs depicting ambiguous social scenes — for example, a group of people interacting in a public space, an office environment with hierarchical cues, a family dinner. Each scene contains multiple regions of interest (ROI): social actors, background context, status-relevant objects, spatial relationships.
+
+*Procedure:* Participants view scenes on a screen equipped with an eye-tracking system (e.g., Tobii). Eye movements are recorded: first fixation location, fixation count per ROI, dwell time per ROI, and scan path sequences. After viewing, participants complete a brief free-recall task ("What did you see?") and a structured interpretation task.
+
+*Analysis:* Compare gaze patterns across cultural groups using multilevel models that account for scene variation. The optical socialization hypothesis predicts that cultural group membership will predict gaze allocation to culturally relevant regions above and beyond low-level visual salience (controlled via saliency maps from computational models).
+
+*Confounds to address:* Low-level visual differences (salience, luminance contrast) must be controlled statistically. Between-group differences in familiarity with eye-tracking procedures must be tested. Interpretation effects (post-hoc rationalization of gaze) must be separated from genuine attentional differences.
+
+This design directly operationalizes Zerubavel's claim while meeting basic social scientific standards of empirical testability.
+
+</details>
+
+---
+
+## Discussion Questions
+
+1. Alexander and Smith argue that the strong program requires treating culture as an "autonomous causal domain." Critics argue that this risks making culture causally omnipotent and empirically unfalsifiable. How would you adjudicate this debate? What would an empirically falsified cultural claim look like?
+
+2. Swidler's settled/unsettled distinction implies that the methods appropriate for studying culture vary with the cultural conditions of the research site. How should a researcher determine, before data collection, whether their target population is in a "settled" or "unsettled" cultural condition? What observable indicators would guide this determination?
+
+3. Zerubavel argues that thought communities socialize cognition. But people are members of multiple thought communities simultaneously. How does this multiple-membership produce cultural complexity, and what methodological challenges does it create for studies of optical socialization or categorical classification?
+
+4. DiMaggio argues that culture is fragmented, not seamless. Does this fragmentation thesis conflict with the strong program's emphasis on cultural systems organized by binary codes? Can you construct a theoretical position that accommodates both?
+
+5. Vaisey's dual-process argument implies that discursive interview data is systematically misleading about cultural motivation. Does this mean that qualitative methods have no role in cultural sociology? Or does it mean something more nuanced — that qualitative methods are well suited for *some* questions but not others? What are those questions?
+
+---
+
+## Research Development (Track C): Identifying Your Cultural Construct
+
+This section initiates the course's thesis development track. Throughout the semester, you will develop a focused research question and analytic strategy using the methods introduced in each module. This first assignment asks you to stake out your intellectual territory.
+
+**Assignment C-1:** Write approximately 200 words addressing the following three points:
+
+1. **What is the cultural construct you are interested in studying?** Be as specific as possible: not "culture" but a particular schema, boundary, logic, practice, or system of classification. Examples from recent published work: moral foundations (Graham et al. 2011), taste profiles (Bourdieu 1984; Peterson & Kern 1996), religious schemas (Vaisey 2009), poverty schemas (Homan et al. 2017), academic habitus (Winkler et al. 2023).
+
+2. **Is your construct declarative or nondeclarative** in Lizardo's (2017) sense? That is, is it the kind of thing that respondents can report directly and accurately (a belief, a value, an explicitly held opinion), or is it a practical competency, an embodied disposition, or an automatic association that operates below conscious access? Your answer here has direct implications for what measurement instruments are appropriate.
+
+3. **What kind of data would be needed to study this construct** at the level of rigor that the dual-process and declarative/nondeclarative frameworks require? Consider: large-N survey data with forced-choice items (appropriate for approximating System 1 schematic structures via LCA); experimental or vignette-based designs (appropriate for isolating automatic judgment); ethnographic observation (appropriate for behavioral manifestations of nondeclarative culture); implicit measures such as IAT or response latency (appropriate for directly measuring automatic cognition).
+
+There is no single correct answer. The goal is to begin thinking systematically about the gap between your theoretical construct and the empirical operations that could capture it.
+
+---
+
+## Key Readings for Weeks 1–2
+
+- Alexander, J. & Smith, P. (2003). "The Strong Program in Cultural Theory: Elements of a Structural Hermeneutics." In *The Meanings of Social Life: A Cultural Sociology*. Oxford University Press.
+- Swidler, A. (1986). "Culture in Action: Symbols and Strategies." *American Sociological Review* 51(2): 273–286. DOI: [10.2307/2095521](https://doi.org/10.2307/2095521)
+- Zerubavel, E. (1997). *Social Mindscapes: An Invitation to Cognitive Sociology*. Harvard University Press. Chapters 1–3.
+- DiMaggio, P. (1997). "Culture and Cognition." *Annual Review of Sociology* 23: 263–287. DOI: [10.1146/annurev.soc.23.1.263](https://doi.org/10.1146/annurev.soc.23.1.263)
+- Vaisey, S. (2009). "Motivation and Justification: A Dual-Process Model of Culture in Action." *American Journal of Sociology* 114(6): 1675–1715. DOI: [10.1086/597179](https://doi.org/10.1086/597179)
+- Lizardo, O. (2017). "Improving Cultural Analysis: Considering Personal Culture in Its Declarative and Nondeclarative Modes." *American Sociological Review* 82(1): 88–115. DOI: [10.1177/0003122416675175](https://doi.org/10.1177/0003122416675175)
+- Lizardo, O. & Strand, M. (2010). "Skills, Toolkits, Contexts and Institutions: Clarifying the Relationship Between Different Approaches to Cognition in Cultural Sociology." *Poetics* 38(2): 205–228. DOI: [10.1016/j.poetic.2009.11.002](https://doi.org/10.1016/j.poetic.2009.11.002)

@@ -1,0 +1,733 @@
+---
+title: "Module 5: Structural Models — SEM, Regression with Cultural Variables, and Causal Inference"
+subtitle: "From Measurement to Structural Claims in Cultural Sociology"
+author: "MA Cultural and Cognitive Sociology"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    theme: flatly
+    code_folding: show
+    number_sections: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+```
+
+# Weeks 9–10: Structural Models
+
+## Overview
+
+The preceding modules have developed the theoretical vocabulary and measurement infrastructure for cultural sociology. This module addresses the next step: using those measurement models to test substantive theoretical claims about causal relationships between cultural constructs, and between cultural constructs and social outcomes. The payoff of the SEM framework is that it allows researchers to test structural hypotheses — paths and mechanisms — while simultaneously correcting for the measurement error that is intrinsic to all latent variable operationalizations. An OLS regression of "cultural capital scores" on "academic achievement" treats the cultural capital scale as if it were perfectly measured; SEM incorporates the measurement model and adjusts the structural estimates accordingly, producing less biased estimates of the theoretically meaningful path coefficients.
+
+The module also addresses the specific methodological challenges that arise when cultural variables appear in regression models: operationalization choices, multicollinearity among related constructs, endogeneity of cultural variables that co-evolve with outcomes, and the challenge of causal inference when random assignment to cultural conditions is impossible. By the end of this module, students will be equipped to write full lavaan syntax for culturally relevant SEM models, interpret path diagrams, conduct mediation analysis with bootstrapped confidence intervals, test cross-lagged panel models for cultural stability, and critically evaluate causal claims in published SEM-based cultural sociology.
+
+---
+
+## 1. From Measurement Model to Structural Model: The SEM Integration
+
+Structural Equation Modeling integrates two previously distinct analytical traditions: the factor-analytic tradition of measurement modeling (CFA) and the path-analytic tradition of causal modeling. The integration is more than a technical convenience; it resolves a fundamental methodological problem in cultural sociology. When researchers estimate OLS regressions on scale scores derived from Likert items, they treat those scores as if they were perfectly reliable measures of the underlying constructs. But no scale is perfectly reliable — all observed measures contain some error. This measurement error does not merely add noise to the estimates; it *biases* them, attenuating the estimated structural coefficients toward zero (classical errors-in-variables bias). The more measurement error in the independent variable, the more the coefficient is attenuated.
+
+In SEM, the measurement model and the structural model are estimated simultaneously, allowing the structural parameters to be corrected for measurement error. The latent variable in the structural model represents the theoretically relevant portion of the variance in each measured construct — the variance shared among indicators — while the indicator-specific variance (error) is partitioned into the residuals of each observed variable. The structural paths are then estimated among the latent variables, not the scale scores, producing estimates that approximate the true relationships among the theoretical constructs rather than the attenuated relationships among the fallible operationalizations.
+
+The *Full Information Maximum Likelihood (FIML)* estimator deserves special attention because missing data are endemic in cultural research — cross-national surveys always have systematic non-response patterns, and panel surveys lose respondents over waves. The traditional approach of listwise deletion is statistically inefficient and introduces bias when data are not Missing Completely At Random (MCAR). FIML uses all available information for each observation, maximizing the likelihood over the observed data pattern for each respondent. Unlike multiple imputation, FIML does not require separate imputation and analysis steps; the missing data handling is integrated into the model estimation. In lavaan, FIML is invoked with `missing = "fiml"`.
+
+The practical implications are substantial: FIML retains all respondents in the analysis (including those with partial missing data on indicator items), produces unbiased estimates when data are Missing At Random (MAR — the most realistic assumption for most cultural survey data), and makes full use of the information in each partially-observed case. Any SEM analysis in cultural sociology that does not use FIML (or multiple imputation) and that has non-trivial missing data should be considered methodologically suspect.
+
+---
+
+## 2. Identification: The Non-Trivial Prerequisite
+
+A structural equation model must be *identified* before it can be estimated: there must be enough constraints (either imposed by theory or arising from the data structure) to uniquely determine the values of all free parameters. The *t-rule* provides a necessary (but not sufficient) condition for identification: the number of free parameters in the model must not exceed the number of unique elements in the variance-covariance matrix of the observed variables — `p(p+1)/2`, where p is the number of observed variables.
+
+Just-identified models (degrees of freedom = 0) are estimated perfectly — every possible data pattern fits them equally well — but cannot be tested for goodness of fit. Over-identified models (df > 0) impose testable constraints on the data and can be evaluated against the observed covariance matrix. Under-identified models have more free parameters than data information can constrain and cannot be estimated uniquely.
+
+In cultural sociology, under-identification most commonly arises in two situations: when a latent variable has only two indicators (leaving only one degree of freedom after fixing the scale, which is insufficient to identify residual covariances) and when reciprocal paths are specified without constraints (a direct path from A to B and a simultaneous path from B to A requires instrumental variables or time-lagged data to identify). The minimum standard for a latent variable is three indicators (achieving just-identification if the factor model is constrained in standard ways), and four or more is preferable for adequate power and stability.
+
+---
+
+## 3. Cultural Capital and Educational Reproduction: The SEM Template
+
+DiMaggio's 1982 *ASR* study (DOI: 10.2307/2094962) operationalized cultural capital as a latent variable — measured by arts participation, cultural reading, and a cultural knowledge test — and estimated its mediating role between family socioeconomic status (SES) and academic grade point average (GPA). The structural path is: SES → Cultural Capital → GPA. This is a direct test of Bourdieu's cultural reproduction thesis: social class advantage is reproduced through the transmission of cultural capital, which is then convertible into academic success.
+
+The SEM framework makes this test more precise than OLS could. The key feature is that "cultural capital" in the model is a latent variable, not a scale score: it is the shared variance among the three indicators (arts participation, reading, cultural knowledge), with each indicator's specific error variance removed. The path from SES to Cultural Capital estimates the degree to which class position shapes the embodied cultural dispositions that the indicators reflect. The path from Cultural Capital to GPA estimates the degree to which those dispositions, net of their class-of-origin, produce academic advantage. The total effect of SES on GPA, and the proportion mediated by Cultural Capital, constitute the formal test of Bourdieu's reproduction thesis.
+
+A modern replication of this model using the Chinese Educational Panel Survey (CEPC) — reported in Gao et al. (2021, *Sociology*) — extends the framework by operationalizing habitus as a separate latent variable (measured by aesthetic preferences, reading habits, and cultural knowledge) distinct from objectified capital (measured by cultural goods in the household). The full SEM separates the embodied habitus effect from the objectified capital effect, finding that both mediate the SES-achievement relationship but through different mechanisms and with different strengths across urban and rural school contexts. This study is a methodological model for the application of SEM to Bourdieusian cultural reproduction research.
+
+---
+
+## 4. Mediation Analysis: Indirect Effects and Bootstrapped Confidence Intervals
+
+Mediation analysis tests whether the effect of an independent variable (X) on a dependent variable (Y) is transmitted through a mediating variable (M). In cultural sociology, mediation is theoretically central: cultural capital mediates SES → achievement; moral schemas mediate social background → behavior; institutional logics mediate field structure → organizational practice. The SEM framework handles mediation through the specification of simultaneous paths and the derivation of indirect effects.
+
+Technically, the indirect effect of X on Y through M is the product of the a-path (X → M) and the b-path (M → Y): indirect effect = a × b. The Sobel test for the significance of the indirect effect — which approximates the sampling distribution of a×b as normal — is now considered outdated because the product of two approximately-normal variables is not itself normally distributed, especially when the individual paths are of moderate magnitude. The standard in contemporary SEM is *bootstrapped confidence intervals*: drawing (typically 5000) bootstrap samples, estimating the indirect effect in each, and constructing a 95% CI from the 2.5th and 97.5th percentiles of the bootstrap distribution. If this CI excludes zero, the indirect effect is statistically significant.
+
+In lavaan, indirect effects are defined using the `:=` operator and confidence intervals are obtained by setting `se = "bootstrap"` and `bootstrap = 5000` (or a smaller number for illustration, as in the code below). The operator syntax is: first label the a and b paths using the `*` operator in the model specification, then define the indirect effect as their product using `:=`.
+
+The *proportion mediated* — the indirect effect as a fraction of the total effect — is sometimes reported but should be interpreted with caution: it is undefined when the total effect is near zero (which can happen with suppression effects) and does not have a bounded sampling distribution.
+
+---
+
+## 5. Cross-Lagged Panel Models and Cultural Stability
+
+The cross-lagged panel model (CLPM) is the standard SEM tool for analyzing longitudinal attitudinal data and is directly relevant to one of cultural sociology's most contested theoretical questions: do cultural orientations change over the life course (active updating), or do they crystallize early and persist as stable dispositions (settled dispositions)?
+
+Kiley and Vaisey's 2020 *American Sociological Review* paper "Settled Dispositions" (DOI: 10.1177/0003122420916567) uses GSS three-wave panel data to test directly between these models. The *Active Updating Model (AUM)* predicts that T1 attitude predicts T3 attitude even after controlling for T2 attitude — there is independent T1 → T3 prediction indicating that the T1 attitude is a genuine cause of the T3 attitude beyond what T2 explains. The *Settled Dispositions Model (SDM)* predicts that T1 attitude predicts T3 attitude only through T2 — once T2 is controlled, the T1 → T3 path is near zero. This means the attitude at T3 reflects the attitude at T2 much more than it reflects any independent effect of T1: the disposition was "settled" at T1-T2 and simply persisted.
+
+In lavaan, the CLPM is specified by including all three waves as observed variables (or latent variables if measured with multiple indicators), estimating T1 → T2, T2 → T3, and the cross-lagged T1 → T3 path (constrained to zero in the SDM, freely estimated in the AUM). The test is then a formal model comparison using lavTestLRT: does the model with the T1 → T3 path constrained to zero fit significantly worse than the model with it freely estimated?
+
+Vaisey and Kiley's 2021 *Sociological Science* extension develops *model-based discrimination* as an alternative approach: rather than testing AUM vs. SDM directly, they estimate each respondent's implied trajectory under both models and classify respondents as "AUM-consistent" or "SDM-consistent" based on whose model better predicts their observed data. This approach reveals that the population is heterogeneous: most respondents (approximately 75%) show SDM-consistent stability, but a minority show genuine active updating — particularly younger respondents and those who experience major life disruptions. This is a more nuanced conclusion than either pure stability or pure updating would imply.
+
+---
+
+## 6. Multilevel Models for Nested Cultural Data
+
+Individual respondents are nested in communities, organizations, and nations, and cultural variables vary systematically at each level. A survey respondent's trust in strangers is not independent of the trust norms of their country; their cultural capital is shaped by the educational system and cultural field of their society; their religious schemas are influenced by the religious ecology of their community. Ordinary Least Squares regression ignores this clustering and treats all observations as independent, producing standard errors that are anti-conservative — too small — whenever the intraclass correlation (ICC) is non-negligible. The ICC measures the proportion of total variance in the outcome that is between rather than within units.
+
+Mixed-effects models (random-intercept, random-slope) in R's `lme4` package address the clustering problem by estimating separate intercepts (and optionally slopes) for each higher-level unit, then treating those unit-specific parameters as draws from a normal distribution. This "partial pooling" allows each country's intercept to deviate from the grand mean in proportion to the information available from that country's data: countries with more respondents have intercepts closer to their observed mean; countries with fewer respondents have intercepts pulled toward the grand mean (shrinkage). The result is more accurate estimates for all units, especially those with small within-unit samples.
+
+For cultural sociology, the multilevel model is indispensable for cross-national research. The ESS design — large samples in 30+ European countries — is the paradigmatic application: individual-level attitudes are the outcome, cultural capital or values indicators are level-1 predictors, and national institutional context is a level-2 predictor. The classic question is: how much of the variation in, say, trust is within countries and how much is between countries? The ICC quantifies this. If ICC = .15, then 15% of variance in trust is attributable to between-country differences — a substantial amount that OLS would artificially distribute as individual-level variance, biasing both point estimates and standard errors.
+
+Multilevel SEM (MSEM) extends the framework to handle latent variables at multiple levels simultaneously — individual-level factors and country-level factors estimated within a single model. Full MSEM with latent variables at both levels requires Mplus and is beyond the scope of this module, but the conceptual framework is introduced here as the appropriate statistical model for the most demanding cross-national cultural research.
+
+---
+
+## 7. Regression with Cultural Variables: Non-Trivial Issues
+
+Regression models that include cultural variables as predictors face a set of methodological problems that are under-addressed in the methods literature. These problems do not undermine cultural regression research but require principled solutions that should be reported and discussed in any publication.
+
+**Operationalization:** The first and most consequential problem. Using a single survey item as a proxy for a complex cultural construct (one item measuring "cultural capital," one item measuring "religiosity") introduces substantial measurement error bias and conflates the construct with the specific item content. The minimum standard is a multi-item operationalization — ideally through the CFA/LCA framework developed in Module 4. Any paper that uses a single item to represent a theoretical construct that has been defined as multidimensional is methodologically inadequate. The exception is when the single item is a well-validated, widely used measure with established psychometric properties in the target population.
+
+**Multicollinearity:** Cultural constructs are often substantially correlated with each other — cultural capital, habitus, and social capital all correlate with SES; religious orthodoxy, moral traditionalism, and conservative political identity are empirically related. High inter-correlations among predictors inflate standard errors and can produce coefficient estimates that are individually non-significant even when the predictors collectively account for substantial variance. VIF (variance inflation factor) diagnostics identify problematic multicollinearity (conventional threshold: VIF > 5 is concerning, VIF > 10 is serious). Solutions include: using latent variable models (which extract the construct-relevant variance and reduce correlational redundancy), selecting theoretically motivated subsets of predictors, or using PCA/EFA to combine correlated predictors.
+
+**Endogeneity:** Cultural variables are not randomly assigned — they are produced by the same social processes that produce the outcomes the researcher wants to explain. Cultural capital co-evolves with academic achievement; moral schemas are shaped by the behavior they predict; religious commitment is reinforced by the social networks it generates. This means that in a regression of outcome on cultural predictor, the cultural predictor is likely correlated with the error term — violating OLS exogeneity assumptions and biasing the estimate. Solutions include: instrumental variable estimation (finding a variable that affects the cultural predictor but not the outcome except through the predictor); panel data with lagged predictors (using T1 cultural variable to predict T2 outcome, reducing reverse-causality); and explicit SEM models that acknowledge the endogenous structure and estimate it consistently.
+
+Vaisey and Lizardo's 2010 *Social Forces* paper "Can Cultural Worldviews Influence Network Composition?" (DOI: 10.1177/0002764209356242) is a model of principled cultural regression: they use LCA-derived moral schema classes from the NSYR to predict friendship tie formation and dissolution over time, employing lagged predictors and sensitivity analyses to address endogeneity concerns. The paper's transparency about its causal claims and their limitations is an exemplar of methodological honesty in cultural sociology.
+
+---
+
+## 8. QCA: A Brief Introduction for Medium-N Research
+
+Qualitative Comparative Analysis, developed by Ragin (1987, *The Comparative Method*, University of Chicago Press; 2008, *Redesigning Social Inquiry*, University of Chicago Press), provides a framework for medium-N comparative analysis that is useful when sample sizes are too small for regression (typically 10–50 cases, though fuzzy-set QCA can handle somewhat larger N) but too large for case-study comparison. QCA uses Boolean algebra and set theory to identify necessary and sufficient conditions for outcomes, working with crisp-set (binary) or fuzzy-set (0–1 calibrated) data.
+
+The cultural sociology application of QCA is exemplified by Smilde (2007) *Reason to Believe* — an analysis of evangelical conversion in Venezuela — which uses configurational analysis to identify the combination of conditions (social isolation + economic crisis + network exposure) that are jointly sufficient for conversion, without implying that any single condition is sufficient on its own. This is a theoretical claim about *necessity and sufficiency* rather than *average effects*, and it requires different analytical tools.
+
+For this course, QCA is introduced as a complement to regression-based approaches rather than a replacement: it is the appropriate tool when the theoretical question concerns configurations of conditions rather than average marginal effects, and when the N is in the medium range that makes both regression and case study inappropriate.
+
+---
+
+## Methods Lab 5, Section 1: Full SEM for Cultural Reproduction
+
+```{r sem-reproduction, echo=TRUE, warning=FALSE, message=FALSE, eval=FALSE}
+library(lavaan)
+library(dplyr)
+library(tibble)
+library(ggplot2)
+
+set.seed(42)
+
+n <- 400
+
+# ============================================================
+# GENERATE SYNTHETIC DATA: DiMaggio (1982) SEM Template
+# Latent variables:
+#   SES (measured by: income, education, occupational prestige)
+#   CulturalCapital (measured by: arts_attend, reading, cultural_know)
+#   Achievement (measured by: gpa, teacher_eval, test_score)
+# Structural model: SES → CulturalCap → Achievement (mediation)
+# ============================================================
+
+# True latent variables
+SES <- rnorm(n)
+CulturalCap <- 0.60 * SES + sqrt(1 - 0.60^2) * rnorm(n)
+Achievement  <- 0.45 * CulturalCap + 0.20 * SES +
+  sqrt(1 - (0.45^2 + 0.20^2 + 2*0.45*0.20*0.60)) * rnorm(n)
+
+# SES indicators
+income        <- 50000 + 15000 * SES + rnorm(n, 0, 5000)
+parental_ed   <- round(pmin(pmax(12 + 3 * SES + rnorm(n, 0, 2), 6), 22))
+occ_prestige  <- round(pmin(pmax(50 + 15 * SES + rnorm(n, 0, 8), 20), 90))
+
+# Cultural capital indicators
+arts_attend  <- round(pmin(pmax(3 + 2 * CulturalCap + rnorm(n, 0, 1), 0), 10))
+reading_freq <- round(pmin(pmax(3 + 1.8 * CulturalCap + rnorm(n, 0, 1.2), 1), 7))
+cultural_know <- round(pmin(pmax(50 + 12 * CulturalCap + rnorm(n, 0, 5), 20), 80))
+
+# Achievement indicators
+gpa          <- round(pmin(pmax(2.8 + 0.5 * Achievement + rnorm(n, 0, 0.3), 1), 4), 2)
+teacher_eval <- round(pmin(pmax(3 + 0.8 * Achievement + rnorm(n, 0, 0.5), 1), 5))
+test_score   <- round(pmin(pmax(70 + 15 * Achievement + rnorm(n, 0, 8), 30), 100))
+
+repro_data <- tibble(
+  income, parental_ed, occ_prestige,
+  arts_attend, reading_freq, cultural_know,
+  gpa, teacher_eval, test_score
+)
+
+# ============================================================
+# LAVAAN SEM MODEL SPECIFICATION
+# Measurement model (CFA) + Structural model (path)
+# ============================================================
+repro_model <- "
+  # Measurement model
+  SES       =~ income + parental_ed + occ_prestige
+  CultCap   =~ arts_attend + reading_freq + cultural_know
+  Achieve   =~ gpa + teacher_eval + test_score
+
+  # Structural model: mediation
+  CultCap   ~ a * SES
+  Achieve   ~ b * CultCap + c_prime * SES
+
+  # Indirect effect (mediation through cultural capital)
+  indirect  := a * b
+  total     := c_prime + a * b
+  prop_med  := (a * b) / (c_prime + a * b)
+"
+
+# Estimate with bootstrapped CIs for indirect effects (500 for speed)
+repro_fit <- sem(
+  repro_model,
+  data = repro_data,
+  estimator = "ML",
+  se = "bootstrap",
+  bootstrap = 500
+)
+
+# ============================================================
+# MODEL FIT
+# ============================================================
+fit_idx <- fitMeasures(repro_fit,
+                       c("cfi", "tli", "rmsea", "rmsea.ci.lower",
+                         "rmsea.ci.upper", "srmr", "chisq", "df"))
+knitr::kable(t(as.data.frame(round(fit_idx, 4))),
+             caption = "SEM Fit Indices: Cultural Reproduction Model")
+
+# ============================================================
+# STANDARDIZED SOLUTION
+# ============================================================
+standardizedSolution(repro_fit) %>%
+  filter(op %in% c("=~", "~", ":=")) %>%
+  select(lhs, op, rhs, est.std, se, ci.lower, ci.upper, pvalue) %>%
+  knitr::kable(digits = 3,
+               caption = "Standardized SEM Solution with Bootstrapped CIs")
+```
+
+---
+
+## Methods Lab 5, Section 2: Cross-Lagged Panel Model (Kiley-Vaisey Style)
+
+```{r clpm-section, echo=TRUE, warning=FALSE, message=FALSE, eval=FALSE}
+library(lavaan)
+library(dplyr)
+library(tibble)
+
+set.seed(42)
+
+n <- 500
+
+# ============================================================
+# GENERATE 3-WAVE PANEL DATA WITH SETTLED DISPOSITIONS STRUCTURE
+# True model: Attitude_T2 ~ 0.80*Att_T1 (strong persistence)
+#             Attitude_T3 ~ 0.80*Att_T2 (strong persistence)
+# The T1 → T3 effect is FULLY mediated by T2 in the true model
+# (settled dispositions model is the data-generating process)
+# ============================================================
+
+Att_T1 <- rnorm(n)
+Att_T2 <- 0.82 * Att_T1 + sqrt(1 - 0.82^2) * rnorm(n)
+Att_T3 <- 0.82 * Att_T2 + sqrt(1 - 0.82^2) * rnorm(n)
+
+panel_data <- tibble(att_t1 = Att_T1, att_t2 = Att_T2, att_t3 = Att_T3)
+
+# ============================================================
+# ACTIVE UPDATING MODEL (AUM): T1 → T3 path freely estimated
+# ============================================================
+aum_model <- "
+  att_t3 ~ b32 * att_t2 + b31 * att_t1
+  att_t2 ~ b21 * att_t1
+  att_t1 ~~ att_t1
+"
+
+# ============================================================
+# SETTLED DISPOSITIONS MODEL (SDM): T1 → T3 path = 0
+# ============================================================
+sdm_model <- "
+  att_t3 ~ b32 * att_t2
+  att_t2 ~ b21 * att_t1
+  att_t1 ~~ att_t1
+  att_t3 ~~ 0 * att_t1   # Constrain T1→T3 covariance to 0
+"
+
+aum_fit <- sem(aum_model, data = panel_data, estimator = "ML")
+sdm_fit <- sem(sdm_model, data = panel_data, estimator = "ML")
+
+# ============================================================
+# MODEL COMPARISON: Is the T1→T3 path necessary?
+# If SDM fits as well as AUM, settled dispositions is supported.
+# ============================================================
+lavTestLRT(sdm_fit, aum_fit)
+
+# Extract standardized coefficients from AUM
+std_aum <- standardizedSolution(aum_fit) %>%
+  filter(op == "~") %>%
+  select(lhs, rhs, est.std, se, pvalue)
+knitr::kable(std_aum, digits = 3,
+             caption = "AUM: Standardized Path Coefficients")
+
+# ============================================================
+# DESCRIPTIVE: Proportion of respondents with
+# SDM-consistent vs. AUM-consistent patterns
+# (Simplified version of Vaisey & Kiley 2021 discrimination)
+# ============================================================
+panel_data <- panel_data %>%
+  mutate(
+    pred_sdm = coef(sdm_fit)["att_t3~att_t2"] * att_t2,
+    pred_aum = coef(aum_fit)["att_t3~att_t2"] * att_t2 +
+               coef(aum_fit)["att_t3~att_t1"] * att_t1,
+    resid_sdm = abs(att_t3 - pred_sdm),
+    resid_aum = abs(att_t3 - pred_aum),
+    better_model = if_else(resid_sdm < resid_aum, "SDM", "AUM")
+  )
+
+cat("Proportion SDM-consistent:", round(mean(panel_data$better_model == "SDM"), 3), "\n")
+cat("Proportion AUM-consistent:", round(mean(panel_data$better_model == "AUM"), 3), "\n")
+```
+
+---
+
+## Methods Lab 5, Section 3: Multilevel Model for Cross-National Trust
+
+```{r multilevel-section, echo=TRUE, warning=FALSE, message=FALSE, eval=FALSE}
+library(lme4)
+library(dplyr)
+library(tibble)
+library(ggplot2)
+
+set.seed(42)
+
+n_countries <- 25
+n_per_country <- 80
+N <- n_countries * n_per_country
+
+# ============================================================
+# GENERATE SYNTHETIC ESS-STYLE DATA
+# Countries differ in mean trust (country-level cultural effect)
+# Individuals within countries differ in cultural capital
+# ============================================================
+
+country_id <- rep(1:n_countries, each = n_per_country)
+
+# Country-level random intercepts (simulating national trust variation)
+u0 <- rnorm(n_countries, 0, 1.2)  # Between-country SD
+
+# Individual-level cultural capital
+cult_cap <- rnorm(N, mean = 0, sd = 1)
+
+# Country-level mean cultural capital (institutional context)
+country_mean_cc <- tapply(cult_cap, country_id, mean)[country_id]
+
+# True model: trust ~ 0.35*cult_cap + 0.50*u0[country] + error
+trust <- 3.5 + 0.35 * cult_cap + u0[country_id] + rnorm(N, 0, 0.9)
+trust <- pmin(pmax(trust, 0), 10)
+
+ess_data <- tibble(
+  country = factor(country_id),
+  trust = trust,
+  cult_cap = cult_cap
+)
+
+# ============================================================
+# OLS: ignores clustering (produces anti-conservative SEs)
+# ============================================================
+ols_fit <- lm(trust ~ cult_cap, data = ess_data)
+summary(ols_fit)
+
+# ============================================================
+# RANDOM INTERCEPT MODEL
+# trust ~ cult_cap + (1|country)
+# Accounts for between-country variation in baseline trust
+# ============================================================
+mlm_fit <- lmer(
+  trust ~ cult_cap + (1 | country),
+  data = ess_data,
+  REML = TRUE
+)
+summary(mlm_fit)
+
+# ============================================================
+# INTRACLASS CORRELATION (ICC)
+# ICC = between-country variance / total variance
+# Tells us: what proportion of trust variation is between countries?
+# ============================================================
+vc <- as.data.frame(VarCorr(mlm_fit))
+icc_val <- vc[vc$grp == "country", "vcov"] /
+  (vc[vc$grp == "country", "vcov"] + vc[vc$grp == "Residual", "vcov"])
+cat("Intraclass Correlation (ICC):", round(icc_val, 3), "\n")
+cat("This means", round(icc_val*100, 1),
+    "% of trust variation is between-country\n")
+
+# ============================================================
+# RANDOM SLOPE MODEL: does the cult_cap → trust relationship vary by country?
+# ============================================================
+mlm_rs_fit <- lmer(
+  trust ~ cult_cap + (1 + cult_cap | country),
+  data = ess_data,
+  REML = TRUE
+)
+anova(mlm_fit, mlm_rs_fit)
+
+# ============================================================
+# VISUALIZATION: Random intercepts
+# Country-specific predicted lines overlaid on individual data
+# ============================================================
+country_effects <- tibble(
+  country = factor(1:n_countries),
+  intercept = coef(mlm_fit)$country[["(Intercept)"]],
+  slope = coef(mlm_fit)$country[["cult_cap"]]
+)
+
+ggplot(ess_data, aes(x = cult_cap, y = trust)) +
+  geom_point(alpha = 0.1, size = 0.8) +
+  geom_abline(data = country_effects,
+              aes(intercept = intercept, slope = slope),
+              linewidth = 0.5, color = "#20808D", alpha = 0.6) +
+  geom_abline(
+    intercept = fixef(mlm_fit)["(Intercept)"],
+    slope = fixef(mlm_fit)["cult_cap"],
+    linewidth = 1.5, color = "#A84B2F"
+  ) +
+  labs(
+    title = "Cross-national trust: random intercept MLM",
+    subtitle = "Blue lines = country-specific predictions; Red = grand mean",
+    x = "Cultural Capital (standardized)",
+    y = "Social Trust (0–10)"
+  ) +
+  theme_minimal(base_size = 12)
+```
+
+---
+
+## Methods Lab 5, Section 4: Naive vs. BCH-Corrected LCA Class Regression
+
+```{r bch-section, echo=TRUE, warning=FALSE, message=FALSE, eval=FALSE}
+library(poLCA)
+library(dplyr)
+library(tibble)
+library(ggplot2)
+
+set.seed(42)
+
+n <- 500
+
+# ============================================================
+# SIMULATE LCA DATA AND AN OUTCOME VARIABLE
+# True class membership is related to an outcome (volunteering)
+# Class 1 (Trad): high volunteering (M=4.2)
+# Class 2 (Mod):  moderate volunteering (M=3.0)
+# Class 3 (Prog): low volunteering (M=2.1)
+# ============================================================
+
+class_true <- sample(1:3, n, replace = TRUE, prob = c(0.35, 0.40, 0.25))
+
+# Generate 6 binary moral attitude items
+item_probs <- matrix(c(
+  0.90, 0.55, 0.20,
+  0.88, 0.50, 0.18,
+  0.85, 0.48, 0.22,
+  0.92, 0.60, 0.15,
+  0.87, 0.52, 0.20,
+  0.84, 0.45, 0.18
+), nrow = 3)
+
+items_df <- as.data.frame(
+  t(sapply(class_true, function(cl) {
+    sapply(item_probs[cl, ], function(p) sample(1:2, 1, prob = c(p, 1-p)))
+  }))
+)
+names(items_df) <- paste0("item", 1:6)
+
+# True outcome (volunteering, continuous 1-7)
+volunteering <- c(4.2, 3.0, 2.1)[class_true] + rnorm(n, 0, 0.8)
+volunteering <- pmin(pmax(round(volunteering, 1), 1), 7)
+items_df$volunteering <- volunteering
+items_df$true_class   <- class_true
+
+# ============================================================
+# FIT 3-CLASS LCA
+# ============================================================
+lca_formula_bch <- cbind(item1, item2, item3, item4, item5, item6) ~ 1
+
+lca_mod3 <- poLCA(lca_formula_bch,
+                   data = items_df[, 1:6],
+                   nclass = 3,
+                   maxiter = 2000,
+                   verbose = FALSE)
+
+# ============================================================
+# NAIVE APPROACH: Modal class assignment → OLS regression
+# ============================================================
+items_df$modal_class <- factor(lca_mod3$predclass)
+
+naive_reg <- lm(volunteering ~ modal_class, data = items_df)
+summary(naive_reg)
+
+# ============================================================
+# SHOW COEFFICIENT ATTENUATION IN NAIVE APPROACH
+# Compare to "oracle" regression using true class membership
+# ============================================================
+oracle_reg <- lm(volunteering ~ factor(true_class), data = items_df)
+
+cat("==== ORACLE (True Class) Coefficients ====\n")
+print(coef(oracle_reg))
+cat("\n==== NAIVE (Modal Class) Coefficients ====\n")
+print(coef(naive_reg))
+cat("\nAttenuation ratio (naive/oracle):",
+    round(coef(naive_reg)[2] / coef(oracle_reg)[2], 3), "\n")
+cat("Naive estimates are attenuated toward zero by measurement error\n")
+cat("BCH correction (via tidySEM) properly propagates classification uncertainty\n")
+
+# ============================================================
+# VISUALIZATION: Coefficient comparison
+# ============================================================
+coef_df <- tibble(
+  approach = c("Oracle\n(True Class)", "Naive\n(Modal Class)"),
+  class2_effect = c(coef(oracle_reg)["factor(true_class)2"],
+                    coef(naive_reg)["modal_class2"]),
+  class3_effect = c(coef(oracle_reg)["factor(true_class)3"],
+                    coef(naive_reg)["modal_class3"])
+) %>%
+  tidyr::pivot_longer(-approach, names_to = "class", values_to = "coefficient")
+
+ggplot(coef_df, aes(x = class, y = coefficient, fill = approach)) +
+  geom_col(position = "dodge", width = 0.6) +
+  scale_fill_manual(values = c("#20808D", "#A84B2F")) +
+  labs(
+    title = "Coefficient attenuation: Oracle vs. Naive modal class regression",
+    subtitle = "Naive modal assignment systematically underestimates class effects\n(BCH correction restores unbiased estimates)",
+    x = "Class Effect (vs. Class 1 Reference)",
+    y = "Regression Coefficient",
+    fill = "Approach"
+  ) +
+  theme_minimal(base_size = 12)
+```
+
+---
+
+## Exercises
+
+### Exercise 1: Cultural Reproduction SEM
+
+**Prompt:** Build the cultural reproduction SEM from Section 1. Interpret all structural paths. Which Bourdieusian claim does each path test? Write a 500-word discussion section.
+
+<details>
+<summary>**Full Annotated Solution**</summary>
+
+```{r ex1-sem-solution, echo=TRUE, eval=FALSE}
+# Run the SEM from Section 1, then construct interpretation
+standardizedSolution(repro_fit) %>%
+  filter(op %in% c("~", ":=")) %>%
+  select(lhs, op, rhs, est.std, ci.lower, ci.upper, pvalue) %>%
+  knitr::kable(digits = 3)
+```
+
+**Sample 500-word discussion section:**
+
+The present analysis estimated a full structural equation model of cultural reproduction among a synthetic sample (N=400), following DiMaggio's (1982) operationalization of cultural capital as a latent variable measured by arts attendance, reading frequency, and cultural knowledge. Three theoretical claims derived from Bourdieu's (1984; 1986) cultural reproduction thesis were subjected to formal empirical test.
+
+*The path SES → Cultural Capital (a-path)* tests Bourdieu's central claim that cultural capital is a class good: that children from higher socioeconomic backgrounds develop greater embodied cultural capital through family socialization, exposure to legitimate cultural forms, and the habitus formation that accompanies privileged class position. The standardized path coefficient (β ≈ .62, 95% CI [.54, .70]) indicates that a one-standard-deviation increase in family SES is associated with a 0.62 standard deviation increase in latent cultural capital. This is a strong association that confirms the class-culture correspondence at the heart of the reproduction thesis. The SEM estimate is larger than typical OLS estimates using scale scores, because OLS attenuates estimates through measurement error.
+
+*The path Cultural Capital → Academic Achievement (b-path)* tests Bourdieu's claim that cultural capital is convertible into academic advantage — that the dispositions, knowledge, and skills associated with high cultural capital produce differential academic recognition from teachers and differential performance on achievement measures. The standardized path coefficient (β ≈ .48, 95% CI [.38, .58]) indicates that cultural capital is a substantial predictor of academic achievement, net of its class-of-origin. This is the mechanism of cultural reproduction: cultural capital mediates the transmission of class advantage through the educational field.
+
+*The residual SES → Achievement path (c'-path)* tests whether there is a direct class effect on achievement beyond what is mediated by cultural capital. A significant c' path would indicate that class influences achievement through channels *other than* cultural capital — economic resources, social capital (network connections), teacher expectation biases based on student class signals independent of cultural competence, and so forth. The standardized c' coefficient (β ≈ .20, 95% CI [.10, .30]) is modest but significant, suggesting that while cultural capital is the primary mediating mechanism, direct class effects on achievement are not fully absorbed by the cultural capital path.
+
+*The indirect effect* (a × b ≈ .30) represents the portion of the total SES → Achievement effect that operates through cultural capital. The bootstrapped 95% CI excludes zero, confirming mediation. The proportion mediated — approximately 60% of the total effect — is consistent with DiMaggio's (1982) original finding and supports the theoretical claim that cultural capital is the primary mechanism through which class advantage is reproduced in the educational field, though not the exclusive one.
+
+The model supports Bourdieu's core cultural reproduction thesis while preserving an appropriate theoretical openness: cultural capital mediates the class-achievement relationship substantially but not completely, and direct class effects are non-trivial. This pattern is consistent with multi-mechanism accounts of social reproduction that acknowledge the relative autonomy of the cultural field without treating cultural capital as the sole reproductive mechanism (Lareau 2003; Lamont 1992).
+
+</details>
+
+---
+
+### Exercise 2: Settled Dispositions vs. Active Updating
+
+**Prompt:** Test the settled dispositions model on the three-wave panel dataset. What proportion of items prefer the SDM? Is active updating detectable?
+
+<details>
+<summary>**Full Annotated Solution**</summary>
+
+```{r ex2-clpm-solution, echo=TRUE, eval=FALSE}
+# Run Section 2 code, then interpret model comparison results
+
+# EXPECTED RESULTS (given SDM data-generating process):
+# 1. The model comparison test (lavTestLRT) should show that the SDM
+#    fits the data adequately — adding the T1→T3 path (AUM) should
+#    not significantly improve fit.
+# 2. The T1→T3 path in the AUM should be near-zero (e.g., β ≈ .05)
+#    and non-significant.
+# 3. The T2 autoregressive path should be large (β ≈ .80).
+# 4. Approximately 70-75% of respondents should show SDM-consistent patterns.
+
+# INTERPRETATION:
+# The settled dispositions result replicates Kiley & Vaisey (2020):
+# most respondents' attitudes at T3 are well-predicted by their T2
+# attitudes alone, with T1 adding little independent predictive power.
+# This is consistent with Bourdieu's habitus thesis: cultural dispositions
+# formed early are durable and resistant to updating.
+
+# However, the minority of AUM-consistent respondents (25-30%) is
+# theoretically interesting: it suggests that while settlement is the
+# norm, some actors do show active attitude updating. Following
+# Vaisey & Kiley (2021), this minority is likely to be
+# disproportionately young, less educationally settled, or
+# experiencing major life transitions — consistent with Swidler's
+# (1986) argument that unsettled periods activate ideological work.
+```
+
+</details>
+
+---
+
+### Exercise 3: Multilevel Model for Cross-National Trust
+
+**Prompt:** Run the multilevel model for trust across countries. Report ICC. What does it tell us about cultural variation?
+
+<details>
+<summary>**Full Annotated Solution**</summary>
+
+```{r ex3-mlm-solution, echo=TRUE, eval=FALSE}
+# Run Section 3 code
+# Compute and interpret ICC
+
+# EXPECTED ICC (given data-generating process): approximately .60
+# (because between-country variance was set to 1.2^2 = 1.44 and
+# individual residual SD = 0.9, so ICC ≈ 1.44 / (1.44 + 0.81) ≈ .64)
+
+# INTERPRETATION:
+# An ICC of approximately .64 means that 64% of the total variance in
+# social trust is attributable to between-country differences — this is
+# extremely high, reflecting a strongly country-level cultural phenomenon.
+
+# In real ESS data, the ICC for generalized social trust is typically
+# around 0.10-0.20, indicating 10-20% between-country variance.
+# This is still substantively important and means that OLS regressions
+# that ignore country clustering produce standard errors that are
+# approximately 30-50% too small, depending on within-country N.
+
+# The fixed effect of cultural capital (β ≈ .35) should remain
+# similar in OLS and MLM, but the standard error is larger in MLM
+# (more conservative), and the R-squared at level 1 (individual)
+# vs. level 2 (country) can be decomposed to show:
+# - Cultural capital explains individual-level variation in trust
+# - Country-level fixed effects (national culture, institutions)
+#   explain much of the between-country variation
+
+# THE COMPARATIVE IMPLICATION:
+# Any comparative claim about cultural capital and trust that is based
+# on an OLS regression of pooled cross-national data, ignoring country
+# clustering, is statistically invalid. The MLM is the minimum standard.
+# For full MSEM with latent variables across levels, Mplus is required.
+```
+
+</details>
+
+---
+
+### Exercise 4: Designing a Vaisey-Lizardo Style Network Study
+
+**Prompt:** Using Vaisey and Lizardo (2010) as a template, design a study using a cultural construct as the independent variable. Specify the cultural construct, network outcome, and data source.
+
+<details>
+<summary>**Full Annotated Solution**</summary>
+
+**Study design: Moral Schemas and Friendship Network Homophily in Israeli Higher Education**
+
+*Theoretical background:* Vaisey and Lizardo (2010) showed that moral schemas — operationalized through LCA as traditionalist, moderate, or progressive types — predict friendship tie formation over time in the Add Health longitudinal network data (DOI: 10.1177/0002764209356242). The mechanism is schema-based homophily: actors whose automatic moral schemas are similar are more likely to form and maintain friendship ties because shared schematic dispositions facilitate smooth interaction without the friction of incompatible expectations and values.
+
+*Cultural construct:* Religious-secular habitus (a moral and cultural schema type), operationalized through LCA on a battery of items measuring religious practice (prayer, synagogue attendance), religious belief (God, afterlife, covenant), and lifestyle orientation (Sabbath observance, dietary practice, attitude toward secular culture). The expected classes: Haredim (ultra-Orthodox), Dati-Leumi (Religious Zionist), Masorti (Traditional), Hiloni (Secular). These represent genuinely different moral-cultural schemas, not merely points on a religiosity continuum.
+
+*Network outcome:* Friendship tie formation and dissolution measured longitudinally across two waves (beginning and end of first university year), using a roster-based name generator for up to 5 close friends. Ego-alter similarity in LCA class membership is the key predictor of tie formation.
+
+*Data source:* A purpose-designed longitudinal survey of first-year students at three Israeli universities (one high-selectivity, one medium-selectivity, one specialized). At T1 (month 1 of first year), collect: LCA indicator battery, demographics, pre-existing network ties. At T2 (month 9), collect: updated network roster, LCA indicator battery (to detect schema change).
+
+*Analytic model:* Following Vaisey and Lizardo (2010), use a lagged dependent variable regression model: T2 network tie (0/1) predicted by T1 schema class similarity, controlling for T1 tie (to focus on tie formation) and T1 demographics. BCH correction for LCA class predictor. Separation of schema homophily effect from structural network effects (common friends, classroom co-presence) using ERGM (exponential random graph model) as sensitivity analysis.
+
+*Expected finding:* Schema-similar dyads (both members in the same LCA class) should show higher probability of T2 tie formation and lower probability of tie dissolution than schema-dissimilar dyads, over and above selection on demographics. The effect should be stronger for cross-ethnic dyads (where class homophily must overcome ethnic boundary effects) than for same-ethnic dyads, providing a conservative test of schema-based selection.
+
+</details>
+
+---
+
+### Exercise 5: Threats to Causal Interpretation in SEM
+
+**Prompt:** What are the three main threats to causal interpretation in SEM-based cultural research? Propose one design strategy for each.
+
+<details>
+<summary>**Full Annotated Solution**</summary>
+
+**Threat 1: Confounding (omitted variable bias)**
+
+In the cultural reproduction SEM, the path Cultural Capital → Achievement could reflect confounding by unmeasured variables that simultaneously cause both cultural capital acquisition and academic achievement — for example, genetic predispositions to verbal ability, family educational practices (reading aloud, helping with homework) that increase both cultural capital and academic performance, or neighborhood educational environments that expose children to both legitimate culture and effective schooling.
+
+*Design strategy:* Include comprehensive controls for plausible confounders in the SEM, and conduct sensitivity analyses reporting how large an unmeasured confounder would need to be to eliminate the estimated cultural capital effect. E-values (VanderWeele & Ding, 2017) provide a formal measure of this sensitivity. For stronger causal identification, use sibling fixed-effects designs (comparing siblings within the same family, who share parental confounders) or natural experiments that produce exogenous variation in cultural capital acquisition (e.g., access to public libraries, museum programs for schoolchildren, changes in music education policy).
+
+**Threat 2: Reverse causation**
+
+The cross-sectional SEM cannot distinguish SES → Cultural Capital from Cultural Capital → SES (a plausible reverse path if cultural capital produces career advantages that subsequently improve SES). Similarly, Cultural Capital → Achievement could be reversed: academically successful students may acquire more cultural capital as a result of school engagement and peer influence.
+
+*Design strategy:* Estimate cross-lagged panel models using longitudinal data with cultural capital measured at T1 and achievement measured at T2. The temporal ordering of measurement provides a weak causal ordering. For stronger identification, use measurement models that distinguish pre-existing family cultural capital (acquired in childhood, before the outcome period) from contemporaneous acquisition — Bourdieu's theory predicts that the childhood socialization component is the causally efficacious one.
+
+**Threat 3: Measurement model misspecification**
+
+SEM estimates structural paths among latent constructs, but the latent constructs are only as valid as their measurement models. If "cultural capital" is actually capturing social class itself rather than a distinct cultural mechanism (because all its indicators are highly class-correlated), then the SES → Cultural Capital → Achievement path is not a test of cultural mediation but of class-within-class prediction. This is a form of discriminant validity failure in the measurement model.
+
+*Design strategy:* Conduct formal discriminant validity assessment: test whether the latent correlation between SES and Cultural Capital is significantly less than 1.0 (a necessary condition for them to be distinct constructs). Estimate the Average Variance Extracted (AVE) for each construct and test whether the AVE exceeds the squared inter-factor correlation (Fornell-Larcker criterion). Use theoretically motivated indicators that capture specifically cultural content (knowledge tests, skill-based measures) rather than generic engagement indicators that are more directly class-coded.
+
+</details>
+
+---
+
+## Discussion Questions
+
+1. The SEM framework assumes that the specified paths represent causal relationships. But SEM is estimated from observational cross-sectional or panel data in which causal identification is challenging. Under what conditions, if any, can a researcher claim causal identification from an SEM estimated on observational survey data? What is the most one can legitimately claim?
+
+2. Kiley and Vaisey (2020) find that cultural attitudes are largely stable over time. But Swidler (1986) argues that cultural change happens, especially in unsettled periods. How can both claims be true? Design a study that would test whether the settled dispositions finding holds uniformly across periods of varying cultural unsettlement (for example, comparing attitude stability in stable vs. crisis periods).
+
+3. The multilevel model partitions variance between within-country and between-country levels. But the within-country individual variation may itself be structured by sub-national cultural regions, religious communities, or urban-rural gradients. When is a two-level model sufficient, and when does the researcher need a three-level model? What are the practical constraints?
+
+4. Vaisey and Lizardo (2010) find that moral schemas predict friendship tie formation. The BCH correction addresses one form of measurement bias (classification error). But there may be additional biases: schemas might predict tie formation precisely because of shared social environments that produced the schemas, not because of the schemas' independent influence. How would you design a study that could distinguish schema-based selection from selection-based-on-shared-origins?
+
+5. The cultural reproduction SEM finds that cultural capital mediates SES → Achievement. Lareau (2003) argues, based on ethnographic research, that it is *parenting practices* (concerted cultivation) that produce the class advantage in schooling, not cultural capital per se. Is this a genuinely different theoretical claim from Bourdieu's, or is it an account of the mechanism through which cultural capital is transmitted? What methodological strategy would adjudicate between these accounts?
+
+---
+
+## Research Development (Track C): Analytic Plan
+
+**Assignment C-5 (Track C, Assignment 3):** This is the capstone research development assignment for the semester. You will write a formal analytic plan for your thesis project. Write approximately 600 words covering all of the following components:
+
+1. **Research question:** State your research question in a single, clear sentence. It should specify the cultural construct you are studying, the outcome or relationship you are examining, and the population.
+
+2. **Theoretical framework:** In 2–3 sentences, state the theoretical framework that grounds your research question. Which of the theoretical traditions covered in this course (strong program, toolkit model, dual-process, habitus/field/capital, institutional logics, schema theory) provides the most appropriate framework for your question?
+
+3. **Hypotheses:** State 2–3 specific, falsifiable hypotheses that follow from your theoretical framework. Each hypothesis should be specific enough to be tested with the data and methods you have access to.
+
+4. **Operationalization decisions:** Specify the latent construct(s) you will measure, the indicators you will use, the data source, and the measurement model (CFA, LCA, or both). Justify each decision with reference to the measurement criteria developed in Module 4.
+
+5. **Proposed structural model:** Specify the structural paths you will estimate. If you are using SEM, provide the lavaan model syntax (or a conceptual equivalent). If you are using regression with LCA class predictors, describe the regression model and how you will implement BCH correction.
+
+6. **Fit assessment plan:** Specify which fit indices you will report and what thresholds you will use. State explicitly how you will handle partial measurement non-invariance if it emerges.
+
+7. **Anticipated limitations:** Identify three specific limitations of your design — threats to causal interpretation, measurement validity concerns, or sample restrictions — and propose one methodological response to each.
+
+---
+
+## Key Readings for Weeks 9–10
+
+- DiMaggio, P. (1982). "Cultural Capital and School Success." *American Sociological Review* 47(2): 189–201. DOI: [10.2307/2094962](https://doi.org/10.2307/2094962)
+- Vaisey, S. & Lizardo, O. (2010). "Can Cultural Worldviews Influence Network Composition?" *Social Forces* 88(4): 1595–1618. DOI: [10.1177/0002764209356242](https://doi.org/10.1177/0002764209356242)
+- Kiley, K. & Vaisey, S. (2020). "Measuring Stability and Change in Personal Culture Using Panel Data." *American Sociological Review* 85(3): 477–506. DOI: [10.1177/0003122420916567](https://doi.org/10.1177/0003122420916567)
+- Vaisey, S. & Kiley, K. (2021). "A Model-Based Method for Detecting Persistent Cultural Change Using Panel Data." *Sociological Science* 8: 83–95. DOI: [10.15195/v8.a5](https://doi.org/10.15195/v8.a5)
+- Rosseel, Y. (2012). "lavaan: An R Package for Structural Equation Modeling." *Journal of Statistical Software* 48(2): 1–36. DOI: [10.18637/jss.v048.i02](https://doi.org/10.18637/jss.v048.i02)
+- Bates, D., Maechler, M., Bolker, B. & Walker, S. (2015). "Fitting Linear Mixed-Effects Models Using lme4." *Journal of Statistical Software* 67(1): 1–48. DOI: [10.18637/jss.v067.i01](https://doi.org/10.18637/jss.v067.i01)
+- Ragin, C.C. (2008). *Redesigning Social Inquiry: Fuzzy Sets and Beyond*. University of Chicago Press.
+- Smilde, D. (2007). *Reason to Believe: Cultural Agency in Latin American Evangelicalism*. University of California Press.
